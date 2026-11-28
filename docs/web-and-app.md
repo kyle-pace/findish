@@ -74,6 +74,14 @@ A decision isn't finished until both lines are filled in. *Later* is a fine answ
 other side out without saying so is not. Newest first. When an entry stops being true, change
 it rather than adding a contradicting one below it.
 
+### 2026-11-28: Short searches skip Apple's model, a new search starts fresh, and Start over in the app
+
+Kyle, after searching "shrimp" in the app: it added "stir fry" and "30 minutes or less" filters he never typed. Also "a new search on the search page fails" and "there should be a way to reset the search".
+
+- **Web:** unchanged. Plain searches never went to an AI (only sentences that pass `looksLikeAsk()` reach Ask), and the search page already has "Start over" (`#clear-all`). It sends no event yet, so *later* it should send "Cleared Search" with `cleared_from` and `filter_count`, like the app.
+- **App:** what's typed goes to Apple's model only when it reads like a sentence by the site's own `looksLikeAsk()`, or when it changes the current search. Otherwise the site's `understand()` reads it, as the web does. The model keeps a time or a dish only when one was typed. Typing a new dish or ingredient over results starts a new search instead of stacking onto the old one; words like "make it", "without" or "quicker" still change it, and the box says "Search again, or change …". A "Start over" chip beside Edit clears the search and every filter, and both it and the toolbar's New search send "Cleared Search". In [findish-app#10](https://github.com/kyle-pace/findish-app/pull/10), merged 2026-11-28.
+- **How they relate:** *same* rule for what counts as a sentence (one function, `looksLikeAsk()`), and the same words for the reset ("Start over"). *Adapted*: the app's Start over sits in the chip row because that's where its filters are. *Later* for the web: the "Cleared Search" event.
+
 ### 2026-11-27: Recipes on cuisine and ingredient pages, and collection lists, in the app
 
 Kyle, after trying the app: it had none of the website's browse pages, and no way to see a whole collection.
@@ -170,7 +178,8 @@ Last checked: 2026-11-21 (web at recipe-search `7774072`, app 0.6.0 after the pa
 | Ways to back each creator | Yes (creator pages) | Yes (Creators tab) | Same `support` data |
 | A page per creator | Yes | Partly | App has a row per creator in Creators, not a full page |
 | Starred creators ranked first | No | Yes | App only for now: stars live on the device |
-| Ask in your own words | Experiment (`?chat=1`) | Yes | Different engines on purpose (rule 6). Without Apple Intelligence the app reads the sentence with the site's own `understand()` |
+| Ask in your own words | Experiment (`?chat=1`) | Yes | Different engines on purpose (rule 6). Without Apple Intelligence the app reads the sentence with the site's own `understand()`. Since findish-app#10 only sentences (by `looksLikeAsk()`) or changes to a search go to Apple's model |
+| Start over (clear the search and every filter) | Yes (`#clear-all`); no event yet | Yes (findish-app#10): a chip beside Edit, and the toolbar's New search; both send "Cleared Search" | See the decision log, 2026-11-28. Web should send the event later |
 | Moods ("comforting", "light") | No | Yes | App only for now; candidates for `search-core.mjs` |
 | Sides to go with a main | Yes | Yes | App shows it once per cuisine on the page |
 | Related dishes | Yes | Yes | App bundles `related.mjs` with the search |

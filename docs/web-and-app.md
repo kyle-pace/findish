@@ -74,6 +74,14 @@ A decision isn't finished until both lines are filled in. *Later* is a fine answ
 other side out without saying so is not. Newest first. When an entry stops being true, change
 it rather than adding a contradicting one below it.
 
+### 2026-11-28: Follow-ups in the app's ask box keep the conversation
+
+Kyle: "I asked for shrimp then something healthy then something with fish and it went back to just searching for fish." Each follow-up was being read as a brand new search, because the rule from earlier that day (a dish or an ingredient on its own starts over) also caught "something healthy" (healthy is a mood word, not a filter) and "something with fish".
+
+- **Web:** *later*. The search page has no follow-ups to keep: each Enter is its own search, and Ask (which carried a chat) is paused. When Ask comes back, its instructions already resend the whole search on a follow-up; check it against these three lines in `scripts/ask-questions.json` then.
+- **App:** what's typed over results now does one of three things (`Ask.turn`): a filter, "make it…", or a feeling on its own ("something healthy", "spicy") changes the search; "something with…", "what about…", "how about…", "anything with…", "maybe…" keep how it's being searched (mood, time, diet, cuisine, course, what's left out) and swap what it's for; a dish or an ingredient on its own still starts over. So shrimp, then "something healthy", then "something with fish" is healthy fish. In [findish-app#11](https://github.com/kyle-pace/findish-app/pull/11).
+- **How they relate:** *one side only* for now, because only the app holds a conversation.
+
 ### 2026-11-28: Short searches skip Apple's model, a new search starts fresh, and Start over in the app
 
 Kyle, after searching "shrimp" in the app: it added "stir fry" and "30 minutes or less" filters he never typed. Also "a new search on the search page fails" and "there should be a way to reset the search".

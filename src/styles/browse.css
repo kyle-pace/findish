@@ -34,3 +34,10 @@
   margin: var(--space-2) 0 0;
   line-height: 1.55;
 }
+
+/* "Goes well with" on an ingredient page: one line saying where the list comes from. */
+.pairs-lede {
+  max-width: 60ch;
+  margin: 0 0 var(--space-3, 0.75rem);
+  color: var(--ink-muted);
+}

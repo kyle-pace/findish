@@ -74,6 +74,14 @@ A decision isn't finished until both lines are filled in. *Later* is a fine answ
 other side out without saying so is not. Newest first. When an entry stops being true, change
 it rather than adding a contradicting one below it.
 
+### 2026-11-29: "Goes well with" on ingredient pages (pairings moved here from the Cooking reference)
+
+Kyle: pairings should move to finDish. They're counted from finDish's own recipes and are about ingredients, so they now live on each ingredient's page instead of on the Cooking reference (cooking.kylepace.net), which keeps techniques, coffee, fermentation, ratios and blends. The two sites stay separate, with a shared look (Kyle, same day).
+
+- **Web:** each `/with/<id>/` page has "Goes well with <ingredient>" (`#pairs`): up to 8 ingredients that turn up with it in these recipes far more often than chance, strongest first, each marked Strong or Good with how many recipes share them, and each linking to a search for recipes with both (`/?with=a,b`). Worked out at build time by `src/lib/pairings.mjs`; nothing new ships to the browser. The Cooking reference's ratio and blend pages link here.
+- **App:** *later*. The app has no ingredient pages yet; when it gets them (with the About sections), it should read the same list, which means publishing it (a small `pairings.json` beside `index.json`, fields only ever added) rather than working it out on the device.
+- **How they relate:** *later* for the app.
+
 ### 2026-11-28: Follow-ups in the app's ask box keep the conversation
 
 Kyle: "I asked for shrimp then something healthy then something with fish and it went back to just searching for fish." Each follow-up was being read as a brand new search, because the rule from earlier that day (a dish or an ingredient on its own starts over) also caught "something healthy" (healthy is a mood word, not a filter) and "something with fish".
@@ -198,6 +206,7 @@ Last checked: 2026-11-21 (web at recipe-search `7774072`, app 0.6.0 after the pa
 | Explore: the globe, a page for every cuisine, dish and ingredient, Every ingredient | Yes (`/explore/`, 2026-11-26; moved in from World cuisine) | Yes (2026-11-26, internal TestFlight): an Explore tab with Cuisines, Globe and Wander (Cuisines was Browse until the "one word for one place" decision), and "Find recipes" on every page | The World cuisines app's screens moved into the app; it reads `/explore/app/data/` and `/covers/`. Checked on the iPhone simulator only: iPad, largest text and VoiceOver still need a look. The app adds "Changed Explore View" |
 | Today's dish on Explore | No (the site publishes the list the app picks from: `/explore/app/data/web/daily.json`, from `scripts/featured-dishes.mjs`; since 2026-11-27 also a sentence per dish and the holidays' dishes) | Yes: one a day from that list, in order; before the list has loaded, a dish with a photo, a cuisine and two ingredients. The sentence, the holidays and not repeating it in "Pick up where you left off" came in with findish-app#7 | Which dishes can be featured, and their order, are decided on the site so both stay in step: nothing that isn't a dish (sauces, pastes, cheeses, drinks, restaurants), only fuller pages, and no cuisine twice in a week. `version: 1`; fields only ever added |
 | About sections on cuisine and ingredient pages | Yes (2026-11-26) | Not yet | The app has no browse pages |
+| "Goes well with" on ingredient pages | Yes (2026-11-29; moved from the Cooking reference) | Not yet | See the decision log, 2026-11-29 |
 | "Find recipes" on a dish's Explore page | Yes, only for a dish with three or more recipes here (2026-11-27) | Yes, on every page | See the decision log, 2026-11-27 |
 | A line to Explore above a one-dish or one-ingredient search | Yes (2026-11-27) | Not yet | With the cuisine line, when the app gets one |
 | World cuisine notes on cuisine searches | Yes (link) | Not yet | |

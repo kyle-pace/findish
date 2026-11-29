@@ -9,6 +9,7 @@ import indexJson from '../../public/index.json';
 import catalogJson from '../../vendor/kitchen-catalog/catalog.json';
 import worldJson from '../../vendor/world-cuisine/notes.json';
 import { CREATORS, pagePath, type Creator } from './creators';
+import { buildPairings, BANDS } from './pairings.mjs';
 
 const index: any = indexJson;
 const catalog: any = catalogJson;
@@ -245,4 +246,22 @@ export function worldCuisine(name: string): { name: string; page: string } | und
   const k = name.toLowerCase();
   const note = world.cuisines?.[NOTE_CUISINE[k] || k];
   return note?.page ? { name: note.name, page: note.page } : undefined;
+}
+
+// "Goes well with" on an ingredient page (moved from the Cooking reference on 2026-11-29; the
+// scoring is in src/lib/pairings.mjs). Each partner links to a search for recipes with both,
+// and says how strong the pairing is and how many recipes share it.
+const pairingMap = buildPairings(index, catalog.items);
+const ingredientPageById = new Map(INGREDIENTS.map((b) => [b.slug, b]));
+export type Pairing = { name: string; href: string; together: number; band: string; page?: Browse };
+/** What an ingredient page's ingredient goes well with, best first (strong, then good). */
+export function pairingsFor(b: Browse): Pairing[] {
+  if (b.kind !== 'with') return [];
+  return (pairingMap.get(b.slug) || []).map((x: any) => ({
+    name: plain(x.name),
+    href: `/?with=${encodeURIComponent(b.slug)},${encodeURIComponent(x.id)}`,
+    together: x.together,
+    band: BANDS[x.band as keyof typeof BANDS],
+    page: ingredientPageById.get(x.id),
+  }));
 }

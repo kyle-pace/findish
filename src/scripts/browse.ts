@@ -6,7 +6,8 @@
 //   Opened World Cuisine  note_kind: cuisine, note_id, link: world-cuisine (the line under a cuisine page's heading)
 // On the cuisine, course and ingredient pages each of these but the last also carries
 // browse_section, the part of the page the link was in: top, quick (an ingredient page's
-// "Ready in 30 minutes or less"), picks, narrower, related or cooks. Added 2026-11-26.
+// "Ready in 30 minutes or less"), picks, narrower, related, pairings ("Goes well with", added
+// 2026-11-29) or cooks. Added 2026-11-26.
 import { track } from 'kp-design/analytics';
 import { rememberOpened } from '../lib/kept.mjs';
 

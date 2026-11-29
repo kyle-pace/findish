@@ -9,7 +9,7 @@ import { jsonForScript } from '../lib/json-script.mjs';
 import { SITE } from '../lib/site';
 import SiteHead from './SiteHead.astro';
 import { andList, fmtTime, n, pagePath } from '../lib/creators';
-import { cuisinesFor, signatureIngredients, QUICK_MINUTES, type Browse } from '../lib/browse';
+import { cuisinesFor, pairingsFor, signatureIngredients, QUICK_MINUTES, type Browse } from '../lib/browse';
 import { aboutHtml } from '../lib/explore';
 import '../styles/explore.css';
 import '../styles/theme.css';
@@ -70,6 +70,7 @@ const courseWords = b.courses.map((c) => COURSE_WORDS[c.id]).filter(Boolean).sli
 // World cuisine; the explorer's own page for it now forwards here (src/lib/explore.ts).
 const about = aboutHtml(b);
 const related = b.kind === 'with' ? cuisinesFor(b) : lean;
+const pairs = pairingsFor(b);
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 const searchAll = `Search all ${count} ${what}`;
 const openedFrom = b.kind === 'with' ? 'ingredient' : b.kind;
@@ -221,6 +222,27 @@ const ld = {
         )
       }
     </section>
+
+    {
+      pairs.length > 2 && (
+        <section aria-labelledby="pairs" data-section="pairings">
+          <h2 id="pairs">Goes well with {b.name}</h2>
+          <p class="pairs-lede">What turns up with {b.name} in these recipes far more often than chance.</p>
+          <ul class="list">
+            {pairs.map((x) => (
+              <li>
+                <a href={x.href} data-full-search>
+                  {cap(x.name)}
+                </a>
+                <span class="has">
+                  {x.band}, {n(x.together, 'recipe')} together
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       b.narrower.length > 1 && (

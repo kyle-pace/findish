@@ -20,6 +20,13 @@ export default {
     if (to) {
       return new Response(null, { status: to.status, headers: { location: to.location, 'cache-control': 'public, max-age=3600' } });
     }
+    // A built page or file wins over a route that runs on request, as it did before
+    // `run_worker_first`: /with/tofu/ is a built page, and /with/[...rest] only answers the
+    // addresses that have none. Astro's handler alone would run the route first.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const file = await (env as { ASSETS: { fetch(r: Request): Promise<Response> } }).ASSETS.fetch(request);
+      if (file.status !== 404) return file;
+    }
     return (handle as (r: Request, e: unknown, c: unknown) => Promise<Response>)(request, env, context);
   },
 };

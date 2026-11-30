@@ -339,13 +339,15 @@ test('sources: a source with a feed is read from its feed', () => {
   assert.deepEqual(out.recipes, [{ id: 'lina', name: "Lina's table", site: 'https://lina.substack.com', feed: '/feed', default_cuisine: 'Romanian' }]);
 });
 
-test('rules for the old name still apply after the rename to FindishBot', () => {
-  const names = ['FindishBot', 'RecipeSearchBot'];
+test('rules for the old names still apply after the rename to RecipeAhaBot', () => {
+  const names = ['RecipeAhaBot', 'FindishBot', 'RecipeSearchBot'];
   const blocked = robotsForNames('User-agent: RecipeSearchBot\nDisallow: /\n', names);
   assert.equal(blocked.allowed('/recipes/mapo-tofu/'), false);
   const slowed = robotsForNames('User-agent: *\nCrawl-delay: 2\n\nUser-agent: RecipeSearchBot\nCrawl-delay: 12\n', names);
   assert.equal(slowed.crawlDelay, 12);
-  const newOnly = robotsForNames('User-agent: FindishBot\nDisallow: /private/\n', names);
+  const middle = robotsForNames('User-agent: FindishBot\nDisallow: /drafts/\n', names);
+  assert.equal(middle.allowed('/drafts/x'), false);
+  const newOnly = robotsForNames('User-agent: RecipeAhaBot\nDisallow: /private/\n', names);
   assert.equal(newOnly.allowed('/private/x'), false);
   assert.equal(newOnly.allowed('/recipes/x'), true);
   assert.equal(robotsForNames('', names).allowed('/x'), true);

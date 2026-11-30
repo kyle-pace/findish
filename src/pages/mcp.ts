@@ -103,7 +103,7 @@ const say = (text: string) => ({ messages: [{ role: 'user' as const, content: { 
 
 function createServer(origin: string) {
   const server = new McpServer(
-    { name: 'findish', title: 'Recipe Aha', version: VERSION, websiteUrl: 'https://recipeaha.com/' },
+    { name: 'recipe-aha', title: 'Recipe Aha', version: VERSION, websiteUrl: 'https://recipeaha.com/' },
     {
       // This server keeps nothing between requests, so it can never tell a client that its
       // list of tools or prompts changed. Say so, instead of the SDK's default of "it might".

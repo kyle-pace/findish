@@ -25,11 +25,11 @@ import { afterRefusal, afterSuccess } from './lib/refusals.mjs';
 import { allowedHosts, heldBack, heldBackNote } from '../scripts/photo-hosts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-// FindishBot since 2026-11-16 (it was RecipeSearchBot). Rules written for the old name
-// still apply: a path has to be allowed for both names.
-const BOT = 'FindishBot';
-const OLD_NAMES = ['RecipeSearchBot'];
-const UA = `Mozilla/5.0 (compatible; ${BOT}/0.1; +https://findish.now/about/)`;
+// RecipeAhaBot since 2026-11-30 (it was FindishBot from 2026-11-16, and RecipeSearchBot before).
+// Rules written for an old name still apply: a path has to be allowed for every name.
+const BOT = 'RecipeAhaBot';
+const OLD_NAMES = ['FindishBot', 'RecipeSearchBot'];
+const UA = `Mozilla/5.0 (compatible; ${BOT}/0.1; +https://recipeaha.com/about/)`;
 const MIN_DELAY_MS = 3000;
 const REFETCH_WITHOUT_LASTMOD_DAYS = 90;
 const DROP_ALERT = 0.9; // alert when a source keeps fewer than 90% of last run's recipes

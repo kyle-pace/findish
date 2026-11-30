@@ -2,7 +2,7 @@
 
 One search box across the recipe sites I trust: The Woks of Life, Just One Cookbook, Hot Thai Kitchen, Smitten Kitchen, Maangchi, and J. Kenji López-Alt's YouTube videos. It runs on our own small index, not Google, and every result opens on the original site.
 
-**Status:** live at **[recipeaha.com](https://recipeaha.com/)** since November 29, 2026, when finDish was renamed Recipe Aha!. It was finDish at [findish.now](https://findish.now/) from November 16, 2026 (that address still answers), and started as Recipe search, an experiment at kylepace.dev/recipe-search/ (November 8, 2026); those old addresses forward here. The repo, the crawler (FindishBot), the app and the Amplitude project still carry the old name.
+**Status:** live at **[recipeaha.com](https://recipeaha.com/)** since November 29, 2026, when finDish was renamed Recipe Aha!. It was finDish at [findish.now](https://findish.now/) from November 16, 2026 (that address still answers), and started as Recipe search, an experiment at kylepace.dev/recipe-search/ (November 8, 2026); those old addresses forward here. The repo, the app and the Amplitude project still carry the old name.
 
 ## How it will work
 

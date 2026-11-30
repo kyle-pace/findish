@@ -3,7 +3,7 @@
 //
 //   npm run preview                  (in another terminal)
 //   npm run try-mcp                  (uses http://localhost:8787/mcp)
-//   npm run try-mcp -- https://findish.now/mcp
+//   npm run try-mcp -- https://recipeaha.com/mcp
 //
 // Exits non-zero if anything fails, so it works as a check after a deploy.
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';

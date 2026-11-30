@@ -1,6 +1,6 @@
 // Fetches a cover for every creator's book (support.books in KitchenCatalog's sources) from
 // Open Library by ISBN, shrinks it to 200 px wide and saves it as public/covers/<isbn>.webp.
-// The covers are committed and served from findish.now, so the creator pages load nothing
+// The covers are committed and served from recipeaha.com, so the creator pages load nothing
 // from another host. Only missing covers are fetched; a book Open Library has no cover for
 // is listed and shown as text, and is tried again the next run. Each cover's size goes in
 // public/covers/covers.json, which scripts/build-index.mjs reads so the page can reserve

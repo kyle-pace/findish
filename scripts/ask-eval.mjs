@@ -82,7 +82,7 @@ async function main() {
   const only = Number(value('--only')) || 0;
   const match = value('--match').toLowerCase();
   const repeat = Math.max(1, Math.min(10, Number(value('--repeat')) || 1));
-  const base = args.find((a) => a.startsWith('http')) || 'https://findish.now';
+  const base = args.find((a) => a.startsWith('http')) || 'https://recipeaha.com';
 
   const { questions } = JSON.parse(readFileSync(new URL('./ask-questions.json', import.meta.url), 'utf8'));
   const picked = questions

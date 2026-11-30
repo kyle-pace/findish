@@ -4,7 +4,7 @@
 // people cook from (produce, meat, seafood, dairy and the international aisle; not salt or
 // flour). Added 2026-11-17 so someone searching the web for "Korean recipes" or "recipes with
 // tofu" can land on a page of them. Each lists a few recipes by name, time and creator and
-// links out to the original; like everything in finDish, never the method.
+// links out to the original; like everything in Recipe Aha, never the method.
 import indexJson from '../../public/index.json';
 import catalogJson from '../../vendor/kitchen-catalog/catalog.json';
 import worldJson from '../../vendor/world-cuisine/notes.json';
@@ -203,7 +203,7 @@ export const CRAWLED: string = index.crawled || index.built;
 
 // Links between the pages (added 2026-11-26): an ingredient page links to the cuisine pages
 // that cook with it most, and a cuisine page to the ingredient pages it leans on most (by how
-// much more it uses them than finDish as a whole, weighed by the square root of how often, so
+// much more it uses them than Recipe Aha as a whole, weighed by the square root of how often, so
 // Korean gets gochujang and kimchi rather than eggs, and Filipino doesn't get onions). Each page in the list is a Browse, so its heading is the link text.
 const ingredientPageByPos = new Map<number, Browse>();
 {

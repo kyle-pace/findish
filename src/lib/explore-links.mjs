@@ -1,4 +1,4 @@
-// Which of the explorer's dishes finDish has recipes for (2026-11-27), so a dish's page under
+// Which of the explorer's dishes Recipe Aha has recipes for (2026-11-27), so a dish's page under
 // /explore/ can offer "Find recipes" only when the search will find some, and a search that
 // is exactly one of those dishes can point at its page.
 //

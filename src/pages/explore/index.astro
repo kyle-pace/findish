@@ -36,12 +36,12 @@ const groups: { id: string; name: string; kind: string; list: Browse[]; all?: { 
 ---
 
 <LabLayout
-  favicon="/favicon-v4.svg"
+  favicon="/favicon-v5.svg"
   site={SITE}
   bar={false}
   lab={{ name: 'the search', href: '/' }}
   about="/about/"
-  title="Explore this week’s recipes, cuisines and ingredients: finDish"
+  title="Explore this week’s recipes, cuisines and ingredients: Recipe Aha"
   description={`Recipes picked for this week, ${CUISINES.length} cuisines and ${INGREDIENTS.length} ingredients, and a globe of more than ${round(cuisines.length)} of the world’s cuisines. Every recipe opens on its creator’s own site.`}
   image="/explore/share.png"
   imageAlt="A dark globe with countries colored by continent and thin routes arcing between them."
@@ -101,7 +101,7 @@ const groups: { id: string; name: string; kind: string; list: Browse[]; all?: { 
 
 <script>
   import { track } from 'kp-design/analytics';
-  // A link made for the globe when it was framed here (findish.now/explore/#thai-cuisine)
+  // A link made for the globe when it was framed here (recipeaha.com/explore/#thai-cuisine)
   // goes on to the globe's own page. This page's own sections stay.
   const hash = location.hash.slice(1);
   if (hash && !document.getElementById(hash)) location.replace('/explore/globe/' + location.hash);

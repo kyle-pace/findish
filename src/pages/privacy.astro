@@ -1,5 +1,5 @@
 ---
-// Privacy for finDish, at /privacy/: the search page, the MCP server
+// Privacy for Recipe Aha, at /privacy/: the search page, the MCP server
 // for AI assistants, the Grocery Deals list lookup and the weekly program. This is the
 // privacy policy URL for the Connectors Directory listing, so it covers what's collected,
 // how it's used and stored, who it's shared with, how long it's kept and who to contact.
@@ -16,27 +16,27 @@ const updated = 'November 27, 2026';
 ---
 
 <LabLayout
-  favicon="/favicon-v4.svg"
+  favicon="/favicon-v5.svg"
   site={SITE}
   bar={false}
   lab={{ name: 'the search', href: '/' }}
   about="/about/"
-  title="finDish privacy"
-  description="What finDish and its server for AI assistants collect, what stays on your device, who it’s shared with and how long it’s kept."
+  title="Recipe Aha privacy"
+  description="What Recipe Aha and its server for AI assistants collect, what stays on your device, who it’s shared with and how long it’s kept."
   image="/og-privacy.png"
-  imageAlt="finDish privacy: no accounts, no ads, nothing sold."
+  imageAlt="Recipe Aha privacy: no accounts, no ads, nothing sold."
   themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
 >
   <SiteHead />
   <article class="prose" data-page="privacy">
-    <h1>finDish privacy</h1>
-    <p class="updated">For the search page, the finDish app for iPhone and iPad, the server for AI assistants and the weekly program that collects recipes. Updated {updated}.</p>
+    <h1>Recipe Aha privacy</h1>
+    <p class="updated">For the search page, the Recipe Aha app for iPhone and iPad, the server for AI assistants and the weekly program that collects recipes. Updated {updated}.</p>
 
     <section aria-labelledby="short">
       <h2 id="short">The short version</h2>
       <p>
         There are no accounts, ads or sign-ups, and nothing is sold or shared for advertising. The words you type into the search aren’t
-        recorded; a search is only counted by what it matched on finDish’s own lists, like a dish or an ingredient. The server for AI assistants answers each question and keeps nothing about it. The only thing collected is anonymous usage:
+        recorded; a search is only counted by what it matched on Recipe Aha’s own lists, like a dish or an ingredient. The server for AI assistants answers each question and keeps nothing about it. The only thing collected is anonymous usage:
         the search page sends it unless you turn it off below, and the app sends it only if you turn it on.
       </p>
     </section>
@@ -65,10 +65,10 @@ const updated = 'November 27, 2026';
     <section aria-labelledby="analytics">
       <h2 id="analytics">Anonymous usage</h2>
       <p>
-        finDish uses <a href="https://amplitude.com">Amplitude</a> to see which pages are viewed
+        Recipe Aha uses <a href="https://amplitude.com">Amplitude</a> to see which pages are viewed
         and what gets clicked, so it can be improved. It records things like “searched with 2 ingredients and got 14 results”, “added tofu from the
-        suggestions” or “opened the third result, from The Woks of Life”. When a search is exactly a dish, ingredient, cuisine or creator on finDish’s own lists (“mapo tofu”, “tofu”, “Thai”), that list entry is counted, along with any tags and filters you picked. Words that aren’t on a list are never recorded: a search for anything else is counted only as “a search”. A page’s address is recorded
-        without the search in it: “findish.now/”, not what comes after the question mark. A click is recorded as which button or link
+        suggestions” or “opened the third result, from The Woks of Life”. When a search is exactly a dish, ingredient, cuisine or creator on Recipe Aha’s own lists (“mapo tofu”, “tofu”, “Thai”), that list entry is counted, along with any tags and filters you picked. Words that aren’t on a list are never recorded: a search for anything else is counted only as “a search”. A page’s address is recorded
+        without the search in it: “recipeaha.com/”, not what comes after the question mark. A click is recorded as which button or link
         it was, without the words on it or on the things around it, so a tag you made (“no cilantro”) and your recent searches aren’t
         copied either. It stores no IP address and sets
         no cookies; a random ID in your browser’s storage tells a return visit from a new one, and basic details like browser type and
@@ -92,7 +92,7 @@ const updated = 'November 27, 2026';
       </p>
       <h3>Turning it off</h3>
       <p>
-        Nothing is sent if your browser sends Global Privacy Control or Do Not Track, or if you turn it off here. The choice covers finDish
+        Nothing is sent if your browser sends Global Privacy Control or Do Not Track, or if you turn it off here. The choice covers Recipe Aha
         in this browser.
       </p>
       <p class="toggle">
@@ -102,9 +102,9 @@ const updated = 'November 27, 2026';
     </section>
 
     <section aria-labelledby="app">
-      <h2 id="app">The finDish app for iPhone and iPad</h2>
+      <h2 id="app">The Recipe Aha app for iPhone and iPad</h2>
       <p>
-        There’s no account. The app downloads finDish’s index of recipes from this site and searches it on your device, so what you type
+        There’s no account. The app downloads Recipe Aha’s index of recipes from this site and searches it on your device, so what you type
         stays there. When you describe what you want in your own words, the app reads it with Apple’s on-device model (or simple rules
         where that isn’t available); it isn’t sent anywhere.
       </p>
@@ -120,7 +120,7 @@ const updated = 'November 27, 2026';
       <p>
         A recipe opens on the creator’s own site, inside the app. That site runs as it would in Safari, with its own cookies, ads and
         privacy rules. “Just the recipe” reads the recipe the page itself publishes and lays it out on your device; nothing about it is
-        sent to finDish.
+        sent to Recipe Aha.
       </p>
       <p>
         <strong>Anonymous usage is off unless you turn it on</strong>, with “Share anonymous usage” in the app’s Settings. When it’s on,
@@ -138,7 +138,7 @@ const updated = 'November 27, 2026';
     <section aria-labelledby="assistants">
       <h2 id="assistants">AI assistants</h2>
       <p>
-        When you connect an assistant to the <a href={ASSISTANTS_PAGE}>finDish server</a> and it searches for you, your assistant
+        When you connect an assistant to the <a href={ASSISTANTS_PAGE}>Recipe Aha server</a> and it searches for you, your assistant
         sends this site the words and ingredients for that search. The server answers with recipe names and links and then forgets the
         request. It doesn’t save or log what was asked, it isn’t counted in analytics, and there’s no account, so it can’t tell one person
         from another.
@@ -147,7 +147,7 @@ const updated = 'November 27, 2026';
         Cloudflare, which runs the site, keeps routine records of each request (the time, the address requested, whether it worked and
         network details like an IP address) for a few days, to keep the site running and safe. A search you type on the page never
         reaches them, because it happens in your browser, and what an assistant asks is sent inside the request, not in its address.
-        One case is different: a link that already has a search in it (findish.now/?q=mapo+tofu), opened directly or reloaded. The
+        One case is different: a link that already has a search in it (recipeaha.com/?q=mapo+tofu), opened directly or reloaded. The
         search is part of the address your browser asks for, so it is in those records like any other address.
       </p>
       <p>Your assistant (Claude, ChatGPT or another) has its own privacy rules for your conversations, including whether it keeps them.</p>
@@ -187,7 +187,7 @@ const updated = 'November 27, 2026';
     <section aria-labelledby="contact">
       <h2 id="contact">Questions</h2>
       <p>
-        Email <a href="mailto:mail@kylepace.net?subject=finDish%20privacy">mail@kylepace.net</a>. If anything here changes, this page
+        Email <a href="mailto:mail@kylepace.net?subject=Recipe%20Aha%20privacy">mail@kylepace.net</a>. If anything here changes, this page
         and its date will change with it.
       </p>
     </section>
@@ -195,7 +195,7 @@ const updated = 'November 27, 2026';
 
   <script>
     // The opt-out switch. kp-design keeps the choice in this browser's storage, which is per
-    // site (findish.now). Under GPC or Do Not Track nothing is sent anyway, and it says so.
+    // site (recipeaha.com). Under GPC or Do Not Track nothing is sent anyway, and it says so.
     import { isOptedOut, setOptOut } from 'kp-design/analytics';
     const button = document.querySelector<HTMLButtonElement>('[data-analytics-toggle]')!;
     const state = document.querySelector<HTMLElement>('[data-analytics-state]')!;

@@ -1,4 +1,4 @@
-// Recipes that use several of a few ingredients, at findish.now/api/with: the
+// Recipes that use several of a few ingredients, at recipeaha.com/api/with: the
 // Seattle Grocery Deals app's "Recipes with your list". The app sends catalog ids for the
 // list items that match this week's deals (never what the person typed), and gets back names,
 // links and photos, the same as the page shows. Nothing about the request is kept or logged.
@@ -36,7 +36,7 @@ export const POST: APIRoute = async ({ request }) => {
 
 // Anything else (a browser opening the address) gets a short note instead of an error page.
 export const ALL: APIRoute = () =>
-  new Response(JSON.stringify({ about: 'POST {"with": ["catalog-id", ...]} for recipes that use several of them. See https://findish.now/about/' }), {
+  new Response(JSON.stringify({ about: 'POST {"with": ["catalog-id", ...]} for recipes that use several of them. See https://recipeaha.com/about/' }), {
     status: 405,
     headers: { ...HEADERS, allow: 'POST' },
   });

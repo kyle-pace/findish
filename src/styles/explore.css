@@ -1,7 +1,7 @@
 /* Explore (/explore/): the globe's page and the pages for every cuisine, dish and
    ingredient, moved here from World cuisine on 2026-11-26. These rules came with them and
-   read finDish's tokens (theme.css). The globe and the page browser inside the frame keep
-   the explorer's own look; everything around them is finDish's (design/PLAN.md, "Explore"). */
+   read Recipe Aha's tokens (theme.css). The globe and the page browser inside the frame keep
+   the explorer's own look; everything around them is Recipe Aha's (design/PLAN.md, "Explore"). */
 .explore-page {
   width: min(100% - 2 * var(--gutter), 64rem);
   margin-inline: auto;
@@ -37,9 +37,9 @@
 }
 
 /* One cuisine, dish or ingredient (src/pages/explore/[type]/[slug].astro), and the same
-   markup as a browse page's About section. finDish's look since 2026-11-26 (design/PLAN.md,
+   markup as a browse page's About section. Recipe Aha's look since 2026-11-26 (design/PLAN.md,
    "Explore"): ruled lines instead of cards, words instead of pills, no dots. The renderer's
-   markup is the explorer's own (vendor/explore/render_item.js), so what finDish doesn't
+   markup is the explorer's own (vendor/explore/render_item.js), so what Recipe Aha doesn't
    show (the colored marks) is hidden here, not taken out there. */
 .cx-top { max-width: 42rem; margin: var(--space-8) auto 0; padding: 0 var(--space-4); font-size: var(--step--1); color: var(--ink-muted); display: flex; gap: var(--space-2); }
 .cx-top a { color: inherit; }

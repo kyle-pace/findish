@@ -1,5 +1,5 @@
 ---
-// finDish: one search across the recipe sites Kyle trusts, from our own index
+// Recipe Aha: one search across the recipe sites Kyle trusts, from our own index
 // (public/index.json, built from data/ by scripts/build-index.mjs).
 // src/scripts/search.ts loads the index (packed smaller, in two files under /i/) and
 // searches it in the browser.
@@ -45,28 +45,28 @@ const FILTERS = [
 ---
 
 <LabLayout
-  favicon="/favicon-v4.svg"
+  favicon="/favicon-v5.svg"
   site={SITE}
   bar={false}
   lab={{ name: 'the search', href: '/' }}
   about="/about/"
-  title="finDish: find a dish from recipe sites worth trusting"
+  title="Recipe Aha!: find a dish from recipe sites worth trusting"
   description="Find a dish from The Woks of Life, Hot Thai Kitchen, Smitten Kitchen and more at once, by dish, by what you have or by creator. Every recipe opens on its own site."
   image="/og.png"
-  imageAlt="finDish: a search box holding ginger and tofu. Recipes from The Woks of Life, Hot Thai Kitchen, Smitten Kitchen and more."
+  imageAlt="Recipe Aha: a search box holding ginger and tofu. Recipes from The Woks of Life, Hot Thai Kitchen, Smitten Kitchen and more."
   themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
 >
-  <!-- Verifies findish.now in Google Search Console (2026-11-16). Keep it. -->
+  <!-- Verifies findish.now in Google Search Console (2026-11-16). Keep it while findish.now is a property there. -->
   <meta slot="head" name="google-site-verification" content="_hVdo4bdUjJmjTStuwg87sYAeLc9GErXZCn0_c9hj9I" />
   <script slot="head" type="application/ld+json" set:html={jsonForScript({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    // The name is finDish (find + dish); the others are how people may type it (Kyle, 2026-11-22).
-    name: 'finDish',
-    alternateName: ['Findish', 'Find Dish'],
-    url: 'https://findish.now/',
+    // Recipe Aha! since 2026-11-29; the others are how people may type it and what it was called before.
+    name: 'Recipe Aha!',
+    alternateName: ['Recipe Aha', 'RecipeAha', 'finDish', 'Findish'],
+    url: 'https://recipeaha.com/',
     description: 'One search box across hand-picked recipe sites worth trusting. Every result opens on the creator’s own site.',
-    potentialAction: { '@type': 'SearchAction', target: 'https://findish.now/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+    potentialAction: { '@type': 'SearchAction', target: 'https://recipeaha.com/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
     publisher: { '@type': 'Person', '@id': 'https://kylepace.net/#kyle', name: 'Kyle Pace', url: 'https://kylepace.net/' },
   })} />
   <!-- The index, packed for the page: the recipes file is asked for straight away, and its
@@ -75,7 +75,7 @@ const FILTERS = [
   <link slot="head" rel="preload" href={indexFiles.recipes} as="fetch" crossorigin="anonymous" />
   <script slot="head" type="application/json" id="index-files" set:html={jsonForScript(indexFiles)} />
   <link slot="head" rel="manifest" href="/manifest.webmanifest" />
-  <link slot="head" rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link slot="head" rel="icon" type="image/png" sizes="96x96" href="/favicon-v5-96.png" />
   <link slot="head" rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script slot="head" is:inline>
     // The About section used to live at #about; it's its own page now.

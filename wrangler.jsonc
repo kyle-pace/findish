@@ -19,7 +19,12 @@
     { "name": "CHAT_PER_VISITOR", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } },
     { "name": "CHAT_EVERYONE", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }
   ],
+  // recipeaha.com (added 2026-11-29, when finDish became Recipe Aha!) is the main address:
+  // the site's canonical links, sitemap and MCP address all use it. Its zone is in the same
+  // Cloudflare account, registered at Porkbun. findish.now still answers, so older builds of
+  // the app, Grocery Deals and Henwood keep working; it isn't forwarded yet.
   "routes": [
+    { "pattern": "recipeaha.com", "custom_domain": true },
     { "pattern": "findish.now", "custom_domain": true }
   ],
   // Explore's photos (src/pages/explore/img/[...path].ts): each listed Wikimedia photo is

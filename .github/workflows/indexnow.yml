@@ -37,8 +37,8 @@ jobs:
         run: sleep 150
       - name: Submit to IndexNow
         env:
-          SITE: https://findish.now
-          SITEMAP: https://findish.now/sitemap.xml
+          SITE: https://recipeaha.com
+          SITEMAP: https://recipeaha.com/sitemap.xml
         run: |
           flag=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then flag="--all"; fi

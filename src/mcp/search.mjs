@@ -26,7 +26,7 @@ import {
 import { sortHits, timeWords } from '../lib/page-state.mjs';
 
 export { words };
-export const SITE = 'https://findish.now/';
+export const SITE = 'https://recipeaha.com/';
 
 /** ["a, b", "c"] or "a, b; c" -> ["a", "b", "c"]: assistants send lists both ways. */
 const list = (v) =>
@@ -366,8 +366,8 @@ export function listSources(ready) {
       ...(c.site ? { site: c.site } : {}),
       ...(c.recipes ? { recipes: c.recipes } : {}),
       ...(c.videos ? { videos: c.videos, youtube: c.youtube } : {}),
-      // Their page on finDish gathers every way to back them; support is most helpful first.
-      page: `https://findish.now/creators/${c.id.replace(/-yt$/, '')}/`,
+      // Their page on Recipe Aha gathers every way to back them; support is most helpful first.
+      page: `https://recipeaha.com/creators/${c.id.replace(/-yt$/, '')}/`,
       ...(index.support?.[c.id]?.length
         ? { support: index.support[c.id].map((s) => ({ label: s.book ? `Book: ${s.label}` : s.label, url: s.url, ...(s.kind ? { kind: s.kind } : {}) })) }
         : {}),

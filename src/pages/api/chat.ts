@@ -1,5 +1,5 @@
-// Ask, at POST findish.now/api/chat: the chat experiment (src/chat/chat.mjs), only offered on
-// the page at findish.now/?chat=1 for now.
+// Ask, at POST recipeaha.com/api/chat: the chat experiment (src/chat/chat.mjs), only offered on
+// the page at recipeaha.com/?chat=1 for now.
 //
 // The page sends what the person typed, plus the searches the page showed for their earlier
 // questions in this chat:
@@ -95,7 +95,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 };
 
 export const ALL: APIRoute = () =>
-  new Response(JSON.stringify({ about: `POST ${HOW}. Ask is an experiment on https://findish.now/?chat=1` }), {
+  new Response(JSON.stringify({ about: `POST ${HOW}. Ask is an experiment on https://recipeaha.com/?chat=1` }), {
     status: 405,
     headers: { ...HEADERS, allow: 'POST' },
   });

@@ -38,12 +38,12 @@ test('tags keep the order they were added in, so Backspace takes off the last on
 });
 
 test('each search has its own tab title', () => {
-  const home = 'finDish: one search';
+  const home = 'Recipe Aha: one search';
   assert.equal(titleFor([], home), home);
-  assert.equal(titleFor(['mapo tofu'], home), 'mapo tofu: finDish');
-  assert.equal(titleFor(['', 'ginger', 'tofu'], home), 'ginger and tofu: finDish');
-  assert.equal(titleFor(['fried rice', 'egg'], home), 'fried rice, egg: finDish');
-  assert.equal(titleFor(['a', 'b', 'c', 'd'], home), 'a, b, c and more: finDish');
+  assert.equal(titleFor(['mapo tofu'], home), 'mapo tofu: Recipe Aha');
+  assert.equal(titleFor(['', 'ginger', 'tofu'], home), 'ginger and tofu: Recipe Aha');
+  assert.equal(titleFor(['fried rice', 'egg'], home), 'fried rice, egg: Recipe Aha');
+  assert.equal(titleFor(['a', 'b', 'c', 'd'], home), 'a, b, c and more: Recipe Aha');
 });
 
 test('a dish name from the address cannot carry markup', () => {

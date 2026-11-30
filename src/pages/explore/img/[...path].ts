@@ -12,7 +12,7 @@ import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
-const UA = 'finDishExplore/1.0 (https://findish.now/about/) findish.now-worker';
+const UA = 'RecipeAhaExplore/1.0 (https://recipeaha.com/about/) recipeaha.com-worker';
 const YEAR = 60 * 60 * 24 * 365;
 const SHAPE = /^(thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/[^/]+(\/\d+px-[^/]+)?$/;
 

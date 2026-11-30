@@ -16,7 +16,7 @@ const vendor = join(root, 'vendor/explore');
 
 test('old addresses are pointed at /explore/, and the repo link is left alone', () => {
   assert.equal(rewrite('href="/world-cuisine/img/a.jpg"'), 'href="/explore/img/a.jpg"');
-  assert.equal(rewrite('https://kylepace.dev/world-cuisine/dish/pho/'), 'https://findish.now/explore/dish/pho/');
+  assert.equal(rewrite('https://kylepace.dev/world-cuisine/dish/pho/'), 'https://recipeaha.com/explore/dish/pho/');
   const repo = 'https://github.com/kyle-pace/world-cuisines/issues/new?title=';
   assert.equal(rewrite(repo), repo);
 });

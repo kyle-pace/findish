@@ -1,5 +1,5 @@
 // /explore/links.json: where the search and Explore meet (2026-11-27). Written at build time.
-//   dishes:      the explorer's dishes finDish has recipes for, by page ("dish/bibimbap":
+//   dishes:      the explorer's dishes Recipe Aha has recipes for, by page ("dish/bibimbap":
 //                { name, count }); src/lib/explore-links.mjs decides. A dish's page reads it
 //                to offer "Find recipes", and the search page to point a search that is
 //                exactly that dish at its page.

@@ -280,7 +280,7 @@ test('Claude sees videos, and creators who only have videos', async () => {
 });
 
 test('what Claude sees of a search: lists kept on errors, the link-out note left out', () => {
-  assert.deepEqual(summarize({ error: 'No cuisine matches "x".', cuisines: ['Thai'], source: 'https://findish.now/' }), { error: 'No cuisine matches "x".', cuisines: ['Thai'] });
+  assert.deepEqual(summarize({ error: 'No cuisine matches "x".', cuisines: ['Thai'], source: 'https://recipeaha.com/' }), { error: 'No cuisine matches "x".', cuisines: ['Thai'] });
   assert.deepEqual(summarize({ error: 'No creator matches "x".', creators: ['Maangchi'] }), { error: 'No creator matches "x".', creators: ['Maangchi'] });
   const none = summarize({ total_recipes: 0, recipes: [], notes: ['Vegetarian is a best guess.', 'Nothing in the index. These sites are not indexed here but can be searched directly.'], also_search: [{ name: 'Serious Eats', search: 'https://x' }] });
   assert.deepEqual(none, { total: 0, top: [], notes: ['Vegetarian is a best guess.'] });
@@ -445,7 +445,7 @@ test('a request to Claude that hangs is given up on', async () => {
 
 // ---- src/chat/request.mjs: guards for POST /api/chat ----
 
-const post = (body, headers = { 'content-type': 'application/json' }) => new Request('https://findish.now/api/chat', { method: 'POST', headers, body });
+const post = (body, headers = { 'content-type': 'application/json' }) => new Request('https://recipeaha.com/api/chat', { method: 'POST', headers, body });
 
 test('a request body must be JSON, labeled as JSON, and small', async () => {
   assert.deepEqual(await readJson(post('{"messages":[]}'), 8192), { value: { messages: [] } });
@@ -465,7 +465,7 @@ test('a body bigger than it claims is cut off while reading, not after', async (
       c.enqueue(new Uint8Array(1024).fill(32));
     },
   });
-  const req = new Request('https://findish.now/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: endless, duplex: 'half' });
+  const req = new Request('https://recipeaha.com/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: endless, duplex: 'half' });
   assert.equal((await readJson(req, 8192)).status, 413);
   assert.ok(pulled < 20, `read ${pulled} KB of an endless body`);
 });
@@ -479,10 +479,10 @@ test('/api/with reads its body the same way, without asking for a content-type',
     },
   });
   // No content-length and no content-type: what request.text() would have read to the end.
-  const req = new Request('https://findish.now/api/with', { method: 'POST', body: endless, duplex: 'half' });
+  const req = new Request('https://recipeaha.com/api/with', { method: 'POST', body: endless, duplex: 'half' });
   assert.equal((await readJson(req, 4096, { anyType: true })).status, 413);
   assert.ok(pulled < 12, `read ${pulled} KB of an endless body`);
-  const plain = new Request('https://findish.now/api/with', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{"with":["tofu"]}' });
+  const plain = new Request('https://recipeaha.com/api/with', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{"with":["tofu"]}' });
   assert.deepEqual(await readJson(plain, 4096, { anyType: true }), { value: { with: ['tofu'] } });
   const src = readFileSync(new URL('../pages/api/with.ts', import.meta.url), 'utf8');
   assert.match(src, /readJson\(request, MAX_BODY, \{ anyType: true \}\)/);

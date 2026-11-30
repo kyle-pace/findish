@@ -7,7 +7,7 @@
 // Build time only: this reads every explorer page model (about 9 MB), so import it from
 // prerendered pages, never from one rendered on request.
 // The staged copy (public/explore/app/, scripts/stage-explore.mjs) is used, not
-// vendor/explore/, so addresses and cookbook covers already point at finDish.
+// vendor/explore/, so addresses and cookbook covers already point at Recipe Aha.
 // @ts-expect-error: plain JS shared with the explorer's page browser
 import { renderItem } from '../../public/explore/app/render_item.js';
 import linksJson from '../../vendor/explore/data/catalog_links.json';

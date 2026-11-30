@@ -198,7 +198,18 @@ CI runs the check command where a project has one, the stack check (see "Default
 
 <!-- END principles -->
 
-## This project: Findish
+## This project: Recipe Aha! (was Findish)
+
+**Renamed 2026-11-29 (Kyle's call): finDish is now Recipe Aha!, at recipeaha.com.** He found "finDish" too odd (people read it "FIN-dish"), wanted "recipe" in the name and a .com, and registered recipeaha.com at Porkbun that day. What changed in this repo, and what hasn't yet:
+
+- **Done here:** recipeaha.com is the Worker's first Custom Domain (`wrangler.jsonc`; the zone is in Kyle's Cloudflare account) and the site's address everywhere it writes one: `site` in `astro.config.mjs` (canonical links, share cards), the sitemap, `robots.txt`, the home page's structured data, IndexNow (`.github/workflows/indexnow.yml`), the MCP address and the links the MCP server and `/api` answers hand out. The name on every page, title and share card is "Recipe Aha" in running text and "Recipe Aha!" where it stands as the brand (the wordmark, the home page's title, the structured data's `name`, the manifest). `SITE.name` in `src/lib/site.ts` stays "Recipe Aha" with no exclamation mark, because kp-design leaves a title alone only when it contains the site's name.
+- **The wordmark** (`src/components/Wordmark.astro`) is plain text: "Recipe" in ink, "Aha!" in tomato, bold, with an ordinary exclamation mark. Kyle looked at about thirty options and came back to this one. He doesn't want green as an accent in the brand, a tomato drawing, or the logo inside a search box.
+- **The icon is a stand-in** (Kyle: "until we come up with something better"): white "Aha!" on tomato, `public/favicon-v5.svg`, with the PNG, .ico and installed-app icons drawn from it by `node scripts/app-icons.mjs`. He wants the real icon to read as recipes; a tomato, a magnifier, a spoon and type alone have all been turned down.
+- **The tagline is still open.** Kyle floated "Find recipes from cooks worth knowing"; the home page keeps "Find a dish from recipe sites worth trusting." until he settles it.
+- **findish.now still answers and is not forwarded.** Analytics run on both hosts (`liveHosts`), the MCP server accepts both, and the app, Grocery Deals and Henwood builds that call findish.now keep working. Forwarding it (a 301 for pages, a 308 for `/mcp` and `/api/*` so POSTs survive) is the next step, and Google Search Console's change of address needs it.
+- **Not renamed yet:** this repo (kyle-pace/findish), the Worker (`recipe-search`), the app (kyle-pace/findish-app), the crawler's name (FindishBot, whose user agent still links to findish.now/about/), the MCP server's `name` (`findish`), the Amplitude project ("Findish", 910064), the Confluence page, the Slack channel, and anything stored on a device (`findish-saved`, `findish-recent-searches`, `findish-opened`: never rename these, or people lose what they saved). `google-site-verification` on the home page verifies findish.now; recipeaha.com needs its own property.
+- Everything below was written before the rename and says Findish, finDish and findish.now; read those as Recipe Aha and recipeaha.com unless the note is about history.
+
 
 Findish (findish.now; called Recipe search until 2026-11-16, when it moved off kylepace.dev/recipe-search/ to its own domain). One search box across the recipe sites Kyle trusts, from our own small index instead of Google. Part of the App Projects family with Seattle Grocery Deals and Henwood. The repo was called recipe-search until 2026-11-22.
 

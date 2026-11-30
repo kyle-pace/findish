@@ -74,6 +74,13 @@ A decision isn't finished until both lines are filled in. *Later* is a fine answ
 other side out without saying so is not. Newest first. When an entry stops being true, change
 it rather than adding a contradicting one below it.
 
+### 2026-11-29: finDish becomes Recipe Aha! (recipeaha.com)
+
+- **Decision (Kyle):** the product is renamed Recipe Aha!, with a plain two-tone wordmark ("Recipe" in ink, "Aha!" in tomato) and white "Aha!" on tomato as a stand-in icon until a better one is found.
+- **Web:** done. recipeaha.com is the site's address, every page says Recipe Aha, and findish.now still answers.
+- **App:** later. It still says finDish, uses the leaf D icon and reads `https://findish.now/index.json`, which keeps working. When it changes: the name, the icon, and the address it reads.
+- **Same or different:** the same name and wordmark on both sides once the app catches up; event names don't change.
+
 ### 2026-11-29: "Goes well with" on ingredient pages (pairings moved here from the Cooking reference)
 
 Kyle: pairings should move to finDish. They're counted from finDish's own recipes and are about ingredients, so they now live on each ingredient's page instead of on the Cooking reference (cooking.kylepace.net), which keeps techniques, coffee, fermentation, ratios and blends. The two sites stay separate, with a shared look (Kyle, same day).

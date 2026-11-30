@@ -1,8 +1,8 @@
 // What an ingredient goes well with, counted from the recipes in the index. Shown on each
 // ingredient page as "Goes well with" (src/components/BrowsePage.astro). Moved here from the
 // Cooking reference (kyle-pace/cooking-reference, its Pairings page) on 2026-11-29, Kyle's
-// call: pairings are counted from finDish's own recipes and are about ingredients, so they
-// belong on finDish's ingredient pages. Build time only; nothing ships to the browser.
+// call: pairings are counted from Recipe Aha's own recipes and are about ingredients, so they
+// belong on Recipe Aha's ingredient pages. Build time only; nothing ships to the browser.
 //
 // The score is the reference's (its src/lib/pairing-score.js, all-recipes view): how far above
 // chance two ingredients share recipes, with thin evidence discounted, plus credit for how much

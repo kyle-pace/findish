@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Copies the explorer (vendor/explore/, a word-for-word copy of kyle-pace/world-cuisines
 // kept fresh by scripts/sync-explore.mjs) into public/explore/app/ before every build, so
-// the Worker serves the globe, the page browser and Dish drop at findish.now/explore/app/.
+// the Worker serves the globe, the page browser and Dish drop at recipeaha.com/explore/app/.
 // The staged copy is generated and not committed.
 //
 // One file is added that the explorer doesn't have: data/web/daily.json, the dishes the
@@ -17,19 +17,19 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeDaily } from './featured-dishes.mjs';
 
-// [what the explorer says, what finDish says, where it has to be found at least once]
+// [what the explorer says, what Recipe Aha says, where it has to be found at least once]
 export const RULES = [
-  ['https://kylepace.dev/world-cuisine/', 'https://findish.now/explore/', 'html'],
+  ['https://kylepace.dev/world-cuisine/', 'https://recipeaha.com/explore/', 'html'],
   ['/world-cuisine/', '/explore/', 'html'],
-  ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("findish.now")', 'html'],
+  ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("recipeaha.com")', 'html'],
   ['Back to World cuisine', 'Back to Explore', 'html'],
   // One word for one thing (2026-11-26, model A in design/PLAN.md, "Search and Explore"):
-  // finDish never says "Browse"; the explorer's page browser is "Cuisines", as in the app.
+  // Recipe Aha never says "Browse"; the explorer's page browser is "Cuisines", as in the app.
   ['<a href="#/" aria-current="page">Browse</a>', '<a href="#/" aria-current="page">Cuisines</a>', 'html'],
   ['<a id="to-browse" href="web.html#/">Browse</a>', '<a id="to-browse" href="web.html#/">Cuisines</a>', 'html'],
   ['<h1>Browse every cuisine</h1>', '<h1>Every cuisine</h1>', 'html'],
   ['<p class="crumb"><a href="#/">Browse</a></p>', '<p class="crumb"><a href="#/">Cuisines</a></p>', 'html'],
-  // Cookbook covers come from finDish's own copies (public/covers/, npm run covers), never
+  // Cookbook covers come from Recipe Aha's own copies (public/covers/, npm run covers), never
   // from Open Library while someone is looking at a page. A book with no copy here shows
   // its title on a plain cover, as the explorer already does when a cover won't load.
   ['https://covers.openlibrary.org/b/isbn/${attr(b.isbn)}-M.jpg?default=false', '/covers/${attr(b.isbn)}.webp', 'html'],

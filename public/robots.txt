@@ -3,4 +3,4 @@ Allow: /
 Disallow: /mcp
 Disallow: /api/
 
-Sitemap: https://findish.now/sitemap.xml
+Sitemap: https://recipeaha.com/sitemap.xml

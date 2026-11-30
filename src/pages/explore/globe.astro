@@ -1,5 +1,5 @@
 ---
-// The globe (/explore/globe/): World cuisine's globe, framed with finDish's own header and
+// The globe (/explore/globe/): World cuisine's globe, framed with Recipe Aha's own header and
 // footer. It was the top of /explore/ until 2026-11-26, when Kyle gave it a page of its own
 // ("I do want it to be its own page... and very findable still"); Explore links to it from
 // its first lines. The globe itself is the explorer's index.html, staged at /explore/app/
@@ -19,12 +19,12 @@ const round = (n: number) => Math.floor(n / 10) * 10;
 ---
 
 <LabLayout
-  favicon="/favicon-v4.svg"
+  favicon="/favicon-v5.svg"
   site={SITE}
   bar={false}
   lab={{ name: 'the search', href: '/' }}
   about="/about/"
-  title="The globe: the world’s cuisines and dishes on a map | finDish"
+  title="The globe: the world’s cuisines and dishes on a map | Recipe Aha"
   description={`More than ${round(cuisines.length)} of the world’s cuisines and ${round(dishCount).toLocaleString('en-US')} dishes on one globe. Find where a dish is from and what goes in it, then find recipes from independent cooks.`}
   image="/explore/share.png"
   imageAlt="A dark globe with countries colored by continent and thin routes arcing between them."
@@ -76,7 +76,7 @@ const round = (n: number) => Math.floor(n / 10) * 10;
 
 <script>
   import { track } from 'kp-design/analytics';
-  // Load the globe, passing through a #cuisine link (findish.now/explore/#thai-cuisine)
+  // Load the globe, passing through a #cuisine link (recipeaha.com/explore/#thai-cuisine)
   const frame = document.querySelector<HTMLIFrameElement>('.frame iframe');
   if (frame?.dataset.src) frame.src = frame.dataset.src + location.hash;
   // The big button over the globe: does anyone take the full-screen view?

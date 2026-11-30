@@ -1,14 +1,15 @@
-// finDish's own domain settings for kp-design's LabLayout: the name in tab titles and
-// share cards, the Amplitude project, and the footer links. finDish started as a lab on
-// kylepace.dev and moved to findish.now on 2026-11-16.
+// Recipe Aha's own domain settings for kp-design's LabLayout: the name in tab titles and
+// share cards, the Amplitude project, and the footer links. Recipe Aha started as a lab on
+// kylepace.dev, moved to findish.now on 2026-11-16 as finDish, and was renamed Recipe Aha!
+// at recipeaha.com on 2026-11-29 (findish.now still answers).
 //
-// Analytics: finDish's own Amplitude project, "finDish" (910064), since 2026-11-16. Before
+// Analytics: Recipe Aha's own Amplitude project, "Recipe Aha" (910064), since 2026-11-16. Before
 // that it shared kylepace.dev's (902556), where its older events stay. The daily popularity
 // job (scripts/popularity.mjs) reads this project with the secrets AMPLITUDE_API_KEY and
 // AMPLITUDE_SECRET_KEY.
 // Explore (/explore/, added 2026-11-26, Kyle's call): World cuisine's globe and its pages for
 // every cuisine, dish and ingredient, moved here from kylepace.dev/world-cuisine/, plus the
-// week's recipe shelves (what was the unlisted Discover page). It is finDish's way to browse
+// week's recipe shelves (what was the unlisted Discover page). It is Recipe Aha's way to browse
 // when you don't know what to search for. Listed since 2026-11-26: the home page and the
 // footer link to it and /explore/ and /explore/ingredients/ are in the sitemap. Turning this
 // off takes all of that away again and asks search engines not to index them.
@@ -22,9 +23,9 @@ export const EXPLORE_LISTED = true;
 export const ASK_ENABLED = false;
 
 export const SITE = {
-  name: 'finDish',
-  analytics: { apiKey: '8c102a3b3b5f8f0206dd6883f2b389cf', liveHosts: ['findish.now'] },
-  // finDish has no top bar (Kyle, 2026-11-16): it's a standalone product, so the way
+  name: 'Recipe Aha',
+  analytics: { apiKey: '8c102a3b3b5f8f0206dd6883f2b389cf', liveHosts: ['recipeaha.com', 'findish.now'] },
+  // Recipe Aha has no top bar (Kyle, 2026-11-16): it's a standalone product, so the way
   // around is this footer.
   // Kept short (Kyle, 2026-11-26: "a bit too much in the footer", and his name was there
   // twice): kp-design adds "Send feedback" in front and "Made by Kyle Pace" above. What
@@ -41,6 +42,6 @@ export const SITE = {
   accessibilityHref: 'https://kylepace.dev/accessibility/',
   // "Send feedback" in the welcome dialog and first in every page's footer (Kyle,
   // 2026-11-23). Clicks send "Opened Feedback Link" (opened_from: welcome or footer).
-  feedback: 'mailto:mail@kylepace.net?subject=finDish%20feedback',
+  feedback: 'mailto:mail@kylepace.net?subject=Recipe%20Aha%20feedback',
 };
 

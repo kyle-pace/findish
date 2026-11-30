@@ -14,7 +14,7 @@ import LabLayout from 'kp-design/layouts/LabLayout.astro';
 import { SITE } from '../../../lib/site';
 import SiteHead from '../../../components/SiteHead.astro';
 // The staged copy, not vendor/explore/: staging is what points its addresses and cookbook
-// covers at finDish (scripts/stage-explore.mjs runs before every build and dev run).
+// covers at Recipe Aha (scripts/stage-explore.mjs runs before every build and dev run).
 // @ts-expect-error: plain JS shared with the explorer's page browser
 import { renderItem, bucketOf, summaryOf } from '../../../../public/explore/app/render_item.js';
 import '../../../styles/theme.css';
@@ -55,7 +55,7 @@ if (TYPES.has(type) && /^[a-z0-9-]+$/.test(slug)) {
   }
 }
 
-// A dish finDish has recipes for gets "Find recipes" (2026-11-27; /explore/links.json, written
+// A dish Recipe Aha has recipes for gets "Find recipes" (2026-11-27; /explore/links.json, written
 // at build time by src/lib/explore-links.mjs). The same words as the app's button. Without
 // the list, or for a dish with nothing here, the page is as it was.
 let dishSearch = '';
@@ -90,7 +90,7 @@ const rendered: string = item
 // make the first one the ink button. If the explorer's markup ever drops its actions row,
 // the button is left out rather than put somewhere odd.
 const html = findRecipes ? rendered.replace('<div class="actions">', `<div class="actions">${findRecipes}`) : rendered;
-const title = item ? `${item.t === 'cuisine' ? item.n : `${item.n}: ${LABEL[item.t]}`} on finDish` : 'Page not found on finDish';
+const title = item ? `${item.t === 'cuisine' ? item.n : `${item.n}: ${LABEL[item.t]}`} on Recipe Aha` : 'Page not found on Recipe Aha';
 const description = item ? summaryOf(item, 160) : 'Nothing here by that name.';
 // A page with a photo uses it for link previews; otherwise Explore's share card
 const shareImage = item?.img?.src ?? '/explore/share.png';
@@ -98,7 +98,7 @@ const shareAlt = item?.img ? `Photo of ${item.img.of ?? item.n}` : 'A dark globe
 ---
 
 <LabLayout
-  favicon="/favicon-v4.svg"
+  favicon="/favicon-v5.svg"
   site={SITE}
   bar={false}
   lab={{ name: 'the search', href: '/' }}
@@ -133,7 +133,7 @@ const shareAlt = item?.img ? `Photo of ${item.img.of ?? item.n}` : 'A dark globe
 </LabLayout>
 
 <script>
-  // An ingredient page's "recipes with …" button opens that search on finDish. The same
+  // An ingredient page's "recipes with …" button opens that search on Recipe Aha. The same
   // event the browse pages send for "Search all", so one chart covers every way in:
   // catalog ids only, never text.
   import { track } from 'kp-design/analytics';

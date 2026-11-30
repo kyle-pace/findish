@@ -1,4 +1,4 @@
-// finDish, in the browser. Loads the index once, then every keystroke searches it locally:
+// Recipe Aha, in the browser. Loads the index once, then every keystroke searches it locally:
 // no server and no search service. What's typed stays on the page, unless Ask is on and it
 // reads like a question (see the end of this file).
 //
@@ -76,7 +76,7 @@ const PAGE = 24;
 /** How many videos sit under the recipes before "Show all". */
 const VIDEOS_UNDER = 6;
 const MOST_SHOWN = 20 * PAGE; // as far as Back will reopen "Show more"
-// The tab's title could name the search ("mapo tofu: finDish"), which helps tell tabs and
+// The tab's title could name the search ("mapo tofu: Recipe Aha"), which helps tell tabs and
 // history apart. It stays off: Amplitude copies the page's title onto every page view and
 // click it records, so the typed words would leave the browser. Turn it on only once
 // kp-design's analytics strips "[Amplitude] Page Title" the way it strips the address.
@@ -740,7 +740,7 @@ function linkOnlyLine(): string {
 /**
  * Nothing matched. Offer what would: each thing asked for taken off, each typed word on its
  * own ("tacos, 88 recipes"), a closer spelling, and under them the home page's ideas. A
- * site finDish only links to (Serious Eats) is named when it was typed.
+ * site Recipe Aha only links to (Serious Eats) is named when it was typed.
  */
 function renderEmpty() {
   const fixes: { label: string; n: number; apply: () => void }[] = [];
@@ -1783,7 +1783,7 @@ async function shareSearch(btn: HTMLElement) {
   let how = '';
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'finDish', url });
+      await navigator.share({ title: 'Recipe Aha', url });
       how = 'share';
     } catch (e) {
       if ((e as Error).name === 'AbortError') return; // closed without sharing
@@ -1938,7 +1938,7 @@ function searched() {
 }
 
 /**
- * What the search was for, only as values from finDish's own lists, never typed text
+ * What the search was for, only as values from Recipe Aha's own lists, never typed text
  * (src/lib/known-term.mjs): the dish, ingredient, cuisine or creator the words are exactly,
  * and the tags and filters picked. Words that aren't a listed thing send `term_kind: 'none'`.
  */

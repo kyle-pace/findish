@@ -17,8 +17,8 @@ export const GET: APIRoute = () => {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[
-  ...dated.map((u) => `  <url><loc>https://findish.now${u}</loc><lastmod>${CRAWLED}</lastmod></url>`),
-  ...PAGES.map((u) => `  <url><loc>https://findish.now${u}</loc></url>`),
+  ...dated.map((u) => `  <url><loc>https://recipeaha.com${u}</loc><lastmod>${CRAWLED}</lastmod></url>`),
+  ...PAGES.map((u) => `  <url><loc>https://recipeaha.com${u}</loc></url>`),
 ].join('\n')}
 </urlset>
 `;

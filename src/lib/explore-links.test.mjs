@@ -1,4 +1,4 @@
-// A dish page under /explore/ offers "Find recipes" only for a dish finDish has recipes for.
+// A dish page under /explore/ offers "Find recipes" only for a dish Recipe Aha has recipes for.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

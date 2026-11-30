@@ -25,7 +25,7 @@ const lede =
     ? `${count} recipes that use ${b.name}, from ${cooks}.`
     : `${count} ${what} from ${cooks}.`;
 // An ingredient page's title says what you can make with it and from how many cooks:
-// "Celery recipes: mains, soups and sides from 35 cooks | finDish" (Kyle's pick, 2026-11-26,
+// "Celery recipes: mains, soups and sides from 35 cooks | Recipe Aha" (Kyle's pick, 2026-11-26,
 // over a count or a "ready in 30 minutes" hook). The courses and the number come from the
 // index, so they follow each weekly crawl. A page with fewer than two courses, or a title too
 // long for a search result, falls back to one course fewer, then to the cooks alone.
@@ -44,12 +44,12 @@ function withTitle(): string {
   const words = b.courses.map((c) => COURSE_WORDS[c.id]).filter(Boolean);
   for (const k of [3, 2]) {
     if (words.length < k) continue;
-    const t = `${Name} recipes: ${andList(words.slice(0, k))} from ${cookCount} | finDish`;
+    const t = `${Name} recipes: ${andList(words.slice(0, k))} from ${cookCount} | Recipe Aha`;
     if (t.length <= 65) return t;
   }
-  return `${Name} recipes from ${b.creators.length === 1 ? cooks : cookCount.replace('cooks', 'independent cooks')} | finDish`;
+  return `${Name} recipes from ${b.creators.length === 1 ? cooks : cookCount.replace('cooks', 'independent cooks')} | Recipe Aha`;
 }
-const title = b.kind === 'with' ? withTitle() : `${b.heading} from independent cooks: finDish`;
+const title = b.kind === 'with' ? withTitle() : `${b.heading} from independent cooks: Recipe Aha`;
 // "A, B, C and more", not "A, B and C and more".
 const names = b.creators.length > 3 ? `${b.creators.slice(0, 3).map((x) => x.creator.name).join(', ')} and more` : andList(b.creators.map((x) => x.creator.name));
 // An ingredient page's description also says how many are quick, for searches like "quick
@@ -74,14 +74,14 @@ const pairs = pairingsFor(b);
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 const searchAll = `Search all ${count} ${what}`;
 const openedFrom = b.kind === 'with' ? 'ingredient' : b.kind;
-const url = (path: string) => new URL(path, 'https://findish.now').href;
+const url = (path: string) => new URL(path, 'https://recipeaha.com').href;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'finDish', item: url('/') },
+        { '@type': 'ListItem', position: 1, name: 'Recipe Aha', item: url('/') },
         { '@type': 'ListItem', position: 2, name: 'Explore', item: url('/explore/') },
         { '@type': 'ListItem', position: 3, name: b.heading, item: url(b.path) },
       ],
@@ -97,7 +97,7 @@ const ld = {
 ---
 
 <LabLayout
-  favicon="/favicon-v4.svg"
+  favicon="/favicon-v5.svg"
   site={SITE}
   bar={false}
   lab={{ name: 'the search', href: '/' }}
@@ -105,7 +105,7 @@ const ld = {
   title={title}
   description={description}
   image="/og.png"
-  imageAlt="finDish: a search box holding ginger and tofu. Recipes from The Woks of Life, Hot Thai Kitchen, Smitten Kitchen and more."
+  imageAlt="Recipe Aha: a search box holding ginger and tofu. Recipes from The Woks of Life, Hot Thai Kitchen, Smitten Kitchen and more."
   themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
 >
   <link slot="head" rel="manifest" href="/manifest.webmanifest" />

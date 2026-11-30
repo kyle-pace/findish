@@ -1,6 +1,6 @@
 {
-  "name": "finDish",
-  "short_name": "finDish",
+  "name": "Recipe Aha!",
+  "short_name": "Recipe Aha",
   "description": "One search for recipes from sites worth trusting. Every recipe opens on its own site.",
   "start_url": "/",
   "scope": "/",

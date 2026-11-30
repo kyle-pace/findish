@@ -1,4 +1,4 @@
-// finDish as an MCP server, at findish.now/mcp: lets an AI assistant
+// Recipe Aha as an MCP server, at recipeaha.com/mcp: lets an AI assistant
 // (Claude, ChatGPT, anything that speaks MCP over Streamable HTTP) search the same index the
 // page uses. Read-only, no sign-in, and nothing about the person asking is kept or logged.
 //
@@ -26,7 +26,7 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: 
 const json = (value: Record<string, unknown>) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value) }], structuredContent: value });
 const failed = (e: unknown) => ({
   isError: true,
-  content: [{ type: 'text' as const, text: `Could not search right now: ${e instanceof Error ? e.message : 'unknown error'}. Try again in a minute, or use https://findish.now/` }],
+  content: [{ type: 'text' as const, text: `Could not search right now: ${e instanceof Error ? e.message : 'unknown error'}. Try again in a minute, or use https://recipeaha.com/` }],
 });
 
 const strings = z.array(z.string()).max(25);
@@ -85,7 +85,7 @@ const SOURCES_OUTPUT = z.looseObject({
       recipes: z.number().optional().describe('Written recipes in the index. Missing means none: this creator is videos only.'),
       videos: z.number().optional(),
       youtube: z.string().optional(),
-      page: z.string().optional().describe('Their page on finDish, with every way to back them.'),
+      page: z.string().optional().describe('Their page on Recipe Aha, with every way to back them.'),
       support: z.array(z.looseObject({ label: z.string(), url: z.string(), kind: z.string().optional() })).optional(),
     }),
   ),
@@ -103,7 +103,7 @@ const say = (text: string) => ({ messages: [{ role: 'user' as const, content: { 
 
 function createServer(origin: string) {
   const server = new McpServer(
-    { name: 'findish', title: 'finDish', version: VERSION, websiteUrl: 'https://findish.now/' },
+    { name: 'findish', title: 'Recipe Aha', version: VERSION, websiteUrl: 'https://recipeaha.com/' },
     {
       // This server keeps nothing between requests, so it can never tell a client that its
       // list of tools or prompts changed. Say so, instead of the SDK's default of "it might".
@@ -166,7 +166,7 @@ function createServer(origin: string) {
     {
       title: 'Sources and cuisines',
       description:
-        'Who is in the recipe index: each creator with their site, how many recipes and videos (a creator with videos and no recipes is a YouTube channel only), ways to support them (memberships and Patreon, cookbooks and shops, then free ways to follow, each marked join, buy or follow) and their page on finDish. Also the cuisines and courses that can be filtered on, with how many recipes carry each label, and sites that are not indexed but can be searched directly.',
+        'Who is in the recipe index: each creator with their site, how many recipes and videos (a creator with videos and no recipes is a YouTube channel only), ways to support them (memberships and Patreon, cookbooks and shops, then free ways to follow, each marked join, buy or follow) and their page on Recipe Aha. Also the cuisines and courses that can be filtered on, with how many recipes carry each label, and sites that are not indexed but can be searched directly.',
       inputSchema: z.object({}),
       outputSchema: SOURCES_OUTPUT,
       annotations: READ_ONLY,
@@ -190,7 +190,7 @@ function createServer(origin: string) {
       argsSchema: z.object({ ingredients: z.string().max(300).describe("What you have, separated by commas: 'chicken thighs, bok choy, rice'") }),
     },
     ({ ingredients }) =>
-      say(`Use finDish's search_recipes to find recipes I can cook with: ${ingredients}. Show the ones that use the most of them first, say what else each needs, and link each to its original site.`),
+      say(`Use Recipe Aha's search_recipes to find recipes I can cook with: ${ingredients}. Show the ones that use the most of them first, say what else each needs, and link each to its original site.`),
   );
   server.registerPrompt(
     'find_dish',
@@ -199,10 +199,10 @@ function createServer(origin: string) {
       description: 'Find recipes and videos for a dish by name.',
       argsSchema: z.object({ dish: z.string().max(200).describe("The dish: 'mapo tofu'") }),
     },
-    ({ dish }) => say(`Use finDish's search_recipes to find recipes and videos for ${dish}. Give a few from different creators, each with its link and the site it is from. Don't write out the method.`),
+    ({ dish }) => say(`Use Recipe Aha's search_recipes to find recipes and videos for ${dish}. Give a few from different creators, each with its link and the site it is from. Don't write out the method.`),
   );
-  server.registerPrompt('whats_new', { title: 'New this week', description: 'The recipes finDish found in the last week.' }, () =>
-    say("Use finDish's search_recipes with new_only true to show me the recipes found this week, each with its link and the site it is from."),
+  server.registerPrompt('whats_new', { title: 'New this week', description: 'The recipes Recipe Aha found in the last week.' }, () =>
+    say("Use Recipe Aha's search_recipes with new_only true to show me the recipes found this week, each with its link and the site it is from."),
   );
 
   return server;
@@ -210,7 +210,7 @@ function createServer(origin: string) {
 
 // Where a person who opens the address in a browser is sent: the For AI assistants page
 // (assistants.astro), which has the Add to Claude button and the address to copy.
-const PAGE = 'https://findish.now/assistants/';
+const PAGE = 'https://recipeaha.com/assistants/';
 
 export const ALL: APIRoute = async ({ request, locals }) => {
   // A person opening the address in a browser is sent to the page about it, not shown an error.
@@ -228,7 +228,7 @@ export const ALL: APIRoute = async ({ request, locals }) => {
   const handler = createMcpHandler(() => createServer(origin), {
     route: ROUTE,
     // The handler only answers hosts it knows: the live domain, and localhost for `npm run preview`.
-    allowedHostnames: ['findish.now', 'www.findish.now', 'localhost', '127.0.0.1'],
+    allowedHostnames: ['recipeaha.com', 'www.recipeaha.com', 'findish.now', 'www.findish.now', 'localhost', '127.0.0.1'],
     // Any website may call this from a browser (assistants that run in a web page do). The
     // SDK's default refuses every Origin but localhost with a 403. That check exists to stop
     // another site from using a visitor's sign-in or reaching a server on their own machine;

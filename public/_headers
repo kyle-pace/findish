@@ -26,7 +26,7 @@
 # Explore's full-screen globe, page browser and their data (public/explore/app/, staged by
 # scripts/stage-explore.mjs). Kept out of search engines: they are an app and its data
 # files, and /explore/ is the page meant to be found. The globe is shown inside a frame on
-# /explore/, so these files alone may be framed, and only by finDish's own pages.
+# /explore/, so these files alone may be framed, and only by Recipe Aha's own pages.
 /explore/app/*
   X-Robots-Tag: noindex
   ! X-Frame-Options

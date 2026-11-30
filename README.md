@@ -51,7 +51,7 @@ npm run preview   # builds, then runs it the way Cloudflare will
 | The floor that stops a build with far fewer recipes or videos than the last crawl counted, or with a site or channel missing from the list of sources | `scripts/index-floor.mjs` (tests beside it); `--allow-drop` when the drop is real |
 | Ingredient matching and the source list | `vendor/kitchen-catalog/` (refresh with `npm run sync-catalog`), read through `crawler/lib/sources.mjs` |
 | Links to World cuisine (the line above a one-cuisine search) | `vendor/world-cuisine/notes.json` from World cuisine (refresh with `npm run sync-world-cuisine`), sentence rules in `scripts/world-cuisine.mjs` |
-| Page shell (back link, footer line, analytics) | `LabLayout` from [kp-design](https://github.com/kyle-pace/kp-design), with Findish's own settings in `src/lib/site.ts` |
+| Page shell (back link, footer line, analytics) | `LabLayout` from [kp-design](https://github.com/kyle-pace/kp-design), with Recipe Aha's own settings in `src/lib/site.ts` |
 | Its own look (colors) | `src/styles/theme.css` |
 | Creator pages (`/creators/` and `/creators/<id>/`) | `src/pages/creators/`, built from `src/lib/creators.ts`; styles in `src/styles/creators.css` |
 | Sorting support links into join, buy and follow | `scripts/support.mjs` (tests in `scripts/support.test.mjs`) |
@@ -64,11 +64,11 @@ npm run preview   # builds, then runs it the way Cloudflare will
 | Share cards | `design/og*.html`, rendered to `public/og*.png` |
 | Outside hosts (recipe photos) | `.agents/allowed-hosts.txt` |
 
-It's its own Cloudflare Worker, `recipe-search`, with findish.now as its Custom Domain in `wrangler.jsonc`. Cloudflare Workers Builds deploys `main` (build `npm run build`, deploy `npx wrangler deploy`), so each Monday's crawl ships a fresh index on its own.
+It's its own Cloudflare Worker, `recipe-search`, with recipeaha.com as its main Custom Domain in `wrangler.jsonc` (findish.now is still a second Custom Domain, so old links keep working). Cloudflare Workers Builds deploys `main` (build `npm run build`, deploy `npx wrangler deploy`), so each Monday's crawl ships a fresh index on its own.
 
 ## For AI assistants (MCP)
 
-The same index is searchable by AI assistants over MCP (Model Context Protocol, the standard way to give an assistant tools) at `https://findish.now/mcp`. Read-only, no sign-in, nothing about the person asking is kept.
+The same index is searchable by AI assistants over MCP (Model Context Protocol, the standard way to give an assistant tools) at `https://recipeaha.com/mcp` (the old `https://findish.now/mcp` still answers). Read-only, no sign-in, nothing about the person asking is kept.
 
 | Tool | What it answers |
 | --- | --- |
@@ -83,11 +83,11 @@ The same index is searchable by AI assistants over MCP (Model Context Protocol, 
 | The server's address, the Claude link and the page paths | `src/lib/assistants.ts` |
 | Try every tool with the official MCP client | `npm run preview`, then `npm run try-mcp` (add the live address to check a deploy) |
 
-To connect: the For AI assistants page has an Add to Claude button and the address (findish.now/assistants/, `src/pages/assistants.astro`). The privacy page, which is also the privacy policy for a Connectors Directory listing, is findish.now/privacy/. By hand in Claude: Customize > Connectors > Add custom connector, and paste the address. In Claude Code, `claude mcp add --transport http findish https://findish.now/mcp`.
+To connect: the For AI assistants page has an Add to Claude button and the address (recipeaha.com/assistants/, `src/pages/assistants.astro`). The privacy page, which is also the privacy policy for a Connectors Directory listing, is recipeaha.com/privacy/. By hand in Claude: Customize > Connectors > Add custom connector, and paste the address. In Claude Code, `claude mcp add --transport http recipe-aha https://recipeaha.com/mcp`.
 
 ## Ask (an experiment)
 
-At [findish.now/?chat=1](https://findish.now/?chat=1) only: type a question in the search box ("what can I make with fish, kimchi and onions?") and Claude (Haiku 5.5, through Anthropic's API) turns it into a Findish search, which the page shows like any other. Nothing is sent until the person picks "Ask: …" from the suggestions, which say it goes to Claude; "Search for these words" searches on the device instead. Claude never writes recipe names or links; it only picks the search. Nothing typed is kept.
+At [recipeaha.com/?chat=1](https://recipeaha.com/?chat=1) only: type a question in the search box ("what can I make with fish, kimchi and onions?") and Claude (Haiku 5.5, through Anthropic's API) turns it into a Recipe Aha search, which the page shows like any other. Nothing is sent until the person picks "Ask: …" from the suggestions, which say it goes to Claude; "Search for these words" searches on the device instead. Claude never writes recipe names or links; it only picks the search. Nothing typed is kept.
 
 | What | Where |
 | --- | --- |

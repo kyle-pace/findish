@@ -207,13 +207,13 @@ CI runs the check command where a project has one, the stack check (see "Default
 - **The icon is a stand-in** (Kyle: "until we come up with something better"): white "Aha!" on tomato, `public/favicon-v5.svg`, with the PNG, .ico and installed-app icons drawn from it by `node scripts/app-icons.mjs`. He wants the real icon to read as recipes; a tomato, a magnifier, a spoon and type alone have all been turned down.
 - **The tagline is still open.** Kyle floated "Find recipes from cooks worth knowing"; the home page keeps "Find a dish from recipe sites worth trusting." until he settles it.
 - **findish.now still answers and is not forwarded.** Analytics run on both hosts (`liveHosts`), the MCP server accepts both, and the app, Grocery Deals and Henwood builds that call findish.now keep working. Forwarding it (a 301 for pages, a 308 for `/mcp` and `/api/*` so POSTs survive) is the next step, and Google Search Console's change of address needs it.
-- **Not renamed yet:** this repo (kyle-pace/findish), the Worker (`recipe-search`), the app (kyle-pace/findish-app), the crawler's name (FindishBot, whose user agent still links to findish.now/about/), the MCP server's `name` (`findish`), the Amplitude project ("Findish", 910064), the Confluence page, the Slack channel, and anything stored on a device (`findish-saved`, `findish-recent-searches`, `findish-opened`: never rename these, or people lose what they saved). `google-site-verification` on the home page verifies findish.now; recipeaha.com needs its own property.
+- **Not renamed yet:** this repo (kyle-pace/findish), the Worker (`recipe-search`), the app (kyle-pace/findish-app), the crawler's name (FindishBot, whose user agent still links to findish.now/about/), the MCP server's `name` (`findish`), the Amplitude project ("Findish", 910064), the Slack channel, and anything stored on a device (`findish-saved`, `findish-recent-searches`, `findish-opened`: never rename these, or people lose what they saved). `google-site-verification` on the home page verifies findish.now; recipeaha.com needs its own property.
 - Everything below was written before the rename and says Findish, finDish and findish.now; read those as Recipe Aha and recipeaha.com unless the note is about history.
 
 
 Findish (findish.now; called Recipe search until 2026-11-16, when it moved off kylepace.dev/recipe-search/ to its own domain). One search box across the recipe sites Kyle trusts, from our own small index instead of Google. Part of the App Projects family with Seattle Grocery Deals and Henwood. The repo was called recipe-search until 2026-11-22.
 
-- **Plan and decisions** live in Confluence: App Projects space (APPS), page "Findish" (6848557) and its child pages. Keep it current when anything here changes.
+- **Plan and decisions** live in Confluence: App Projects space (APPS), page "Recipe Aha! (was finDish, Recipe search)" (6848557) and its child pages. Keep it current when anything here changes.
 - **Docs mirror** in the claude.ai App Development project: `recipe-search/overview.md`.
 
 ### Rules for collecting data

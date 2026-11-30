@@ -4,6 +4,16 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "recipe-search",
   "compatibility_date": "2026-11-01",
+  // Our own entry point (src/worker.ts): it forwards findish.now to recipeaha.com, then
+  // hands the request to Astro's handler. `run_worker_first` is what lets it see page
+  // requests: by default Cloudflare serves a built page from its files without running the
+  // Worker. The folders left out (`!`) are big static files that never need forwarding, so
+  // they stay free and don't count toward the Worker's daily requests.
+  "main": "./src/worker.ts",
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/_astro/*", "!/i/*", "!/explore/app/*", "!/covers/*", "!/icons/*"]
+  },
   // Node built-ins for the MCP endpoint (src/pages/recipe-search/mcp.ts); its SDK uses them.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
@@ -21,8 +31,8 @@
   ],
   // recipeaha.com (added 2026-11-29, when finDish became Recipe Aha!) is the main address:
   // the site's canonical links, sitemap and MCP address all use it. Its zone is in the same
-  // Cloudflare account, registered at Porkbun. findish.now still answers, so older builds of
-  // the app, Grocery Deals and Henwood keep working; it isn't forwarded yet.
+  // Cloudflare account, registered at Porkbun. findish.now forwards there (src/worker.ts), except
+  // /mcp, /api/* and the data files older builds of the app, Grocery Deals and Henwood read.
   "routes": [
     { "pattern": "recipeaha.com", "custom_domain": true },
     { "pattern": "findish.now", "custom_domain": true }

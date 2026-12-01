@@ -5769,22 +5769,6 @@
       }
     },
     {
-      "id": "vanillabeancuisine",
-      "name": "Vanilla Bean Cuisine",
-      "url": "https://www.vanillabeancuisine.com",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "American cuisine"
-      ],
-      "note": "American home cooking from Molly; was filed as French by mistake.",
-      "collect": {
-        "status": "not-checked",
-        "reason": "Checked 2026-12-01: robots.txt allows us (it blocks some AI crawlers by name) and 4 of 4 sampled pages carried recipe data, but its recipes are labelled American (orzo salad, cream of crab soup), not French, so it was not added for French.",
-        "checked": "2026-12-01"
-      }
-    },
-    {
       "id": "spanishsabores",
       "name": "Spanish Sabores",
       "url": "https://spanishsabores.com",

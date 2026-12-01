@@ -2030,6 +2030,281 @@
       }
     },
     {
+      "id": "norecipes",
+      "name": "No Recipes",
+      "url": "https://norecipes.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Japanese Chinese cuisine"
+      ],
+      "note": "Marc Matsumoto, a Tokyo-based former chef, with Japanese home cooking and Japanese-style Chinese dishes.",
+      "region": "asia-east",
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "include": "^https://norecipes\\.com/[^/]+/?$",
+        "default_cuisine": "Japanese",
+        "size": "about 570 posts"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "Newsletter",
+            "url": "https://marcmatsumoto.substack.com"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@norecipes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chitrasfoodbook",
+      "name": "Chitra's Food Book",
+      "url": "https://chitrasfoodbook.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Tamil cuisine",
+        "Karnataka cuisine"
+      ],
+      "note": "Chennai-based home cook's blog of everyday Tamil vegetarian recipes.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "microdata",
+        "include": "^https://chitrasfoodbook\\.com/[^/]+/?$",
+        "default_cuisine": "Indian",
+        "size": "about 970 posts"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@ChitrasFoodBookRecipes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cookingfromheart",
+      "name": "Cooking From Heart",
+      "url": "https://cookingfromheart.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Tamil cuisine"
+      ],
+      "note": "Tamil Nadu section of a South Indian vegetarian home cooking blog.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "json-ld",
+        "include": "^https://cookingfromheart\\.com/[^/]+/?$",
+        "default_cuisine": "Indian",
+        "size": "about 1,000 posts"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCMRGfELyZ1xek6upXlh9NkQ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dailycookingquest",
+      "name": "Daily Cooking Quest",
+      "url": "https://dailycookingquest.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Indonesian cuisine"
+      ],
+      "note": "Indonesian home cook Anita's blog with a large archive of Indonesian recipes.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "json-ld",
+        "include": "^https://dailycookingquest\\.com/[^/]+\\.html$",
+        "default_cuisine": "Indonesian",
+        "size": "about 840 pages"
+      }
+    },
+    {
+      "id": "hildaskitchenblog",
+      "name": "Hilda's Kitchen Blog",
+      "url": "https://hildaskitchenblog.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Assyrian cuisine"
+      ],
+      "note": "Assyrian home cook Hilda Sterner's blog, with a dedicated Assyrian recipes category.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "include": "^https://hildaskitchenblog\\.com/recipe/[^/]+/?$",
+        "size": "about 700 posts"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "Her cookbooks",
+            "url": "https://hildaskitchenblog.com/cook-book/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olgasflavorfactory",
+      "name": "Olga's Flavor Factory",
+      "url": "https://www.olgasflavorfactory.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Russian cuisine"
+      ],
+      "note": "Russian-born home cook Olga's blog, with a dedicated Russian recipes category.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "size": "about 700 posts",
+        "notes": [
+          "include: none; recipes sit under /recipes/<section>/ and seasonal sections like /autumn-favorites/, and pages without recipe data are skipped"
+        ]
+      },
+      "support": {
+        "links": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/user/OlgasFlavorFactory"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jewishfoodsociety",
+      "name": "Jewish Food Society",
+      "url": "https://www.jewishfoodsociety.org",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Bukharan Jewish cuisine"
+      ],
+      "note": "Nonprofit archive of Jewish family recipes from around the world, each with the story of the family behind it.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "json-ld",
+        "include": "^https://www\\.jewishfoodsociety\\.org/recipes/[^/]+/?$",
+        "default_cuisine": "Jewish",
+        "size": "about 925 recipes"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "Donate",
+            "url": "https://www.jewishfoodsociety.org/donate"
+          },
+          {
+            "label": "Cookbook",
+            "url": "https://www.jewishfoodsociety.org/page/cookbook"
+          },
+          {
+            "label": "Shop",
+            "url": "https://www.jewishfoodsociety.org/shop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hungrylankan",
+      "name": "Hungry Lankan",
+      "url": "https://www.hungrylankan.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Sri Lankan cuisine"
+      ],
+      "note": "Roshani Wickramasinghe, born in Sri Lanka and now in the US, with Sri Lankan curries, sambols and short eats.",
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "include": "^https?://www\\.hungrylankan\\.com/recipes/[^/]+/?$",
+        "default_cuisine": "Sri Lankan",
+        "size": "about 220 recipes"
+      },
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      }
+    },
+    {
+      "id": "palestineinadish",
+      "name": "Palestine in a Dish",
+      "url": "https://palestineinadish.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Palestinian cuisine"
+      ],
+      "note": "Wafa's blog of her mother's traditional Palestinian recipes and her own dishes built on those flavors.",
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "include": "^https://palestineinadish\\.com/recipes/[^/]+/?$",
+        "default_cuisine": "Palestinian",
+        "size": "about 190 recipes"
+      },
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-11-30: robots.txt allows us, its terms or policy pages say nothing against indexing, and sampled recipe pages carry full recipe data. Kyle kept it in the 2026-11-30 review.",
+        "checked": "2026-11-30"
+      }
+    },
+    {
       "id": "kitchenbutterfly",
       "name": "Kitchen Butterfly",
       "url": "https://www.kitchenbutterfly.com/about-2",
@@ -3436,23 +3711,6 @@
       }
     },
     {
-      "id": "norecipes",
-      "name": "No Recipes: Japanese Chinese",
-      "url": "https://norecipes.com/recipe/cuisine/japanese-chinese/",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Japanese Chinese cuisine"
-      ],
-      "note": "Japanese Chinese recipe category on Marc Matsumoto's food site.",
-      "region": "asia-east",
-      "collect": {
-        "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 4 of 4 sampled pages carried recipe data, and nothing against indexing was found on its policy pages. Read its terms by hand and test-crawl before adding.",
-        "checked": "2026-11-18"
-      }
-    },
-    {
       "id": "harighotra",
       "name": "Hari Ghotra",
       "url": "https://www.harighotra.co.uk/indian-recipes",
@@ -3499,42 +3757,8 @@
       "region": "asia-rest",
       "collect": {
         "status": "permission-needed",
-        "reason": "Its Privacy & Terms page says not to use its content without written consent. robots.txt allows crawling and pages carry full recipe data.",
-        "checked": "2026-11-18"
-      }
-    },
-    {
-      "id": "dailycookingquest",
-      "name": "Daily Cooking Quest",
-      "url": "https://dailycookingquest.com/cuisines/indonesian.html",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Indonesian cuisine"
-      ],
-      "note": "Indonesian home cook Anita's blog with a large archive of Indonesian recipes.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 4 of 4 sampled pages carried recipe data, and no terms or policy page was found. Read its terms by hand and test-crawl before adding. Kyle looked on 2026-11-18 and left it out for now.",
-        "checked": "2026-11-18"
-      }
-    },
-    {
-      "id": "olgasflavorfactory",
-      "name": "Olga's Flavor Factory",
-      "url": "https://www.olgasflavorfactory.com/category/russianrecipes/",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Russian cuisine"
-      ],
-      "note": "Russian-born home cook Olga's blog, with a dedicated Russian recipes category.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 3 of 4 sampled pages carried recipe data, and nothing against indexing was found on its policy pages. Read its terms by hand and test-crawl before adding.",
-        "checked": "2026-11-18"
+        "reason": "Its Privacy & Terms page says not to use its content without written consent. robots.txt allows crawling and pages carry full recipe data. Kyle kept it in the 2026-11-30 review; not used because of these terms, and he chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -3594,7 +3818,9 @@
       "note": "Recipe archive focused on documenting Singaporean heritage dishes.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "no-recipe-data",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -3609,7 +3835,9 @@
       "note": "Afghan-American Humaira Ghilzai's blog on Afghan food and culture.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "no-recipe-data",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -3768,8 +3996,8 @@
       "region": "asia-rest",
       "collect": {
         "status": "permission-needed",
-        "reason": "Its terms ask that nothing on the site (photos, text or other work) be used in a website or app without written permission (vegrecipesofindia@gmail.com). robots.txt allows crawling and pages carry full recipe data.",
-        "checked": "2026-11-18"
+        "reason": "Its terms ask that nothing on the site (photos, text or other work) be used in a website or app without written permission (vegrecipesofindia@gmail.com). robots.txt allows crawling and pages carry full recipe data. Kyle kept it in the 2026-11-30 review; not used because of these terms, and he chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -3821,9 +4049,9 @@
       "note": "Chettinad-tagged recipes on Archana Doshi's large Indian recipe site.",
       "region": "asia-rest",
       "collect": {
-        "status": "ready",
-        "reason": "Kyle to decide: robots.txt says search=yes, ai-train=no and blocks about 40 AI and SEO crawlers by name; terms forbid copying or publication without written consent. About 10,000 pages, with Hindi copies to leave out. robots.txt allows us and pages carry recipe data. Kyle looked on 2026-11-18 and left it out for now.",
-        "checked": "2026-11-18"
+        "status": "permission-needed",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its terms forbid copying or publication without written consent, so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -3859,41 +4087,6 @@
       "region": "asia-rest",
       "collect": {
         "status": "not-checked"
-      }
-    },
-    {
-      "id": "cookingfromheart",
-      "name": "Cooking From Heart (Tamil Nadu)",
-      "url": "https://cookingfromheart.com/category/tamilnadu-special/",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Tamil cuisine"
-      ],
-      "note": "Tamil Nadu section of a South Indian vegetarian home cooking blog.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 3 of 4 sampled pages carried recipe data, and nothing against indexing was found on its policy pages. Read its terms by hand and test-crawl before adding.",
-        "checked": "2026-11-18"
-      }
-    },
-    {
-      "id": "chitrasfoodbook",
-      "name": "Chitra's Food Book",
-      "url": "https://chitrasfoodbook.com/?p=5163",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Tamil cuisine",
-        "Karnataka cuisine"
-      ],
-      "note": "Chennai-based home cook's blog of everyday Tamil vegetarian recipes.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 4 of 4 sampled pages carried recipe data, and nothing against indexing was found on its policy pages. robots.txt blocks 18 AI or other crawlers by name, not us. Read its terms by hand and test-crawl before adding.",
-        "checked": "2026-11-18"
       }
     },
     {
@@ -4023,7 +4216,9 @@
       "note": "Blog of recipes from and inspired by North-East India.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "no-recipe-data",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -4038,7 +4233,9 @@
       "note": "Blog dedicated to Assamese home cooking.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "no-recipe-data",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -4099,38 +4296,6 @@
         "Udupi cuisine"
       ],
       "note": "Blog dedicated to traditional Udupi and coastal Karnataka vegetarian dishes.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 4 of 4 sampled pages carried recipe data, and nothing against indexing was found on its policy pages. Read its terms by hand and test-crawl before adding.",
-        "checked": "2026-11-18"
-      }
-    },
-    {
-      "id": "jewishfoodsociety",
-      "name": "Jewish Food Society: Bukharian and Central Asian Jewish recipes",
-      "url": "https://www.jewishfoodsociety.org/collections/bukharian-central-asian-jewish-recipes",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Bukharan Jewish cuisine"
-      ],
-      "note": "Nonprofit archive of family recipes, with a Bukharian collection.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "not-checked"
-      }
-    },
-    {
-      "id": "hildaskitchenblog",
-      "name": "Hilda's Kitchen Blog (Assyrian)",
-      "url": "https://hildaskitchenblog.com/recipe/category/assyrian",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Assyrian cuisine"
-      ],
-      "note": "Assyrian home cook Hilda Sterner's blog, with a dedicated Assyrian recipes category.",
       "region": "asia-rest",
       "collect": {
         "status": "ready",
@@ -5983,6 +6148,97 @@
             "isbn": "9781624148637"
           }
         ]
+      }
+    },
+    {
+      "id": "azcookbook",
+      "name": "AZ Cookbook",
+      "url": "https://azcookbook.com",
+      "cuisines": [
+        "Azerbaijani cuisine"
+      ],
+      "note": "Blog of Feride Buyuran, author of the Azerbaijani cookbook Pomegranates and Saffron.",
+      "support": {
+        "links": [
+          {
+            "label": "Book: Pomegranates and Saffron",
+            "url": "https://azcookbook.com/product/pomegranates-and-saffron/"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/user/azcookbook"
+          }
+        ],
+        "books": [
+          {
+            "title": "Pomegranates and Saffron",
+            "isbn": "9780996173124"
+          }
+        ]
+      },
+      "kind": "site",
+      "vetted": false,
+      "region": "asia-rest",
+      "collect": {
+        "status": "no-recipe-data",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read, so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
+      }
+    },
+    {
+      "id": "dinewithdina",
+      "name": "Dine with Dina",
+      "url": "https://dinewithdina.co.uk",
+      "cuisines": [
+        "Omani cuisine"
+      ],
+      "note": "Dina Macki, British Omani author of Bahari: Recipes from an Omani Kitchen.",
+      "support": {
+        "links": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@DinewithDina"
+          }
+        ],
+        "books": [
+          {
+            "title": "Bahari",
+            "isbn": "9780744092356"
+          }
+        ]
+      },
+      "kind": "site",
+      "vetted": false,
+      "region": "asia-rest",
+      "collect": {
+        "status": "no-recipe-data",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read, so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
+      }
+    },
+    {
+      "id": "hsaba",
+      "name": "hsa*ba",
+      "url": "https://hsaba.com",
+      "cuisines": [
+        "Burmese cuisine"
+      ],
+      "note": "Tin Cho Chaw, author of the Burmese cookbook hsa*ba, with family recipes and ingredient guides.",
+      "support": {
+        "links": [
+          {
+            "label": "Book: hsa*ba",
+            "url": "https://hsaba.com/product/hsaba-burmese-cookbook"
+          }
+        ]
+      },
+      "kind": "site",
+      "vetted": false,
+      "region": "asia-rest",
+      "collect": {
+        "status": "no-recipe-data",
+        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read, so it is not used. Kyle chose not to make it a link-out for now.",
+        "checked": "2026-11-30"
       }
     }
   ]

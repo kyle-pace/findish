@@ -142,3 +142,14 @@ static1.squarespace.com
 
 # Explore's live intros: the explorer (public/explore/app/) asks the Wikipedia API for a cuisine's intro when one is opened, at runtime. Approved by Kyle "for now", 2026-11-26 (as for world-cuisines on 2026-11-08); revisit later.
 en.wikipedia.org
+
+# Recipe photos from the nine sites Kyle kept in the 2026-11-30 review, each on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-30. Jewish Food Society serves its photos from its CMS's image host, images.prismic.io.
+norecipes.com
+chitrasfoodbook.com
+cookingfromheart.com
+dailycookingquest.com
+hildaskitchenblog.com
+www.olgasflavorfactory.com
+images.prismic.io
+www.hungrylankan.com
+palestineinadish.com

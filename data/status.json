@@ -1,5 +1,5 @@
 {
- "run": "2026-12-01T07:38:51.031Z",
+ "run": "2026-12-01T08:26:42.972Z",
  "options": {
   "limit": null,
   "delayMs": 4000
@@ -911,6 +911,62 @@
    "sitemapPages": 56,
    "waiting": 0,
    "count": 51
+  },
+  "pardonyourfrench": {
+   "id": "pardonyourfrench",
+   "name": "Pardon Your French",
+   "result": "ok",
+   "fetched": 413,
+   "added": 334,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 79,
+   "httpErrors": {},
+   "sitemapPages": 413,
+   "waiting": 0,
+   "count": 334
+  },
+  "lechefswife": {
+   "id": "lechefswife",
+   "name": "Le Chef's Wife",
+   "result": "ok",
+   "fetched": 229,
+   "added": 121,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 108,
+   "httpErrors": {},
+   "sitemapPages": 229,
+   "waiting": 0,
+   "count": 121
+  },
+  "everydayfrenchchef": {
+   "id": "everydayfrenchchef",
+   "name": "The Everyday French Chef",
+   "result": "ok",
+   "fetched": 499,
+   "added": 446,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 53,
+   "httpErrors": {},
+   "sitemapPages": 499,
+   "waiting": 0,
+   "count": 446
+  },
+  "mimithorisson": {
+   "id": "mimithorisson",
+   "name": "Manger (Mimi Thorisson)",
+   "result": "ok",
+   "fetched": 226,
+   "added": 184,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 42,
+   "httpErrors": {},
+   "sitemapPages": 226,
+   "waiting": 0,
+   "count": 184
   }
  },
  "alerts": []

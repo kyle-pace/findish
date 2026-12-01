@@ -218,7 +218,7 @@ check('Surprise me is a die in the box on the home page, named for screen reader
   await phone.context().close();
   const wide = await open('/', { width: 1280, height: 800 });
   assert.ok((await wide.locator('.dice-words').boundingBox()).width > 40);
-  assert.deepEqual(await wide.locator('.home-actions a').allTextContents(), ['Explore', 'The globe']);
+  assert.deepEqual(await wide.locator('.home-actions a').allTextContents(), ['Browse', 'The globe']);
   await wide.context().close();
 });
 
@@ -309,7 +309,7 @@ check('a search that is exactly one dish, or one ingredient, Explore has a page 
   await searchFor(page, 'bibimbap');
   const note = page.locator('#note a[data-explore-note="dish"]');
   assert.equal(await note.getAttribute('href'), '/explore/dish/bibimbap/');
-  assert.match(await note.innerText(), /^About Bibimbap, in Explore$/);
+  assert.match(await note.innerText(), /^About Bibimbap$/);
   // One more word and it is no longer exactly that dish
   await searchFor(page, 'easy weeknight bibimbap bowls');
   assert.equal(await page.locator('#note:visible a[data-explore-note]').count(), 0);

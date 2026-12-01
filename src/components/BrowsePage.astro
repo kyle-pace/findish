@@ -10,6 +10,7 @@ import { SITE } from '../lib/site';
 import SiteHead from './SiteHead.astro';
 import { andList, fmtTime, n, pagePath } from '../lib/creators';
 import { cuisinesFor, pairingsFor, signatureIngredients, QUICK_MINUTES, type Browse } from '../lib/browse';
+import { kindsOf, parentOf } from '../lib/browse';
 import { aboutHtml } from '../lib/explore';
 import '../styles/explore.css';
 import '../styles/theme.css';
@@ -69,6 +70,8 @@ const courseWords = b.courses.map((c) => COURSE_WORDS[c.id]).filter(Boolean).sli
 // cooked), shown as this page's About section since 2026-11-26. It used to be a link out to
 // World cuisine; the explorer's own page for it now forwards here (src/lib/explore.ts).
 const about = aboutHtml(b);
+const kinds = kindsOf(b);
+const parent = parentOf(b);
 const related = b.kind === 'with' ? cuisinesFor(b) : lean;
 const pairs = pairingsFor(b);
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
@@ -82,7 +85,7 @@ const ld = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Recipe Aha', item: url('/') },
-        { '@type': 'ListItem', position: 2, name: 'Explore', item: url('/explore/') },
+        { '@type': 'ListItem', position: 2, name: 'Browse', item: url('/explore/') },
         { '@type': 'ListItem', position: 3, name: b.heading, item: url(b.path) },
       ],
     },
@@ -245,6 +248,24 @@ const ld = {
     }
 
     {
+      (kinds.length > 0 || parent) && (
+        <section aria-labelledby="kinds" data-section="kinds">
+          <h2 id="kinds">{parent ? `A kind of ${parent.name} cooking` : `Kinds of ${b.name} cooking`}</h2>
+          <ul class="list">
+            {(parent ? [parent] : kinds).map((x) => (
+              <li>
+                <a href={x.path} data-browse-kind="cuisine" data-browse-page={x.slug}>
+                  {x.name}
+                </a>
+                <span class="has">{n(x.count, 'recipe')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
       b.narrower.length > 1 && (
         <section aria-labelledby="narrow" data-section="narrower">
           <h2 id="narrow">{b.kind === 'cuisine' ? 'By course' : 'By cuisine'}</h2>
@@ -305,7 +326,7 @@ const ld = {
       )
     }
 
-    <p class="more"><a href="/browse/">Every cuisine, course and ingredient</a>, or the rest of <a href="/explore/">Explore</a></p>
+    <p class="more"><a href="/browse/">Every cuisine, course and ingredient</a>, or back to <a href="/explore/">Browse</a></p>
   </article>
 
   <script>

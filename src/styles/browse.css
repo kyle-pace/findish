@@ -41,3 +41,9 @@
   margin: 0 0 var(--space-3, 0.75rem);
   color: var(--ink-muted);
 }
+
+/* A cuisine that is a kind of another ("South Indian" under "Indian"): set in from the left
+   under it. The words "A kind of Indian" are there for screen readers. */
+.list li.kind {
+  padding-inline-start: var(--space-6);
+}

@@ -193,6 +193,26 @@ export const INGREDIENTS: Browse[] = (index.ing as any[])
   .sort((a, b) => a.name.localeCompare(b.name));
 
 export const ALL: Browse[] = [...CUISINES, ...COURSES, ...INGREDIENTS];
+
+// Sub-cuisines (2026-11-30): the index says which cuisines are a kind of another
+// (`cuisineParents`, from PARENTS in scripts/cuisine.mjs). Only pairs where both have a page.
+const cuisinePages = new Map(CUISINES.map((c) => [c.name, c]));
+const PARENT_OF: Record<string, string> = (index as any).cuisineParents ?? {};
+/** The cuisine this one is a kind of ("South Indian" gives Indian's page), when it has a page. */
+export const parentOf = (b: Browse): Browse | undefined => (b.kind === 'cuisine' ? cuisinePages.get(PARENT_OF[b.name] ?? '') : undefined);
+/** The cuisines that are a kind of this one, most recipes first. */
+export const kindsOf = (b: Browse): Browse[] =>
+  b.kind === 'cuisine' ? CUISINES.filter((c) => PARENT_OF[c.name] === b.name).sort((x, y) => y.count - x.count) : [];
+/** Cuisines with each kind right after the cuisine it belongs to, in the order given. */
+export function nested(list: Browse[]): { page: Browse; under?: Browse }[] {
+  const out: { page: Browse; under?: Browse }[] = [];
+  for (const c of list) {
+    if (parentOf(c)) continue;
+    out.push({ page: c });
+    for (const k of kindsOf(c)) out.push({ page: k, under: c });
+  }
+  return out;
+}
 const cuisineByName = new Map(CUISINES.map((c) => [c.name, c]));
 /** A cuisine's browse page, when it has one. */
 export const cuisinePath = (name: string) => cuisineByName.get(name)?.path;

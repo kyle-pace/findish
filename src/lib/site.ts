@@ -33,7 +33,7 @@ export const SITE = {
   // from Explore and About, For AI assistants from About, Accessibility from the display
   // settings panel, and the name at the top of every page goes back to the search.
   footer: [
-    ...(EXPLORE_LISTED ? [{ href: '/explore/', label: 'Explore' }] : [{ href: '/browse/', label: 'Browse' }]),
+    ...(EXPLORE_LISTED ? [{ href: '/explore/', label: 'Browse' }] : [{ href: '/browse/', label: 'Browse' }]),
     { href: '/creators/', label: 'Creators' },
     { href: '/?saved=1', label: 'Saved' },
     { href: '/about/', label: 'About' },

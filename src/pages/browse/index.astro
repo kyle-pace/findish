@@ -8,7 +8,7 @@ import { jsonForScript } from '../../lib/json-script.mjs';
 import { SITE } from '../../lib/site';
 import SiteHead from '../../components/SiteHead.astro';
 import { n, totals, CREATORS } from '../../lib/creators';
-import { CUISINES, COURSES, INGREDIENTS, type Browse } from '../../lib/browse';
+import { CUISINES, COURSES, INGREDIENTS, nested, type Browse } from '../../lib/browse';
 import '../../styles/theme.css';
 import '../../styles/creators.css';
 import '../../styles/browse.css';
@@ -23,7 +23,7 @@ const ld = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Recipe Aha', item: 'https://recipeaha.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Explore', item: 'https://recipeaha.com/explore/' },
+    { '@type': 'ListItem', position: 2, name: 'Browse', item: 'https://recipeaha.com/explore/' },
     { '@type': 'ListItem', position: 3, name: 'Every cuisine, course and ingredient', item: 'https://recipeaha.com/browse/' },
   ],
 };
@@ -48,7 +48,7 @@ const ld = {
   <article class="creators-page browse" data-page="browse">
     <h1>Every cuisine, course and ingredient</h1>
     <p class="lede">
-      {n(totals.recipes, 'recipe')} by cuisine, by course or by something you have. Part of <a href="/explore/">Explore</a>, or <a href="/">search for anything</a>.
+      {n(totals.recipes, 'recipe')} by cuisine, by course or by something you have. Back to <a href="/explore/">Browse</a>, or <a href="/">search for anything</a>.
     </p>
 
     {
@@ -56,12 +56,15 @@ const ld = {
         <section class="group" aria-labelledby={id}>
           <h2 id={id}>{name}</h2>
           <ul class="list">
-            {list.map((b) => (
-              <li>
+            {(id === 'cuisines' ? nested(list) : list.map((page) => ({ page, under: undefined as Browse | undefined }))).map(({ page: b, under }) => (
+              <li class={under ? 'kind' : undefined}>
                 <a href={b.path} data-browse-kind={b.kind === 'with' ? 'ingredient' : b.kind} data-browse-page={b.slug}>
                   {b.kind === 'with' ? b.name.replace(/^./, (c) => c.toUpperCase()) : b.name}
                 </a>
-                <span class="has">{n(b.count, 'recipe')}</span>
+                <span class="has">
+                  {under && <span class="visually-hidden">A kind of {under.name}. </span>}
+                  {n(b.count, 'recipe')}
+                </span>
               </li>
             ))}
           </ul>

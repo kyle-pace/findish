@@ -889,12 +889,12 @@ function exploreNote(): string {
   if (state.q && !state.with.length) {
     const dish = links.dishes.get(words(state.q).join(' '));
     // The name shown is the list's own, never what was typed
-    return dish ? `<a href="${esc(dish.page)}" data-explore-note="dish">About ${esc(dish.name)}, in Explore</a>` : '';
+    return dish ? `<a href="${esc(dish.page)}" data-explore-note="dish">About ${esc(dish.name)}</a>` : '';
   }
   if (!state.q && state.with.length === 1) {
     const id = data.ing[state.with[0]]?.[0] as string | undefined;
     const ing = id ? links.ingredients[id] : undefined;
-    return ing ? `<a href="${esc(ing.page)}" data-explore-note="ingredient">About ${esc(ing.name.toLowerCase())}, in Explore</a>` : '';
+    return ing ? `<a href="${esc(ing.page)}" data-explore-note="ingredient">About ${esc(ing.name.toLowerCase())}</a>` : '';
   }
   return '';
 }

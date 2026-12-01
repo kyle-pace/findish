@@ -11,7 +11,7 @@ import { SITE, EXPLORE_LISTED } from '../../lib/site';
 import SiteHead from '../../components/SiteHead.astro';
 import DiscoverShelves from '../../components/DiscoverShelves.astro';
 import { n, CREATORS } from '../../lib/creators';
-import { CUISINES, COURSES, INGREDIENTS, type Browse } from '../../lib/browse';
+import { CUISINES, COURSES, INGREDIENTS, nested, type Browse } from '../../lib/browse';
 import cuisineData from '../../../vendor/explore/data/cuisines.json';
 import foodData from '../../../vendor/explore/data/food.json';
 import '../../styles/theme.css';
@@ -24,14 +24,31 @@ const dishCount: number = ((foodData as any).dishes ?? []).length;
 const countries = new Set(cuisines.filter((c) => c.kind === 'national').map((c) => c.iso3)).size;
 const round = (n: number) => Math.floor(n / 10) * 10;
 
-// The most cooked of each, not all of them: /browse/ has the full lists.
+// A different dozen each visit (Kyle, 2026-11-30: "not the same thing on screen each time"):
+// the page carries the POOL most cooked of each, shows the TOP most cooked without
+// JavaScript, and the small script after each list picks half from those and half from the
+// rest before the page paints. A cuisine's kinds ("South Indian" under "Indian") come with it.
+// /browse/ has the full lists.
 const TOP = 12;
-const byCount = (list: Browse[]) => [...list].sort((a, b) => b.count - a.count).slice(0, TOP);
+const POOL = 30;
+const byCount = (list: Browse[]) => [...list].sort((a, b) => b.count - a.count);
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
-const groups: { id: string; name: string; kind: string; list: Browse[]; all?: { href: string; label: string } }[] = [
-  { id: 'by-cuisine', name: 'By cuisine', kind: 'cuisine', list: byCount(CUISINES), all: { href: '/browse/#cuisines', label: `All ${CUISINES.length} cuisines` } },
-  { id: 'by-ingredient', name: 'By ingredient', kind: 'ingredient', list: byCount(INGREDIENTS), all: { href: '/browse/#ingredients', label: `All ${INGREDIENTS.length} ingredients` } },
-  { id: 'by-course', name: 'By course', kind: 'course', list: COURSES },
+type Item = { page: Browse; under?: Browse; rank: number };
+function pool(list: Browse[], nest: boolean): Item[] {
+  const rows = nest ? nested(byCount(list)) : byCount(list).map((page) => ({ page, under: undefined as Browse | undefined }));
+  let rank = -1;
+  const out: Item[] = [];
+  for (const r of rows) {
+    if (!r.under) rank += 1;
+    if (rank >= POOL) break;
+    out.push({ ...r, rank });
+  }
+  return out;
+}
+const groups: { id: string; name: string; kind: string; items: Item[]; turns: boolean; all?: { href: string; label: string } }[] = [
+  { id: 'by-cuisine', name: 'By cuisine', kind: 'cuisine', items: pool(CUISINES, true), turns: true, all: { href: '/browse/#cuisines', label: `All ${CUISINES.length} cuisines` } },
+  { id: 'by-ingredient', name: 'By ingredient', kind: 'ingredient', items: pool(INGREDIENTS, false), turns: true, all: { href: '/browse/#ingredients', label: `All ${INGREDIENTS.length} ingredients` } },
+  { id: 'by-course', name: 'By course', kind: 'course', items: COURSES.map((page, rank) => ({ page, rank })), turns: false },
 ];
 ---
 
@@ -41,7 +58,7 @@ const groups: { id: string; name: string; kind: string; list: Browse[]; all?: { 
   bar={false}
   lab={{ name: 'the search', href: '/' }}
   about="/about/"
-  title="Explore this week’s recipes, cuisines and ingredients: Recipe Aha"
+  title="Browse this week’s recipes, cuisines and ingredients: Recipe Aha"
   description={`Recipes picked for this week, ${CUISINES.length} cuisines and ${INGREDIENTS.length} ingredients, and a globe of more than ${round(cuisines.length)} of the world’s cuisines. Every recipe opens on its creator’s own site.`}
   image="/explore/share.png"
   imageAlt="A dark globe with countries colored by continent and thin routes arcing between them."
@@ -53,7 +70,7 @@ const groups: { id: string; name: string; kind: string; list: Browse[]; all?: { 
 
   <article class="explore-page" data-page="explore">
     <header>
-      <h1>Explore</h1>
+      <h1>Browse</h1>
       <p class="lede">Recipes picked for this week, every cuisine, ingredient and course, and the globe.</p>
       <nav class="jump" aria-label="On this page">
         <a href="#shelves">This week’s recipes</a>
@@ -73,16 +90,34 @@ const groups: { id: string; name: string; kind: string; list: Browse[]; all?: { 
         groups.map((g) => (
           <section class="group" aria-labelledby={g.id}>
             <h3 id={g.id}>{g.name}</h3>
-            <ul class="list">
-              {g.list.map((b) => (
-                <li>
+            <ul class="list" data-turns={g.turns ? TOP : undefined}>
+              {g.items.map(({ page: b, under, rank }) => (
+                <li class={under ? 'kind' : undefined} data-rank={rank} hidden={g.turns && rank >= TOP}>
                   <a href={b.path} data-browse-kind={g.kind} data-browse-page={b.slug}>
                     {b.kind === 'with' ? cap(b.name) : b.name}
                   </a>
-                  <span class="has">{n(b.count, 'recipe')}</span>
+                  <span class="has">
+                    {under && <span class="visually-hidden">A kind of {under.name}. </span>}
+                    {n(b.count, 'recipe')}
+                  </span>
                 </li>
               ))}
             </ul>
+            {g.turns && (
+              <script is:inline>
+                (() => {
+                  // Half from the most cooked, half from the rest of what the page carries,
+                  // kept in most-cooked order. Runs before the list paints, so nothing moves.
+                  const list = document.currentScript.previousElementSibling;
+                  const top = Number(list.dataset.turns);
+                  const ranks = [...new Set([...list.children].map((li) => Number(li.dataset.rank)))];
+                  if (ranks.length <= top) return;
+                  const draw = (from, count) => from.map((r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).slice(0, count).map((x) => x[1]);
+                  const keep = new Set([...draw(ranks.slice(0, top), top / 2), ...draw(ranks.slice(top), top / 2)]);
+                  for (const li of list.children) li.hidden = !keep.has(Number(li.dataset.rank));
+                })();
+              </script>
+            )}
             {g.all && (
               <p class="all">
                 <a href={g.all.href}>{g.all.label}</a>

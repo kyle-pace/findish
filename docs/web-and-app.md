@@ -77,16 +77,16 @@ it rather than adding a contradicting one below it.
 ### 2026-11-30: Sub-cuisines, and a Browse that changes
 
 - **Decision (Kyle):** "ideally we are breaking down cuisine into sub cuisines when we can", and Browse should not show "the same thing on screen each time".
-- **Web:** the index publishes `cuisineParents` (`PARENTS` in `scripts/cuisine.mjs`): which cuisines are a kind of another, only for labels sites really use ("South Indian" under "Indian", "Cantonese" under "Chinese", "Tex-Mex" under "American"; 12 pairs that day). Nothing on the website shows it yet, and the search still treats each label as its own cuisine, so "Indian" does not include "South Indian". Later: nest them on `/browse/` and cuisine pages, and decide whether a parent's search includes its kinds (a `search-core.mjs` change).
+- **Web:** the index publishes `cuisineParents` (`PARENTS` in `scripts/cuisine.mjs`): which cuisines are a kind of another, only for labels sites really use ("South Indian" under "Indian", "Cantonese" under "Chinese", "Tex-Mex" under "American"; 12 pairs that day). The Browse page and `/browse/` list a kind under its cuisine, and a cuisine's page links to its kinds or its parent. The search still treats each label as its own cuisine, so "Indian" does not include "South Indian". Later: decide whether a parent's search includes its kinds (a `search-core.mjs` change). Browse also draws a different dozen cuisines and ingredients each visit.
 - **App:** Browse nests each kind under its parent. Each launch it draws a different eight cuisines (half from the most cooked), eight popular ingredients, eight of the week's new recipes ("New this week", at most two from a creator) and a different three shelves; it holds still while the app is open.
-- **Same or different:** adapted. The website's home page already draws fresh ideas each visit; its Explore lists are fixed, and its shelves change weekly.
+- **Same or different:** same idea on both. The app draws once a launch and adds "New this week"; the website draws on every visit and its shelves change weekly.
 
 ### 2026-11-30: The app's Explore tab becomes Browse; the globe stays on the web
 
 - **Decision (Kyle):** "this is meant to be a recipe search app at its core". The app's second tab is Browse: recipes by cuisine, ingredient and course and the week's shelves, listing only what has recipes. The globe, Wander, today's dish and the Wikipedia pages come out of the app and stay on the website. He weighed moving them to the Cooking reference and set that aside until he knows where that site is going.
-- **Web:** unchanged for now. `/explore/` keeps its name, its shelves, its lists and the globe's page. Still open: whether the website says Browse too (it would undo "never Browse on screen" from 2026-11-26).
+- **Web:** the same night Kyle chose Browse for the website too. `/explore/` is headed Browse, and every link to it says Browse; the addresses and event names keep "explore". The globe keeps its page, linked from Browse.
 - **App:** done (findish-app, `BrowseTab.swift`). Cuisines with 5 or more recipes, the popular ingredients, the courses and three shelves; a cuisine or ingredient page is its recipes plus "Open this page on recipeaha.com". The Explore code is still in the app, unused.
-- **Same or different:** adapted. The app is the focused one; the website keeps the atlas because a link to it costs a web page nothing. The two use different words (Browse, Explore) until Kyle decides the website's.
+- **Same or different:** adapted. Both say Browse. The app is the focused one; the website keeps the globe and the Wikipedia pages because a link to them costs a web page nothing.
 
 ### 2026-11-29: finDish becomes Recipe Aha! (recipeaha.com)
 

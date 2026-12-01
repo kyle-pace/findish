@@ -14,7 +14,7 @@ export const SOURCES_PATH = join(here, "..", "recipe-sources", "sources.json");
 export const KINDS = ["site", "channel", "magazine"];
 export const STATUSES = ["crawl", "paused", "link-only", "youtube-only", "permission-needed", "no-recipe-data", "ready", "not-checked"];
 export const REGIONS = ["africa", "americas", "asia-east", "asia-rest", "europe", "oceania-other"];
-export const FORMATS = ["json-ld", "microdata"];
+export const FORMATS = ["json-ld", "microdata", "text"];
 
 const FIELDS = ["id", "name", "url", "kind", "vetted", "cuisines", "note", "region", "youtube", "collect", "crawl", "feed", "search", "search_label", "search_note", "support"];
 const FEED_FIELDS = ["url", "default_cuisine", "photos", "notes"];

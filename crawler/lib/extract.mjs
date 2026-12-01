@@ -4,6 +4,7 @@
 
 import { clean, decodeEntities, toMinutes } from './text.mjs';
 import { ingredientNames } from './ingredients.mjs';
+import { recipeFromPage } from './page.mjs';
 
 // n: name, u: link, t: total minutes, c: cuisine, k: course, y: yield,
 // i: ingredient names, img: photo link, kw: a few keywords (for recipes
@@ -11,6 +12,8 @@ import { ingredientNames } from './ingredients.mjs';
 const KEEP = ['n', 'u', 't', 'c', 'k', 'y', 'i', 'img', 'kw'];
 
 export function extractRecipe(html, pageUrl, { format = 'json-ld', defaultCuisine, nameSplit } = {}) {
+  // A blog with no recipe data: read the recipe from the page's text (page.mjs).
+  if (format === 'text') return fromJsonLd(html) || fromMicrodata(html) ? extractRecipe(html, pageUrl, { defaultCuisine, nameSplit }) : recipeFromPage(html, pageUrl, { defaultCuisine });
   let raw = null;
   if (format === 'microdata') raw = fromMicrodata(html) || fromJsonLd(html);
   else raw = fromJsonLd(html) || fromMicrodata(html);

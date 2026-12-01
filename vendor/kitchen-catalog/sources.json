@@ -2305,6 +2305,185 @@
       }
     },
     {
+      "id": "aakholghor",
+      "name": "Aakhol Ghor",
+      "url": "https://aakholghor.blogspot.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Assamese cuisine"
+      ],
+      "note": "Blog dedicated to Assamese home cooking.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Kyle kept it in the 2026-11-30 review. robots.txt allows us and nothing in its terms or policy pages is against indexing. Its pages carry no recipe data, so it is read as plain text (format \"text\"); test-read on 2026-11-30.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "text",
+        "default_cuisine": "Assamese",
+        "size": "about 50 posts",
+        "notes": [
+          "format: about a third of sampled posts held a recipe the text reader could find"
+        ]
+      }
+    },
+    {
+      "id": "brahmosfoodie",
+      "name": "Brahmos Foodie",
+      "url": "https://brahmosfoodie.blogspot.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "North East Indian cuisine"
+      ],
+      "note": "Blog of recipes from and inspired by North-East India.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Kyle kept it in the 2026-11-30 review. robots.txt allows us and nothing in its terms or policy pages is against indexing. Its pages carry no recipe data, so it is read as plain text (format \"text\"); test-read on 2026-11-30.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "text",
+        "default_cuisine": "Assamese",
+        "size": "about 110 posts",
+        "notes": [
+          "format: most sampled posts held a recipe the text reader could find; ingredients are written \"name - amount\""
+        ]
+      }
+    },
+    {
+      "id": "mysingaporefood",
+      "name": "My Singapore Food",
+      "url": "https://mysingaporefood.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Singaporean cuisine"
+      ],
+      "note": "Recipe archive focused on documenting Singaporean heritage dishes.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Kyle kept it in the 2026-11-30 review. robots.txt allows us and nothing in its terms or policy pages is against indexing. Its pages carry no recipe data, so it is read as plain text (format \"text\"); test-read on 2026-11-30.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "text",
+        "include": "^https://mysingaporefood\\.com/recipe/[^/]+/?$",
+        "default_cuisine": "Singaporean",
+        "size": "about 50 recipes"
+      }
+    },
+    {
+      "id": "afghancultureunveiled",
+      "name": "Afghan Culture Unveiled",
+      "url": "https://www.afghancultureunveiled.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Afghan cuisine"
+      ],
+      "note": "Afghan-American Humaira Ghilzai's blog on Afghan food and culture.",
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Kyle kept it in the 2026-11-30 review. robots.txt allows us and nothing in its terms or policy pages is against indexing. Its pages carry no recipe data, so it is read as plain text (format \"text\"); test-read on 2026-11-30.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "text",
+        "include": "^https://www\\.afghancultureunveiled\\.com/humaira-ghilzai/afghancooking/",
+        "default_cuisine": "Afghan",
+        "size": "about 160 posts, many of them essays"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/user/hghilzai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsaba",
+      "name": "hsa*ba",
+      "url": "https://hsaba.com",
+      "cuisines": [
+        "Burmese cuisine"
+      ],
+      "note": "Tin Cho Chaw, author of the Burmese cookbook hsa*ba, with family recipes and ingredient guides.",
+      "support": {
+        "links": [
+          {
+            "label": "Book: hsa*ba",
+            "url": "https://hsaba.com/product/hsaba-burmese-cookbook"
+          }
+        ]
+      },
+      "kind": "site",
+      "vetted": true,
+      "region": "asia-rest",
+      "collect": {
+        "status": "crawl",
+        "reason": "Kyle kept it in the 2026-11-30 review. robots.txt allows us and nothing in its terms or policy pages is against indexing. Its pages carry no recipe data, so it is read as plain text (format \"text\"); test-read on 2026-11-30.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "text",
+        "include": "^https://hsaba\\.com/recipes/",
+        "default_cuisine": "Burmese"
+      }
+    },
+    {
+      "id": "azcookbook",
+      "name": "AZ Cookbook",
+      "url": "https://azcookbook.com",
+      "cuisines": [
+        "Azerbaijani cuisine"
+      ],
+      "note": "Blog of Feride Buyuran, author of the Azerbaijani cookbook Pomegranates and Saffron.",
+      "support": {
+        "links": [
+          {
+            "label": "Book: Pomegranates and Saffron",
+            "url": "https://azcookbook.com/product/pomegranates-and-saffron/"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/user/azcookbook"
+          }
+        ],
+        "books": [
+          {
+            "title": "Pomegranates and Saffron",
+            "isbn": "9780996173124"
+          }
+        ]
+      },
+      "kind": "site",
+      "vetted": true,
+      "region": "asia-rest",
+      "collect": {
+        "status": "paused",
+        "reason": "Kyle kept it in the 2026-11-30 review and its recipes are plain text, but its bot check answers our crawler with a \"You are being redirected\" page. Read as text (format \"text\") if it lets us in; it is not used until then.",
+        "checked": "2026-11-30"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "text",
+        "default_cuisine": "Azerbaijani"
+      }
+    },
+    {
       "id": "kitchenbutterfly",
       "name": "Kitchen Butterfly",
       "url": "https://www.kitchenbutterfly.com/about-2",
@@ -3807,40 +3986,6 @@
       }
     },
     {
-      "id": "mysingaporefood",
-      "name": "My Singapore Food",
-      "url": "https://mysingaporefood.com/",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Singaporean cuisine"
-      ],
-      "note": "Recipe archive focused on documenting Singaporean heritage dishes.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "no-recipe-data",
-        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
-        "checked": "2026-11-30"
-      }
-    },
-    {
-      "id": "afghancultureunveiled",
-      "name": "Afghan Culture Unveiled",
-      "url": "https://www.afghancultureunveiled.com/humaira-ghilzai/afghancooking/2013/01/our-aushak-recipe-in-print-food52.html",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Afghan cuisine"
-      ],
-      "note": "Afghan-American Humaira Ghilzai's blog on Afghan food and culture.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "no-recipe-data",
-        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
-        "checked": "2026-11-30"
-      }
-    },
-    {
       "id": "afghancooks",
       "name": "Afghan Cooks",
       "url": "https://afghancooks.com/recipes/",
@@ -4202,40 +4347,6 @@
       "region": "asia-rest",
       "collect": {
         "status": "not-checked"
-      }
-    },
-    {
-      "id": "brahmosfoodie",
-      "name": "Brahmos Foodie",
-      "url": "https://brahmosfoodie.blogspot.com",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "North East Indian cuisine"
-      ],
-      "note": "Blog of recipes from and inspired by North-East India.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "no-recipe-data",
-        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
-        "checked": "2026-11-30"
-      }
-    },
-    {
-      "id": "aakholghor",
-      "name": "Aakhol Ghor",
-      "url": "https://aakholghor.blogspot.com/2008",
-      "kind": "site",
-      "vetted": false,
-      "cuisines": [
-        "Assamese cuisine"
-      ],
-      "note": "Blog dedicated to Assamese home cooking.",
-      "region": "asia-rest",
-      "collect": {
-        "status": "no-recipe-data",
-        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read (no JSON-LD or microdata Recipe), so it is not used. Kyle chose not to make it a link-out for now.",
-        "checked": "2026-11-30"
       }
     },
     {
@@ -6151,41 +6262,6 @@
       }
     },
     {
-      "id": "azcookbook",
-      "name": "AZ Cookbook",
-      "url": "https://azcookbook.com",
-      "cuisines": [
-        "Azerbaijani cuisine"
-      ],
-      "note": "Blog of Feride Buyuran, author of the Azerbaijani cookbook Pomegranates and Saffron.",
-      "support": {
-        "links": [
-          {
-            "label": "Book: Pomegranates and Saffron",
-            "url": "https://azcookbook.com/product/pomegranates-and-saffron/"
-          },
-          {
-            "label": "YouTube",
-            "url": "https://www.youtube.com/user/azcookbook"
-          }
-        ],
-        "books": [
-          {
-            "title": "Pomegranates and Saffron",
-            "isbn": "9780996173124"
-          }
-        ]
-      },
-      "kind": "site",
-      "vetted": false,
-      "region": "asia-rest",
-      "collect": {
-        "status": "no-recipe-data",
-        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read, so it is not used. Kyle chose not to make it a link-out for now.",
-        "checked": "2026-11-30"
-      }
-    },
-    {
       "id": "dinewithdina",
       "name": "Dine with Dina",
       "url": "https://dinewithdina.co.uk",
@@ -6212,32 +6288,7 @@
       "region": "asia-rest",
       "collect": {
         "status": "no-recipe-data",
-        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read, so it is not used. Kyle chose not to make it a link-out for now.",
-        "checked": "2026-11-30"
-      }
-    },
-    {
-      "id": "hsaba",
-      "name": "hsa*ba",
-      "url": "https://hsaba.com",
-      "cuisines": [
-        "Burmese cuisine"
-      ],
-      "note": "Tin Cho Chaw, author of the Burmese cookbook hsa*ba, with family recipes and ingredient guides.",
-      "support": {
-        "links": [
-          {
-            "label": "Book: hsa*ba",
-            "url": "https://hsaba.com/product/hsaba-burmese-cookbook"
-          }
-        ]
-      },
-      "kind": "site",
-      "vetted": false,
-      "region": "asia-rest",
-      "collect": {
-        "status": "no-recipe-data",
-        "reason": "Kyle kept it in the 2026-11-30 review, but its pages carry no recipe data the crawler can read, so it is not used. Kyle chose not to make it a link-out for now.",
+        "reason": "Kyle kept it in the 2026-11-30 review. Its recipe pages are plain text the text reader can read, but they aren't listed in any of its sitemaps, and the crawler only finds pages through sitemaps, so it is not used yet.",
         "checked": "2026-11-30"
       }
     }

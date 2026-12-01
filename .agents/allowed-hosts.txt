@@ -153,3 +153,8 @@ www.olgasflavorfactory.com
 images.prismic.io
 www.hungrylankan.com
 palestineinadish.com
+
+# Recipe photos from the plain-text blogs Kyle kept on 2026-11-30 (Aakhol Ghor and Brahmos Foodie on Blogger's image host, My Singapore Food, hsa*ba), each on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-30. Afghan Culture Unveiled uses static1.squarespace.com, already listed.
+blogger.googleusercontent.com
+mysingaporefood.com
+hsaba.com

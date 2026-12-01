@@ -1,0 +1,91 @@
+// The text reader for blogs with no recipe data (crawler/lib/page.mjs). The samples keep the
+// shape of real pages (Blogger, a WordPress recipe plugin with no schema, Squarespace) with
+// the writing cut down.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { recipeFromPage, flip, postText } from '../lib/page.mjs';
+import { extractRecipe } from '../lib/extract.mjs';
+
+const BLOGGER = `<html><head><meta property="og:title" content="Haanh aaru Maah - Duck in Lentil"/>
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/duck.jpg"/></head><body>
+<div class='sidebar'><h2>Blog Archive</h2><ul><li>2013 (4)</li><li>2012 (9)</li></ul></div>
+<div class='post-body entry-content'>Haanh and Maah features in many a form in Assam.<br/><br/>
+<b>Ingredients:</b><br/>1. Duck Meat - 1 Kg Chopped, I prefer small pieces, you pick yours.<br/>
+2. Black Lentil - 1 Cup, soaked for minimum 8 hours.<br/>3. Onions - 1 big, Chopped.<br/>
+4. Ginger Garlic Paste - 2 table spoon<br/>5. Fresh Cummin and Red Chilly Paste - 2 table spoon.<br/>
+6. Salt and turmeric - to taste<br/>7. Oil - 2 table spoon.<br/><br/><b>Method:</b><br/>
+Heat the pot and add oil. Add 3 and 4. When this is light brown, add meat and lentil.<br/>
+Now add about 2 cups of water and cover with the lid.</div>
+<div class='post-footer'>Posted by Aakhol Ghor</div>
+<div id='comments'><p>Ingredients: 2 cups of great service</p><p>2 tbsp of spam</p></div></body></html>`;
+
+const LIST_NAME_FIRST = `<html><head><meta property="og:title" content="Fish with Tomato and Green Peas"/></head><body>
+<div class='post-body entry-content'><h3>Fish with Tomato and Green Peas</h3><ul>
+<li>Rohu fish - 4-5 pieces (250 grams)</li><li>Tomato - 3</li><li>Green Peas - A handful</li><li>Onion - 1</li>
+<li>Soya sauce - 1 tbsp</li><li>Cumin powder - 1 tsp</li></ul><ol>
+<li>Add Turmeric powder and Salt to the Fish pieces, mix well and shallow fry in oil</li>
+<li>Add Onion and Spring onion to the same oil and fry till golden brown</li>
+<li>Cut the Tomatoes to very small pieces and add along with the Green peas</li></ol></div></body></html>`;
+
+const PLUGIN = `<html><head><meta property="og:title" content="Tuna, Dried Lime, Za&#8217;atar &amp; Cinnamon Stew | Dine with Dina"/>
+<meta property="og:site_name" content="Dine with Dina"/></head><body><main>
+<h2>Ingredients:</h2><div class="ingredients-container"><div class="ingredient-item"><label><input type="checkbox"/><span class="ingredient-text">500g Fresh or Frozen Tuna Chunks</span></label></div>
+<div class="ingredient-item"><label><span class="ingredient-text">1 Small Onion (Cut into Slices)</span></label></div>
+<div class="ingredient-item"><label><span class="ingredient-text">1/2 TSP Turmeric</span></label></div>
+<div class="ingredient-item"><label><span class="ingredient-text">2 Cinnamon Sticks</span></label></div>
+<div class="ingredient-item"><label><span class="ingredient-text">4 Dried Limes</span></label></div>
+<div class="ingredient-item"><label><span class="ingredient-text">1 tbsp Za&#8217;atar Leaves</span></label></div></div>
+<h2>Method:</h2><p>Add all of your ingredients except the tuna to a big saucepan.</p></main></body></html>`;
+
+const ESSAY = `<html><head><meta property="og:title" content="NOWROZ STORIES: MY AFGHAN AMERICAN LIFE — Blog"/></head><body><article>
+<p>We came to California in 1979 with 2 suitcases and 3 children.</p><p>Every spring my mother set out 7 dishes.</p>
+<p>She was 40 years old and had 5 sisters.</p></article></body></html>`;
+
+test('page: a Blogger post written as numbered "name - amount" lines, comments left out', () => {
+  const r = recipeFromPage(BLOGGER, 'https://aakholghor.blogspot.com/2013/11/duck.html');
+  assert.equal(r.n, 'Haanh aaru Maah - Duck in Lentil');
+  assert.deepEqual(r.i.slice(0, 3), ['chopped duck meat', 'black lentil', 'onions']);
+  assert.equal(r.img, 'https://blogger.googleusercontent.com/img/duck.jpg');
+  assert.ok(!r.i.some((x) => /spam|service/.test(x)), 'nothing from the comments');
+  assert.equal(r.c, undefined);
+  assert.ok(!('method' in r) && !JSON.stringify(r).includes('Heat the pot'), 'never the method');
+});
+
+test('page: a list of "name - amount" items followed by steps', () => {
+  const r = recipeFromPage(LIST_NAME_FIRST, 'https://brahmosfoodie.blogspot.com/2012/05/fish.html', { defaultCuisine: 'Assamese' });
+  assert.equal(r.n, 'Fish with Tomato and Green Peas');
+  assert.ok(r.i.includes('rohu fish') && r.i.includes('soya sauce'));
+  assert.equal(r.c, 'Assamese');
+});
+
+test('page: ingredients in a recipe plugin with no schema; the site name comes off the title', () => {
+  const r = recipeFromPage(PLUGIN, 'https://dinewithdina.co.uk/recipes/tuna-stew/');
+  assert.equal(r.n, 'Tuna, Dried Lime, Za’atar & Cinnamon Stew');
+  assert.ok(r.i.includes('turmeric') && r.i.includes('dried limes'));
+});
+
+test('page: an essay with numbers is not a recipe, and a shouted title would be tidied', () => {
+  assert.equal(recipeFromPage(ESSAY, 'https://example.com/nowroz'), null);
+  assert.equal(recipeFromPage('', 'https://example.com/empty'), null);
+  assert.equal(recipeFromPage('<html><body><p>Not found</p></body></html>', 'https://example.com/404'), null);
+});
+
+test('page: flip turns name-first lines round, and leaves prose and amount-first lines alone', () => {
+  assert.equal(flip('Tomato - 3'), '3 Tomato');
+  assert.equal(flip('4. Ginger Garlic Paste - 2 table spoon'), '2 tbsp Ginger Garlic Paste');
+  assert.equal(flip('2 cups rice'), '2 cups rice');
+  assert.equal(flip('Posted by Aakhol Ghor - 3 comments'), 'Posted by Aakhol Ghor - 3 comments');
+  assert.equal(flip('Heat the pot - then add oil and stir well for a while.'), 'Heat the pot - then add oil and stir well for a while.');
+});
+
+test('page: postText starts at the post and stops before the comments', () => {
+  const t = postText(BLOGGER);
+  assert.ok(t.includes('Duck Meat') && !t.includes('Blog Archive') && !t.includes('spam'));
+});
+
+test('extract: format "text" reads recipe data when a page has it, and the text when it does not', () => {
+  const ld = `<script type="application/ld+json">{"@type":"Recipe","name":"Pho","recipeIngredient":["1 onion","2 star anise"]}</script>`;
+  assert.equal(extractRecipe(ld, 'https://x.test/pho', { format: 'text' }).n, 'Pho');
+  assert.equal(extractRecipe(LIST_NAME_FIRST, 'https://x.test/fish', { format: 'text' }).n, 'Fish with Tomato and Green Peas');
+  assert.equal(extractRecipe(LIST_NAME_FIRST, 'https://x.test/fish', { format: 'json-ld' }), null);
+});

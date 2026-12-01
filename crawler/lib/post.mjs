@@ -19,12 +19,18 @@ const METHOD_LABEL = /^(method|instructions?|directions?|preparation|procedure|s
 const YIELD = /^(?:serves?|makes?|yields?|servings?|feeds)\b\s*:?\s*(?:a |an |about |approximately |around )?\d.{0,40}$/i;
 const TIME = /\b(total|prep(?:aration)?|cook(?:ing)?|bak(?:e|ing))\s*(?:time)?\s*[:–-]\s*([^.;|]{2,40})/gi;
 // Words that follow a number in ordinary prose ("3 days in Rome", "40 people came").
-const NOT_FOOD = /^(?:minutes?|mins?|hours?|hrs?|days?|nights?|weeks?|months?|years?|people|guests|friends|readers|subscribers|recipes?|things?|ways?|reasons?|tips?|steps?|times?|places?|spots?|rooms?|books?|questions?|a\.?m\.?|p\.?m\.?|january|february|march|april|may|june|july|august|september|october|november|december|°|degrees?|percent|%|euros?|dollars?|pounds? (?:each|per))\b/i;
+const NOT_FOOD = /^(?:minutes?|mins?|hours?|hrs?|days?|nights?|weeks?|months?|years?|people|guests|friends|readers|subscribers|comments?|replies|views|likes|shares|followers|posts?|recipes?|things?|ways?|reasons?|tips?|steps?|times?|places?|spots?|rooms?|books?|questions?|a\.?m\.?|p\.?m\.?|january|february|march|april|may|june|july|august|september|october|november|december|°|degrees?|percent|%|euros?|dollars?|pounds? (?:each|per))\b/i;
 const RECIPE_PREFIX = /^(?:here(?:'|’)?s|here is|and now,?|today(?:'|’)?s)?\s*(?:the |a |my )?(?:first |second |third |new )?recipe(?: (?:one|two|three|\d))?(?: for)?\s*[.:–-]?\s*(?:the )?/i;
 const COOKING_VERB = /^(?:pre-?heat|heat|mix|whisk|stir|combine|add|place|bring|boil|bake|cook|chop|slice|dice|pour|melt|knead|roll|season|drain|fry|saut[eé]|simmer|roast|cream|beat|meanwhile|line|cut|peel|soak|toast|blend|grate|spread|arrange|transfer|remove|put|wash|rinse|fill|fold|sift|cover|mash|grill|sprinkle|dissolve|warm|toss|marinate|grease|blanch|steam|trim|divide|shape|rub|in a (?:large |small |medium |heavy |deep |wide |separate )*(?:pan|bowl|pot|saucepan|skillet|frying pan|wok|jug|dish|casserole|mixer|blender))\b/i;
 
 export function recipeFromPost(post, { defaultCuisine } = {}) {
-  const lines = toLines(post.html);
+  return recipeFromLines(toLines(post.html), post, { defaultCuisine });
+}
+
+// The same, for lines read some other way (a blog page with no recipe data: see page.mjs).
+// titleFirst: a page holds one post about one dish, so its own title is the name when it has one
+// (a heading above the ingredients on a blog page is as often the cook's name or a section).
+export function recipeFromLines(lines, post, { defaultCuisine, titleFirst = false } = {}) {
   const groups = recipeGroups(lines);
   if (!groups.length) return null;
 
@@ -33,7 +39,7 @@ export function recipeFromPost(post, { defaultCuisine } = {}) {
   // One recipe in the post: show the dish's own name (when it has a clear one) and keep the
   // post's title findable. Several: the post is the result, and the dishes are its keywords.
   const single = groups.length === 1;
-  const name = (single && names[0]) || title;
+  const name = (titleFirst && title) || (single && names[0]) || title;
   const recipe = {
     n: name,
     u: post.link,

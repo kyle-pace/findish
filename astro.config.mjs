@@ -12,6 +12,11 @@ export default defineConfig({
   session: false,
   // Discover became the second half of Explore on 2026-11-26. Its data files
   // (/discover.json, /discover/keys.json) stay where they are.
-  redirects: { '/discover': '/explore/#shelves' },
+  // Broad labels stopped being cuisines on 2026-12-01 ("Asian is not a cuisine"), so their
+  // browse pages are gone; send anyone who had one to the full list.
+  redirects: {
+    '/discover': '/explore/#shelves',
+    ...Object.fromEntries(['asian', 'western', 'international', 'fusion', 'european', 'latin', 'italian-japanese-fusion'].map((c) => [`/cuisine/${c}`, '/browse/'])),
+  },
   adapter: cloudflare({ imageService: 'compile' }),
 });

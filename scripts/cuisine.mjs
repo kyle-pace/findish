@@ -17,6 +17,8 @@ const FOLD = {
   'asian fusion': 'Asian',
   'asian fusioin': 'Asian',
   'southeast asian': 'Asian',
+  'pan-asian': 'Asian',
+  'pan asian': 'Asian',
   'asian/american': 'Fusion',
   'asian american fusion': 'Fusion',
   'chinese fusion': 'Fusion',
@@ -110,6 +112,19 @@ const DISHES = [
   [/\bbutter chicken\b|\btikka masala\b|\bbiryani\b/, 'Indian'],
 ];
 
+// Dishes plainly from one place, read only for a recipe filed under a broad label (below). Not
+// for a site's usual cuisine, where they would move a Singaporean site's laksa to Malaysian.
+const BROAD_DISHES = [
+  [/\bpad (thai|see ew|kra pao)\b|\btom (yum|kha)\b|\bkhao soi\b/, 'Thai'],
+  [/\bpho\b|\bbun cha\b|\bbanh (xeo|cuon|bao|bot|cam|mi)\b|\bgoi cuon\b/, 'Vietnamese'],
+  [/\budon\b|\bsoba\b|\bkatsu\b|\btonkatsu\b|\bkaraage\b|\bokonomiyaki\b|\bonigiri\b|\bmiso soup\b/, 'Japanese'],
+  [/\bjapchae\b|\btteokbokki\b|\bkimchi jjigae\b|\bgalbi\b|\bjjigae\b/, 'Korean'],
+  [/\badobong\b|\bsinigang\b|\bpancit\b|\blumpia\b|\bkare[ -]kare\b|\bsisig\b/, 'Filipino'], // not "adobo": Mexico has one too
+  [/\bnasi lemak\b|\blaksa\b/, 'Malaysian'],
+  [/\bnasi goreng\b|\bmie goreng\b|\bgado[ -]gado\b/, 'Indonesian'],
+  [/\bchow mein\b|\blo mein\b|\bxiao long bao\b|\bwonton\b|\bcongee\b|\bhot and sour soup\b/, 'Chinese'],
+];
+
 /** The cuisine a dish's name leads with, or ''. */
 export function cuisineInName(name) {
   const n = String(name || '').toLowerCase();
@@ -132,8 +147,11 @@ export function cuisineInName(name) {
  * Chicken Adobo" and "Mapo Tofu").
  */
 export function cuisineOf(label, usual, name) {
-  const own = foldCuisine(label);
+  const folded = foldCuisine(label);
   const fallback = foldCuisine(usual);
+  if (BROAD[folded] !== undefined) return fromBroad(folded, fallback, name);
+  if (/\bfusion\b/i.test(folded)) return fromBroad('Fusion', fallback, name); // "Italian-Japanese Fusion", "Fusion (Italian–Korean)"
+  const own = folded;
   const cuisine = own || fallback;
   if (!fallback || !name) return cuisine;
   const n = String(name).toLowerCase();
@@ -143,6 +161,40 @@ export function cuisineOf(label, usual, name) {
   if (named) return named;
   for (const [re, c] of DISHES) if (re.test(n)) return c;
   return cuisine;
+}
+
+// Labels that name a part of the world or a style rather than a cuisine (Kyle, 2026-12-01:
+// "Asian is not a cuisine"). A recipe filed under one is filed instead under the cuisine its
+// name says ("Banh Bao (Vietnamese Steamed Pork Buns)") or that its dish belongs to (Pad
+// Thai), else its site's usual cuisine when that is one of the cuisines the label covers
+// (Vicky Pham's "Asian" recipes are Vietnamese; RecipeTin Eats's are not Australian), else none.
+// An empty list means no site's usual cuisine can stand in (International, Fusion).
+const ASIA = ['Chinese', 'Japanese', 'Korean', 'Thai', 'Vietnamese', 'Filipino', 'Malaysian', 'Indonesian', 'Taiwanese',
+  'Singaporean', 'Burmese', 'Cambodian', 'Lao', 'Indian', 'Sri Lankan', 'Nepali', 'Bangladeshi', 'Pakistani', 'Mongolian', 'Tibetan', 'Assamese'];
+const EUROPE = ['French', 'Italian', 'Spanish', 'Greek', 'German', 'British', 'Irish', 'Portuguese', 'Polish', 'Russian', 'Ukrainian',
+  'Austrian', 'Swiss', 'Swedish', 'Norwegian', 'Danish', 'Dutch', 'Belgian', 'Hungarian', 'Romanian', 'Basque'];
+const LATIN = ['Mexican', 'Colombian', 'Peruvian', 'Brazilian', 'Argentinian', 'Chilean', 'Cuban', 'Venezuelan', 'Puerto Rican'];
+const BROAD = {
+  Asian: ASIA,
+  'East Asian': ASIA,
+  'Southeast Asian': ASIA,
+  'Pan Asian': ASIA,
+  European: EUROPE,
+  Western: [],
+  International: [],
+  World: [],
+  Fusion: [],
+  Global: [],
+  Latin: LATIN,
+};
+export const isBroad = (c) => BROAD[c] !== undefined;
+
+function fromBroad(broad, usual, name) {
+  const named = cuisineInName(name);
+  if (named) return named;
+  const n = String(name || '').toLowerCase();
+  for (const [re, c] of [...DISHES, ...BROAD_DISHES]) if (re.test(n)) return c;
+  return BROAD[broad].includes(usual) ? usual : '';
 }
 
 // A cuisine that is a kind of another (Kyle, 2026-11-30: "ideally we are breaking down cuisine

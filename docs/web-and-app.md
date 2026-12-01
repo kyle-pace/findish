@@ -74,6 +74,13 @@ A decision isn't finished until both lines are filled in. *Later* is a fine answ
 other side out without saying so is not. Newest first. When an entry stops being true, change
 it rather than adding a contradicting one below it.
 
+### 2026-12-01: "Asian" and other broad labels aren't cuisines
+
+- **Decision (Kyle):** "Asian is not a cuisine."
+- **Web:** the index build no longer files any recipe under Asian, Western, International, Fusion, World, European or Latin (`BROAD` in `scripts/cuisine.mjs`). Such a recipe gets the cuisine its name says ("Banh Bao (Vietnamese Steamed Pork Buns)"), the one its dish plainly belongs to (`BROAD_DISHES`: pad thai, pho, udon, japchae, pancit, laksa, chow mein and a few more), or its site's usual cuisine when that fits the label (Vicky Pham's "Asian" recipes are Vietnamese; RecipeTin Eats's are not Australian); otherwise it has none. On the day: about 470 recipes moved to a real cuisine and about 1,200 now have none (RecipeTin Eats's 450 "Western" among them). Their browse pages (`/cuisine/asian/` and the rest) forward to `/browse/`.
+- **App:** the same, since the app reads the same index: the labels leave its cuisine lists and Browse.
+- **Same or different:** same.
+
 ### 2026-11-30: Sub-cuisines, and a Browse that changes
 
 - **Decision (Kyle):** "ideally we are breaking down cuisine into sub cuisines when we can", and Browse should not show "the same thing on screen each time".

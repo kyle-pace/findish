@@ -74,3 +74,19 @@ test('sub-cuisines: only pairs the index has both halves of', async () => {
   // A parent is never itself filed under something, so the list is one level deep
   for (const parent of Object.values(PARENTS)) assert.equal(PARENTS[parent], undefined, parent);
 });
+
+test('broad labels are not cuisines: the name, the dish or a fitting site default decides, else none', () => {
+  // Kyle, 2026-12-01: "Asian is not a cuisine".
+  assert.equal(cuisineOf('Asian', 'Vietnamese', 'Air Fryer Lemongrass Pork Ribs'), 'Vietnamese', 'a site whose usual cuisine is Asian keeps it');
+  assert.equal(cuisineOf('Asian', '', 'Banh Bao (Vietnamese Steamed Pork Buns)'), 'Vietnamese', 'the name says it');
+  assert.equal(cuisineOf('Asian', '', 'Weeknight 20 Minute Pad Thai'), 'Thai', 'the dish belongs to one place');
+  assert.equal(cuisineOf('Asian', '', 'Asian Beef Bowls'), '', 'nothing to go on: no cuisine');
+  assert.equal(cuisineOf('Asian', 'French', 'Asian Glazed Salmon'), '', 'a usual cuisine from elsewhere does not stand in');
+  assert.equal(cuisineOf('Western', '', 'Chicken Pot Pie'), '');
+  assert.equal(cuisineOf('International', 'Indian', 'Pasta in Red Sauce'), '', 'International never takes the site default');
+  assert.equal(cuisineOf('Asian Fusion', 'Japanese', 'Mentaiko Pasta'), 'Japanese');
+  assert.equal(cuisineOf('Fusion', '', 'Kimchi Quesadillas'), '');
+  assert.equal(cuisineOf('Italian-Japanese Fusion', 'Japanese', 'Mentaiko Spaghetti'), '', 'a named fusion is a fusion too');
+  assert.equal(cuisineOf('Japanese Fusion', '', 'Japanese Curry Doria'), 'Japanese', 'the name still decides');
+  assert.equal(cuisineOf('Thai', '', 'Pad Thai'), 'Thai', 'a real label is untouched');
+});

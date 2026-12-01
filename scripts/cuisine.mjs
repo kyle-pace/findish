@@ -144,3 +144,37 @@ export function cuisineOf(label, usual, name) {
   for (const [re, c] of DISHES) if (re.test(n)) return c;
   return cuisine;
 }
+
+// A cuisine that is a kind of another (Kyle, 2026-11-30: "ideally we are breaking down cuisine
+// into sub cuisines when we can"). Only labels sites really use, each under the cuisine it is a
+// regional or diaspora kind of. A national cuisine is never filed under a region ("Lebanese"
+// is not under "Middle Eastern"), and nothing is guessed from a dish's name. The index
+// publishes the pairs it has recipes for as `cuisineParents`; the app's Browse tab nests them.
+// The search still treats each label as its own cuisine: "Indian" does not include "South
+// Indian" yet.
+export const PARENTS = {
+  'South Indian': 'Indian',
+  'North Indian': 'Indian',
+  'Indo Chinese': 'Indian',
+  'Chinese American': 'Chinese',
+  Cantonese: 'Chinese',
+  Sichuan: 'Chinese',
+  'Italian American': 'Italian',
+  Tuscan: 'Italian',
+  Southern: 'American',
+  'Tex-Mex': 'American',
+  Cajun: 'American',
+  Hawaiian: 'American',
+  'South Western': 'American',
+  Nyonya: 'Malaysian',
+  'Japanese American': 'Japanese',
+  Okinawan: 'Japanese',
+  Bavarian: 'German',
+  Basque: 'Spanish',
+};
+
+/** The pairs of `PARENTS` where both the kind and its parent are in `names`. */
+export function parentsAmong(names) {
+  const have = new Set(names);
+  return Object.fromEntries(Object.entries(PARENTS).filter(([kind, parent]) => have.has(kind) && have.has(parent)));
+}

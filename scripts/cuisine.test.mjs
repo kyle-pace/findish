@@ -66,3 +66,11 @@ test('a site’s own label stands when the site has no usual cuisine, or the nam
   assert.equal(cuisineOf('Chinese', 'Japanese', 'Ebi Chili'), 'Chinese');
   assert.equal(cuisineOf('', '', 'Mapo Tofu'), '');
 });
+
+test('sub-cuisines: only pairs the index has both halves of', async () => {
+  const { PARENTS, parentsAmong } = await import('./cuisine.mjs');
+  assert.deepEqual(parentsAmong(['Indian', 'South Indian', 'Cantonese']), { 'South Indian': 'Indian' });
+  assert.deepEqual(parentsAmong([]), {});
+  // A parent is never itself filed under something, so the list is one level deep
+  for (const parent of Object.values(PARENTS)) assert.equal(PARENTS[parent], undefined, parent);
+});

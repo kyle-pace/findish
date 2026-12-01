@@ -74,6 +74,13 @@ A decision isn't finished until both lines are filled in. *Later* is a fine answ
 other side out without saying so is not. Newest first. When an entry stops being true, change
 it rather than adding a contradicting one below it.
 
+### 2026-11-30: Sub-cuisines, and a Browse that changes
+
+- **Decision (Kyle):** "ideally we are breaking down cuisine into sub cuisines when we can", and Browse should not show "the same thing on screen each time".
+- **Web:** the index publishes `cuisineParents` (`PARENTS` in `scripts/cuisine.mjs`): which cuisines are a kind of another, only for labels sites really use ("South Indian" under "Indian", "Cantonese" under "Chinese", "Tex-Mex" under "American"; 12 pairs that day). Nothing on the website shows it yet, and the search still treats each label as its own cuisine, so "Indian" does not include "South Indian". Later: nest them on `/browse/` and cuisine pages, and decide whether a parent's search includes its kinds (a `search-core.mjs` change).
+- **App:** Browse nests each kind under its parent. Each launch it draws a different eight cuisines (half from the most cooked), eight popular ingredients, eight of the week's new recipes ("New this week", at most two from a creator) and a different three shelves; it holds still while the app is open.
+- **Same or different:** adapted. The website's home page already draws fresh ideas each visit; its Explore lists are fixed, and its shelves change weekly.
+
 ### 2026-11-30: The app's Explore tab becomes Browse; the globe stays on the web
 
 - **Decision (Kyle):** "this is meant to be a recipe search app at its core". The app's second tab is Browse: recipes by cuisine, ingredient and course and the week's shelves, listing only what has recipes. The globe, Wander, today's dish and the Wikipedia pages come out of the app and stay on the website. He weighed moving them to the Cooking reference and set that aside until he knows where that site is going.

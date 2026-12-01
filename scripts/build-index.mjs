@@ -20,7 +20,7 @@ import { load, match } from '../vendor/kitchen-catalog/catalog.mjs';
 import { readSources } from '../crawler/lib/sources.mjs';
 import { SOURCES_FILE } from '../crawler/lib/sources.mjs';
 import { COURSES, courseOf } from './course.mjs';
-import { cuisineOf } from './cuisine.mjs';
+import { cuisineOf, parentsAmong } from './cuisine.mjs';
 import { ALL, GROUPS, VEGETARIAN, itemFlags, lineFlags, nameFlags, titleFlags } from './diet.mjs';
 import { isNotRecipe } from './not-recipes.mjs';
 import { pack } from '../src/lib/index-format.mjs';
@@ -329,6 +329,8 @@ const index = {
   support,
   linkOnly: (sources.link_only || []).map((l) => ({ name: l.name, search: l.search })),
   cuisines,
+  // Which cuisines are a kind of another ("South Indian": "Indian"), for the ones listed above
+  cuisineParents: parentsAmong(cuisines.map(([name]) => name)),
   courses,
   fresh,
   popular,

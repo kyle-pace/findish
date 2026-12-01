@@ -74,11 +74,18 @@ A decision isn't finished until both lines are filled in. *Later* is a fine answ
 other side out without saying so is not. Newest first. When an entry stops being true, change
 it rather than adding a contradicting one below it.
 
+### 2026-11-30: The app's Explore tab becomes Browse; the globe stays on the web
+
+- **Decision (Kyle):** "this is meant to be a recipe search app at its core". The app's second tab is Browse: recipes by cuisine, ingredient and course and the week's shelves, listing only what has recipes. The globe, Wander, today's dish and the Wikipedia pages come out of the app and stay on the website. He weighed moving them to the Cooking reference and set that aside until he knows where that site is going.
+- **Web:** unchanged for now. `/explore/` keeps its name, its shelves, its lists and the globe's page. Still open: whether the website says Browse too (it would undo "never Browse on screen" from 2026-11-26).
+- **App:** done (findish-app, `BrowseTab.swift`). Cuisines with 5 or more recipes, the popular ingredients, the courses and three shelves; a cuisine or ingredient page is its recipes plus "Open this page on recipeaha.com". The Explore code is still in the app, unused.
+- **Same or different:** adapted. The app is the focused one; the website keeps the atlas because a link to it costs a web page nothing. The two use different words (Browse, Explore) until Kyle decides the website's.
+
 ### 2026-11-29: finDish becomes Recipe Aha! (recipeaha.com)
 
 - **Decision (Kyle):** the product is renamed Recipe Aha!, with a plain two-tone wordmark ("Recipe" in ink, "Aha!" in tomato) and white "Aha!" on tomato as a stand-in icon until a better one is found.
 - **Web:** done. recipeaha.com is the site's address, every page says Recipe Aha, and findish.now still answers.
-- **App:** later. It still says finDish, uses the leaf D icon and reads `https://findish.now/index.json`, which keeps working. When it changes: the name, the icon, and the address it reads.
+- **App:** done on 2026-11-30: the display name, wordmark and links say Recipe Aha!, the icon is the white "Aha!" on tomato, and it reads its data from recipeaha.com. The bundle ID, targets and the names in App Store Connect are unchanged.
 - **Same or different:** the same name and wordmark on both sides once the app catches up; event names don't change.
 
 ### 2026-11-29: "Goes well with" on ingredient pages (pairings moved here from the Cooking reference)
@@ -207,11 +214,11 @@ Last checked: 2026-11-21 (web at recipe-search `7774072`, app 0.6.0 after the pa
 | Sides to go with a main | Yes | Yes | App shows it once per cuisine on the page |
 | Related dishes | Yes | Yes | App bundles `related.mjs` with the search |
 | New this week | Yes (footer) | Yes | App: a home shortcut and a filter |
-| Pages for each cuisine, course and ingredient (`/browse/` lists them) | Yes | Cuisines and ingredients: recipes on Explore's own pages (findish-app#8); no course pages | See the decision log, 2026-11-27 |
+| Pages for each cuisine, course and ingredient (`/browse/` lists them) | Yes | Browse tab (2026-11-30): cuisines with 5 or more recipes and the popular ingredients have a page of recipes; a course opens Search | See the decision log, 2026-11-30 |
 | Surprise me (a random recipe) | Yes: a die in the home page's box, and in the count line | Yes (findish-app#7, 2026-11-27): a die in the ask box on the home screen | See the decision log, 2026-11-27. The app has no die over results yet |
 | The week's shelves (collections) | Yes, on `/explore/#shelves` since 2026-11-26 (`/discover/` forwards there) | Yes (findish-app#7, 2026-11-27): "Recipes for this week" in Explore's Cuisines, three shelves and "All" | Built from `/discover.json`, which the app reads as is. The app has no "See all" for one shelf yet; "See all" is the search held to a shelf (`collection=`, keys in `/discover/keys.json`); same shelf ids and event names |
-| Explore: the globe, a page for every cuisine, dish and ingredient, Every ingredient | Yes (`/explore/`, 2026-11-26; moved in from World cuisine) | Yes (2026-11-26, internal TestFlight): an Explore tab with Cuisines, Globe and Wander (Cuisines was Browse until the "one word for one place" decision), and "Find recipes" on every page | The World cuisines app's screens moved into the app; it reads `/explore/app/data/` and `/covers/`. Checked on the iPhone simulator only: iPad, largest text and VoiceOver still need a look. The app adds "Changed Explore View" |
-| Today's dish on Explore | No (the site publishes the list the app picks from: `/explore/app/data/web/daily.json`, from `scripts/featured-dishes.mjs`; since 2026-11-27 also a sentence per dish and the holidays' dishes) | Yes: one a day from that list, in order; before the list has loaded, a dish with a photo, a cuisine and two ingredients. The sentence, the holidays and not repeating it in "Pick up where you left off" came in with findish-app#7 | Which dishes can be featured, and their order, are decided on the site so both stay in step: nothing that isn't a dish (sauces, pastes, cheeses, drinks, restaurants), only fuller pages, and no cuisine twice in a week. `version: 1`; fields only ever added |
+| Explore: the globe, a page for every cuisine, dish and ingredient, Every ingredient | Yes (`/explore/`, 2026-11-26; moved in from World cuisine) | No, on purpose since 2026-11-30: the app has Browse instead, and a Browse page links to the website | See the decision log, 2026-11-30 |
+| Today's dish on Explore | No (the site still publishes the list, `/explore/app/data/web/daily.json`, for app builds from before 2026-11-30) | No since 2026-11-30 (it went with Explore) | See the decision log, 2026-11-30 |
 | About sections on cuisine and ingredient pages | Yes (2026-11-26) | Not yet | The app has no browse pages |
 | "Goes well with" on ingredient pages | Yes (2026-11-29; moved from the Cooking reference) | Not yet | See the decision log, 2026-11-29 |
 | "Find recipes" on a dish's Explore page | Yes, only for a dish with three or more recipes here (2026-11-27) | Yes, on every page | See the decision log, 2026-11-27 |

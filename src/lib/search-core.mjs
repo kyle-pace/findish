@@ -48,6 +48,8 @@ const IRREGULAR = {
   // Plurals the rules below get wrong, met when Mexican, Italian and French sites joined (2026-11-18).
   chilies: 'chili', chillies: 'chilli', zucchinis: 'zucchini', daiquiris: 'daiquiri', martinis: 'martini', paninis: 'panini', blinis: 'blini',
   herbes: 'herb', leches: 'leche', nopales: 'nopal', tamal: 'tamale',
+  // Plurals met when Polish and more Italian dishes joined (2026-12-01).
+  pierogies: 'pierogi', bellinis: 'bellini',
   // Colombian and Filipino sites (2026-11-19).
   colores: 'color', pasteles: 'pastel', camarones: 'camaron', frijoles: 'frijol', chicharrones: 'chicharron', orientales: 'oriental', minis: 'mini', pipis: 'pipi',
   // Met in the crawl of 2026-11-26.

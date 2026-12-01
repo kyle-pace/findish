@@ -50,6 +50,7 @@ test('every word in a recipe name that has a plural in another name shares its s
   }
   // A handful of pairs aren't the same word at all ("glass"/"glasses" would be, "mas"/"mass" not).
   // With 35 sites: babi/babies, pati/patis, seri/series, angel/(Los) Angeles, leave/leaves and a few typos.
+  // 2026-12-01 (the 9 new sites and the text blogs): also japan/japanes(e), mani/manis, thessaloniki/thessalonikis, omelett/omelettes.
   assert.ok(apart.length <= 10, `stem apart: ${apart.join(', ')}`);
 });
 

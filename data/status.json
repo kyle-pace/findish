@@ -1,5 +1,5 @@
 {
- "run": "2026-12-01T08:26:42.972Z",
+ "run": "2026-12-01T07:30:07.457Z",
  "options": {
   "limit": null,
   "delayMs": 4000
@@ -967,6 +967,136 @@
    "sitemapPages": 226,
    "waiting": 0,
    "count": 184
+  },
+  "norecipes": {
+   "id": "norecipes",
+   "name": "No Recipes",
+   "result": "ok",
+   "fetched": 573,
+   "added": 545,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 27,
+   "httpErrors": {
+    "429": 1
+   },
+   "sitemapPages": 573,
+   "waiting": 0,
+   "count": 545
+  },
+  "chitrasfoodbook": {
+   "id": "chitrasfoodbook",
+   "name": "Chitra's Food Book",
+   "result": "ok",
+   "fetched": 1438,
+   "added": 1202,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 236,
+   "httpErrors": {},
+   "sitemapPages": 1438,
+   "waiting": 0,
+   "count": 1202
+  },
+  "cookingfromheart": {
+   "id": "cookingfromheart",
+   "name": "Cooking From Heart",
+   "result": "ok",
+   "fetched": 1025,
+   "added": 878,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 147,
+   "httpErrors": {},
+   "sitemapPages": 1025,
+   "waiting": 0,
+   "count": 878
+  },
+  "dailycookingquest": {
+   "id": "dailycookingquest",
+   "name": "Daily Cooking Quest",
+   "result": "ok",
+   "fetched": 803,
+   "added": 797,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 6,
+   "httpErrors": {},
+   "sitemapPages": 803,
+   "waiting": 0,
+   "count": 797
+  },
+  "hildaskitchenblog": {
+   "id": "hildaskitchenblog",
+   "name": "Hilda's Kitchen Blog",
+   "result": "ok",
+   "fetched": 725,
+   "added": 692,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 33,
+   "httpErrors": {},
+   "sitemapPages": 725,
+   "waiting": 0,
+   "count": 692
+  },
+  "olgasflavorfactory": {
+   "id": "olgasflavorfactory",
+   "name": "Olga's Flavor Factory",
+   "result": "ok",
+   "fetched": 736,
+   "added": 605,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 130,
+   "httpErrors": {
+    "429": 1
+   },
+   "sitemapPages": 736,
+   "waiting": 0,
+   "count": 605
+  },
+  "jewishfoodsociety": {
+   "id": "jewishfoodsociety",
+   "name": "Jewish Food Society",
+   "result": "ok",
+   "fetched": 925,
+   "added": 925,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 0,
+   "httpErrors": {},
+   "sitemapPages": 925,
+   "waiting": 0,
+   "count": 925
+  },
+  "hungrylankan": {
+   "id": "hungrylankan",
+   "name": "Hungry Lankan",
+   "result": "ok",
+   "fetched": 221,
+   "added": 221,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 0,
+   "httpErrors": {},
+   "sitemapPages": 221,
+   "waiting": 0,
+   "count": 221
+  },
+  "palestineinadish": {
+   "id": "palestineinadish",
+   "name": "Palestine in a Dish",
+   "result": "ok",
+   "fetched": 178,
+   "added": 163,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 15,
+   "httpErrors": {},
+   "sitemapPages": 178,
+   "waiting": 0,
+   "count": 163
   }
  },
  "alerts": []

@@ -4656,16 +4656,26 @@
       "name": "Pardon Your French",
       "url": "https://pardonyourfrench.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "French cuisine"
       ],
       "note": "Audrey Le Goff, a French cook, shares classic and regional French home recipes.",
       "region": "europe",
       "collect": {
-        "status": "no-recipe-data",
-        "reason": "Recipe pages have schema.org Recipe data, but each group of ingredients is run together as one line, so ingredient names can't be read. robots.txt allows crawling; no terms page beyond a privacy policy.",
-        "checked": "2026-11-18"
+        "status": "crawl",
+        "reason": "Kyle's call, 2026-12-01, with photos. robots.txt allows us; its privacy page asks that recipes and posts not be republished without permission, and we keep only names, ingredient names, a photo link and a link to the page. Its recipe data runs each group of ingredients into one line, so pages are read from their text instead (format \"text-only\"); 6 of 8 sampled posts held a recipe on 2026-12-01.",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "text-only",
+        "default_cuisine": "French",
+        "size": "about 400 posts",
+        "notes": [
+          "format: text-only, since its recipe data runs ingredients together",
+          "Files recipes by region (Brittany, Provence, Grand Est, Normandy, Corsica) on category pages, a possible source of regional labels later"
+        ]
       }
     },
     {
@@ -5629,8 +5639,8 @@
       "note": "Easy French home-cooking recipes with the stories behind the dishes.",
       "collect": {
         "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 4 of 4 sampled pages carried recipe data, and no terms or policy page was found. Cuisine labels are in French (\"Française\"). Read its terms by hand and test-crawl before adding. Kyle looked on 2026-11-18 and left it out for now.",
-        "checked": "2026-11-18"
+        "reason": "First pass as FindishBot: robots.txt allows us and 4 of 4 sampled pages carried recipe data. Written in French (page language fr-FR; ingredients like \"8 tomate(s)\", \"gousses ail\"), so KitchenCatalog's English ingredient names can't match it. Not usable until the catalog has French names. Checked again 2026-12-01.",
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5654,15 +5664,22 @@
       "name": "Le Chef's Wife",
       "url": "https://lechefswife.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "French cuisine"
       ],
-      "note": "French recipes from Natacha Gajdoczki.",
+      "note": "French Riviera home cooking from Natacha Gajdoczki and her Michelin-trained chef husband.",
       "collect": {
-        "status": "not-checked",
-        "reason": "First pass on 2026-11-18 as FindishBot: only 1 of 4 sampled pages carried recipe data. Needs a second look by hand.",
-        "checked": "2026-11-18"
+        "status": "crawl",
+        "reason": "Kyle's call, 2026-12-01. robots.txt allows us and no terms page beyond a privacy policy. Few posts carry recipe data, so it is read as text (recipe data is used where a post has it, unless it runs the ingredients together); 5 of 8 sampled posts held a recipe on 2026-12-01, the rest roundups.",
+        "checked": "2026-12-01"
+      },
+      "region": "europe",
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "text",
+        "default_cuisine": "French",
+        "size": "about 230 posts"
       }
     },
     {
@@ -5702,15 +5719,26 @@
       "name": "The Everyday French Chef",
       "url": "https://everydayfrenchchef.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "French cuisine"
       ],
-      "note": "French home-cooking recipes.",
+      "note": "Paris-based home cooking across France's regions, with each dish's French name.",
       "collect": {
-        "status": "not-checked",
-        "reason": "First pass on 2026-11-18 as FindishBot: none of 4 sampled pages carried recipe data. Needs a second look by hand.",
-        "checked": "2026-11-18"
+        "status": "crawl",
+        "reason": "Kyle's call, 2026-12-01 (French was thin). robots.txt allows us and no terms page beyond a privacy policy. Its blog posts tell a story and link to a separate recipe page under /recipes/, which has no recipe data, so the recipe pages are read as text (format \"text\"). Test-read on 2026-12-01.",
+        "checked": "2026-12-01"
+      },
+      "region": "europe",
+      "crawl": {
+        "sitemap": "/wp-sitemap.xml",
+        "include": "/recipes/[^/]+/[^/]+/?$",
+        "format": "text",
+        "default_cuisine": "French",
+        "size": "about 510 recipe pages",
+        "notes": [
+          "include: only the recipe pages, not the blog posts that link to them"
+        ]
       }
     },
     {
@@ -5718,15 +5746,26 @@
       "name": "Manger (Mimi Thorisson)",
       "url": "https://mimithorisson.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "French cuisine"
       ],
       "note": "Mimi Thorisson's blog of French country cooking from the Médoc.",
       "collect": {
-        "status": "not-checked",
-        "reason": "First pass on 2026-11-18 as FindishBot: none of 4 sampled pages carried recipe data. Needs a second look by hand.",
-        "checked": "2026-11-18"
+        "status": "crawl",
+        "reason": "Kyle's call, 2026-12-01. robots.txt allows us (Crawl-delay 10) and no terms page was found. Posts carry no recipe data, so they are read as text; 7 of 8 sampled posts held a recipe on 2026-12-01. Its sitemap lists pages on mimithorisson.wpenginepowered.com, read and linked at mimithorisson.com (crawl.mirror).",
+        "checked": "2026-12-01"
+      },
+      "region": "europe",
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "text",
+        "mirror": [
+          "mimithorisson.wpenginepowered.com",
+          "mimithorisson.wpengine.com"
+        ],
+        "default_cuisine": "French",
+        "size": "about 220 posts"
       }
     },
     {
@@ -5736,13 +5775,13 @@
       "kind": "site",
       "vetted": false,
       "cuisines": [
-        "French cuisine"
+        "American cuisine"
       ],
-      "note": "French-leaning recipes from Molly.",
+      "note": "American home cooking from Molly; was filed as French by mistake.",
       "collect": {
         "status": "not-checked",
-        "reason": "First pass on 2026-11-18 as FindishBot: its post sitemap came back empty; robots.txt blocks 6 AI crawlers by name. Needs a second look by hand.",
-        "checked": "2026-11-18"
+        "reason": "Checked 2026-12-01: robots.txt allows us (it blocks some AI crawlers by name) and 4 of 4 sampled pages carried recipe data, but its recipes are labelled American (orzo salad, cream of crab soup), not French, so it was not added for French.",
+        "checked": "2026-12-01"
       }
     },
     {

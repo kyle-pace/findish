@@ -15,7 +15,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { robotsForNames } from './lib/robots.mjs';
-import { readSitemaps, shortSitemap } from './lib/sitemap.mjs';
+import { onSite, readSitemaps, shortSitemap } from './lib/sitemap.mjs';
 import { extractRecipe } from './lib/extract.mjs';
 import { parseFeed } from './lib/feed.mjs';
 import { recipeFromPost } from './lib/post.mjs';
@@ -101,7 +101,7 @@ async function crawlSite(src) {
   const entries = await readSitemaps(sitemapUrl, (u, o) => getOk(u, o), { include, log });
   const inSitemap = new Map();
   for (const e of entries) {
-    const u = normalize(e.loc);
+    const u = normalize(onSite(e.loc, src.mirror, src.site));
     if (u && sameSite(u, host)) inSitemap.set(u, e.lastmod);
   }
   log(`${inSitemap.size} pages in the sitemap`);
@@ -189,6 +189,7 @@ async function crawlSite(src) {
       continue;
     }
     const recipe = extractRecipe(res.text, u, { format: src.format, defaultCuisine: src.default_cuisine, nameSplit: src.name_split });
+    if (recipe?.img && src.mirror) recipe.img = onSite(recipe.img, src.mirror, src.site);
     state[u] = { m: lastmod, r: recipe ? 1 : 0, f: today };
     if (!recipe) {
       out.noRecipe++;

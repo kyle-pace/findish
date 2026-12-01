@@ -56,3 +56,21 @@ export function shortSitemap({ listed, known, shortLastRun = false }) {
   if (known <= SMALL_SITE || listed >= known * SITEMAP_KEEP || shortLastRun) return null;
   return `its sitemap listed ${listed} of the ${known} pages we know, so nothing was removed this run and it is read again next run; if the sitemap is still short then, it is believed.`;
 }
+
+// A sitemap or page that names a second host for the site's own pages or photos (crawl.mirror:
+// Mimi Thorisson's sitemap lists mimithorisson.wpenginepowered.com, her photos
+// http://mimithorisson.wpengine.com): read and link them at the site's own address, over https.
+export function onSite(u, mirror, site) {
+  if (!mirror || !u) return u;
+  const hosts = [].concat(mirror);
+  try {
+    const x = new URL(u);
+    if (!hosts.includes(x.host)) return u;
+    const s = new URL(site);
+    x.protocol = s.protocol;
+    x.host = s.host;
+    return x.href;
+  } catch {
+    return u;
+  }
+}

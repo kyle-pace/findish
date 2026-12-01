@@ -30,6 +30,10 @@ export function recipeFromPost(post, { defaultCuisine } = {}) {
 // The same, for lines read some other way (a blog page with no recipe data: see page.mjs).
 // titleFirst: a page holds one post about one dish, so its own title is the name when it has one
 // (a heading above the ingredients on a blog page is as often the cook's name or a section).
+// A recipe card's own labels read as a line of text ("prep time: 15 minutes cooking time: 55
+// minutes", "calories 20 grams fat nutrition facts"); they are never ingredients.
+const CARD_LINE = /\b(?:prep|cook(?:ing)?|total|rest(?:ing)?|active) time\b|\bnutrition\b|\bcalories\b/i;
+
 export function recipeFromLines(lines, post, { defaultCuisine, titleFirst = false } = {}) {
   const groups = recipeGroups(lines);
   if (!groups.length) return null;
@@ -46,7 +50,7 @@ export function recipeFromLines(lines, post, { defaultCuisine, titleFirst = fals
     t: single ? groups[0].minutes : null,
     c: defaultCuisine || null,
     y: single ? groups[0].yield : null,
-    i: ingredientNames(groups.flatMap((g) => g.ingredients)),
+    i: ingredientNames(groups.flatMap((g) => g.ingredients).filter((l) => !CARD_LINE.test(typeof l === 'string' ? l : l.text || ''))),
     img: post.image || null,
     kw: [title, ...names].filter((k, n, all) => k.toLowerCase() !== name.toLowerCase() && all.indexOf(k) === n).slice(0, 8),
   };

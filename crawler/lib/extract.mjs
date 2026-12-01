@@ -12,8 +12,17 @@ import { recipeFromPage } from './page.mjs';
 const KEEP = ['n', 'u', 't', 'c', 'k', 'y', 'i', 'img', 'kw'];
 
 export function extractRecipe(html, pageUrl, { format = 'json-ld', defaultCuisine, nameSplit } = {}) {
-  // A blog with no recipe data: read the recipe from the page's text (page.mjs).
-  if (format === 'text') return fromJsonLd(html) || fromMicrodata(html) ? extractRecipe(html, pageUrl, { defaultCuisine, nameSplit }) : recipeFromPage(html, pageUrl, { defaultCuisine });
+  // A site whose recipe data is broken (Pardon Your French runs each group of ingredients
+  // into one line): read the page's text and ignore the data.
+  if (format === 'text-only') return recipeFromPage(html, pageUrl, { defaultCuisine });
+  // A blog with no recipe data: read the recipe from the page's text (page.mjs). Where a post
+  // does carry recipe data it is used, unless it runs the ingredients into one or two lines
+  // (Le Chef's Wife's "turkey stock 1 cup of water1 stick of butter…"); then the text wins.
+  if (format === 'text') {
+    const data = fromJsonLd(html) || fromMicrodata(html) ? extractRecipe(html, pageUrl, { defaultCuisine, nameSplit }) : null;
+    if (data && (data.i || []).length >= 3) return data;
+    return recipeFromPage(html, pageUrl, { defaultCuisine }) || data;
+  }
   let raw = null;
   if (format === 'microdata') raw = fromMicrodata(html) || fromJsonLd(html);
   else raw = fromJsonLd(html) || fromMicrodata(html);

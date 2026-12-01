@@ -89,3 +89,36 @@ test('extract: format "text" reads recipe data when a page has it, and the text 
   assert.equal(extractRecipe(LIST_NAME_FIRST, 'https://x.test/fish', { format: 'text' }).n, 'Fish with Tomato and Green Peas');
   assert.equal(extractRecipe(LIST_NAME_FIRST, 'https://x.test/fish', { format: 'json-ld' }), null);
 });
+
+test('text-only reads the page text even when the page has broken recipe data', async () => {
+  const { extractRecipe } = await import('../lib/extract.mjs');
+  const html = `<html><head><title>Far Breton | Pardon Your French</title>
+<meta property="og:title" content="Far Breton - Pardon Your French">
+<script type="application/ld+json">{"@type":"Recipe","name":"Far Breton","recipeIngredient":["3 eggs 1 cup sugar 2 cups milk 1 cup flour"]}</script></head>
+<body><div class="entry-content"><h2>Ingredients</h2><ul><li>3 large eggs</li><li>1/2 cup sugar</li><li>2 cups whole milk</li><li>1 cup all-purpose flour</li><li>1 cup pitted prunes</li></ul>
+<h2>Instructions</h2><ol><li>Whisk the eggs and sugar.</li><li>Bake for 45 minutes.</li></ol></div></body></html>`;
+  const r = extractRecipe(html, 'https://www.pardonyourfrench.com/far-breton/', { format: 'text-only', defaultCuisine: 'French' });
+  assert.ok(r, 'read from the text');
+  assert.ok(r.i.length >= 4, `one line per ingredient, got ${JSON.stringify(r.i)}`);
+  const plain = extractRecipe(html, 'https://www.pardonyourfrench.com/far-breton/', { format: 'text', defaultCuisine: 'French' });
+  assert.ok(plain.i.length >= 4, 'text format also falls back to the text when the data runs ingredients together');
+  const good = html.replace('"3 eggs 1 cup sugar 2 cups milk 1 cup flour"', '"3 eggs","1 cup sugar","2 cups milk","1 cup flour","1 cup prunes","1 pinch salt"');
+  assert.equal(extractRecipe(good, 'https://www.pardonyourfrench.com/far-breton/', { format: 'text', defaultCuisine: 'French' }).i.length, 6, 'text format uses good recipe data');
+});
+
+test('a recipe card\'s labels are not ingredients', () => {
+  const html = `<html><head><meta property="og:title" content="Tartiflette"></head><body><div class="entry-content">
+<h2>Ingredients</h2><ul><li>Prep Time: 15 minutes Cooking Time: 55 minutes Serves 4</li><li>2 lb waxy potatoes</li><li>8 oz bacon</li><li>2 onions</li><li>1 wheel of reblochon</li><li>Calories 520 Grams fat 30 Nutrition facts</li></ul>
+<h2>Instructions</h2><ol><li>Boil the potatoes.</li><li>Bake for 25 minutes.</li></ol></div></body></html>`;
+  const r = recipeFromPage(html, 'https://www.pardonyourfrench.com/tartiflette-recipe/', { defaultCuisine: 'French' });
+  assert.ok(r);
+  assert.ok(!r.i.some((x) => /time|calorie|nutrition/i.test(x)), JSON.stringify(r.i));
+});
+
+test('a mirror host in the sitemap is read at the site address', async () => {
+  const { onSite } = await import('../lib/sitemap.mjs');
+  assert.equal(onSite('https://mimithorisson.wpenginepowered.com/2012/04/18/scotch-eggs/', 'mimithorisson.wpenginepowered.com', 'https://mimithorisson.com'), 'https://mimithorisson.com/2012/04/18/scotch-eggs/');
+  assert.equal(onSite('https://other.example/x/', 'mimithorisson.wpenginepowered.com', 'https://mimithorisson.com'), 'https://other.example/x/');
+  assert.equal(onSite('https://a.example/x/', undefined, 'https://b.example'), 'https://a.example/x/');
+  assert.equal(onSite('http://mimithorisson.wpengine.com/wp-content/uploads/a.jpg?w=768', ['mimithorisson.wpenginepowered.com', 'mimithorisson.wpengine.com'], 'https://mimithorisson.com'), 'https://mimithorisson.com/wp-content/uploads/a.jpg?w=768');
+});

@@ -158,3 +158,7 @@ palestineinadish.com
 blogger.googleusercontent.com
 mysingaporefood.com
 hsaba.com
+# French sources added 2026-12-01 (Kyle's call): each site's own recipe photos. Pardon Your French's come through i0.wp.com (listed above); Kyle allowed its photos.
+everydayfrenchchef.com
+mimithorisson.com
+lechefswife.com

@@ -32,7 +32,7 @@ const said = (text, opts) => {
 // --- words ---------------------------------------------------------------------------
 
 test('singular and plural share a stem: cookie and cookies, pie and pies, leaf and leaves', () => {
-  for (const [a, b] of [['cookie', 'cookies'], ['pie', 'pies'], ['brownie', 'brownies'], ['smoothie', 'smoothies'], ['veggie', 'veggies'], ['leaf', 'leaves'], ['loaf', 'loaves'], ['berry', 'berries'], ['tomato', 'tomatoes'], ['sandwich', 'sandwiches'], ['dish', 'dishes'], ['olive', 'olives'], ['clove', 'cloves'], ['quiche', 'quiches'], ['taco', 'tacos'], ['noodle', 'noodles'], ['idli', 'idlis'], ['stromboli', 'strombolis'], ['pastor', 'pastores']])
+  for (const [a, b] of [['cookie', 'cookies'], ['pie', 'pies'], ['brownie', 'brownies'], ['smoothie', 'smoothies'], ['veggie', 'veggies'], ['leaf', 'leaves'], ['loaf', 'loaves'], ['berry', 'berries'], ['tomato', 'tomatoes'], ['sandwich', 'sandwiches'], ['dish', 'dishes'], ['olive', 'olives'], ['clove', 'cloves'], ['quiche', 'quiches'], ['taco', 'tacos'], ['noodle', 'noodles'], ['idli', 'idlis'], ['stromboli', 'strombolis'], ['pastor', 'pastores'], ['broccoli', 'broccolis'], ['gnocchi', 'gnocchis'], ['farci', 'farcies']])
     assert.equal(stem(a), stem(b), `${a} / ${b}`);
 });
 
@@ -51,7 +51,9 @@ test('every word in a recipe name that has a plural in another name shares its s
   // A handful of pairs aren't the same word at all ("glass"/"glasses" would be, "mas"/"mass" not).
   // With 35 sites: babi/babies, pati/patis, seri/series, angel/(Los) Angeles, leave/leaves and a few typos.
   // 2026-12-01 (the 9 new sites and the text blogs): also japan/japanes(e), mani/manis, thessaloniki/thessalonikis, omelett/omelettes.
-  assert.ok(apart.length <= 10, `stem apart: ${apart.join(', ')}`);
+  // With the French and Indonesian sites: babi/babies, tart/tartes, chocolat/chocolates, tomat/tomates, sunda/sundaes,
+  // arab/arabes and choi/(Ardé)chois are words of two languages, not one word's plural.
+  assert.ok(apart.length <= 16, `stem apart: ${apart.join(', ')}`);
 });
 
 test('words are lowercase, accent-free and split on anything that is not a letter or number', () => {
@@ -136,6 +138,8 @@ test('two words the index writes as one are joined, and one it writes as two is 
   assert.deepEqual(queryWords(ready, 'pot sticker').words, ['potsticker']);
   assert.deepEqual(queryWords(ready, 'meat ball').words, ['meatball']);
   assert.deepEqual(queryWords(ready, 'stirfry').words, ['stir', 'fry']);
+  assert.deepEqual(queryWords(ready, 'icecream').words, ['ice', 'cream'], 'a few titles write it as one, hundreds as two');
+  assert.deepEqual(queryWords(ready, 'honeynut').words, ['honeynut'], 'honeynut squash is one word');
   assert.deepEqual(queryWords(ready, 'hot pot').words, ['hot', 'pot'], 'a pair that works as typed is left alone');
 });
 

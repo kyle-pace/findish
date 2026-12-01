@@ -54,6 +54,8 @@ const IRREGULAR = {
   colores: 'color', pasteles: 'pastel', camarones: 'camaron', frijoles: 'frijol', chicharrones: 'chicharron', orientales: 'oriental', minis: 'mini', pipis: 'pipi',
   // Met in the crawl of 2026-11-26.
   idlis: 'idli', strombolis: 'stromboli', pastores: 'pastor',
+  // Met when the French, Indonesian and other sites of 2026-11-30 joined.
+  broccolis: 'broccoli', spaghettis: 'spaghetti', gnocchis: 'gnocchi', raviolis: 'ravioli', foies: 'foie', farcis: 'farci', farcies: 'farci',
 };
 
 /** A word's singular: cookies and cookie -> cooky, pies -> pie, tomatoes -> tomato. Latin words only. */
@@ -533,6 +535,25 @@ export function queryWords(ready, text, { exact = false, typing = false, lenient
     ws.forEach((w, n) => {
       const last = n === ws.length - 1;
       const rare = known(w) && !unspaced(w) && (vocab.get(w) || 0) < 3;
+      // A word a handful of titles write as one ("Spicy Shrimp Stirfry") that many times more
+      // titles write as two ("stir fry") is read as the two: honeynut squash stays one word.
+      const few = known(w) && !rare && !unspaced(w) && (vocab.get(w) || 0) < 10 && (!typing || !last);
+      if (few) {
+        const n0 = vocab.get(w) || 0;
+        let best = null;
+        let bestN = Math.max(10, 5 * n0);
+        for (let cut = 3; cut <= w.length - 3; cut++) {
+          const [a, b] = [norm(w.slice(0, cut)), w.slice(cut)];
+          if (!vocab.has(a) || !vocab.has(b)) continue;
+          const pair = ` ${a} ${b} `;
+          let c = 0;
+          for (const r of ready.recipes) if (r.phrase.includes(pair)) c++;
+          if (c > bestN) [best, bestN] = [[a, b], c];
+        }
+        if (!best) return void out.push(w);
+        made.push([w, best.join(' ')]);
+        return void out.push(...best);
+      }
       if (known(w) && !rare) return void out.push(w);
       if (!rare) {
         if (typing && last) {

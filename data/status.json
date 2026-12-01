@@ -1,5 +1,5 @@
 {
- "run": "2026-12-01T00:05:10.548Z",
+ "run": "2026-12-01T07:38:51.031Z",
  "options": {
   "limit": null,
   "delayMs": 4000
@@ -836,6 +836,81 @@
    "result": "ok",
    "count": 22,
    "previous": 22
+  },
+  "aakholghor": {
+   "id": "aakholghor",
+   "name": "Aakhol Ghor",
+   "result": "ok",
+   "fetched": 51,
+   "added": 10,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 38,
+   "httpErrors": {
+    "429": 3
+   },
+   "sitemapPages": 51,
+   "waiting": 0,
+   "count": 10
+  },
+  "brahmosfoodie": {
+   "id": "brahmosfoodie",
+   "name": "Brahmos Foodie",
+   "result": "slowed",
+   "fetched": 69,
+   "added": 26,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 34,
+   "httpErrors": {
+    "429": 9
+   },
+   "sitemapPages": 112,
+   "waiting": 43,
+   "note": "asked us to slow down (HTTP 429) even at one page every 30 seconds, so this run stopped reading it; the rest waits for the next run. If it happens again, give it crawl.delay_seconds in KitchenCatalog.",
+   "count": 26
+  },
+  "mysingaporefood": {
+   "id": "mysingaporefood",
+   "name": "My Singapore Food",
+   "result": "ok",
+   "fetched": 50,
+   "added": 46,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 4,
+   "httpErrors": {},
+   "sitemapPages": 50,
+   "waiting": 0,
+   "count": 46
+  },
+  "afghancultureunveiled": {
+   "id": "afghancultureunveiled",
+   "name": "Afghan Culture Unveiled",
+   "result": "ok",
+   "fetched": 166,
+   "added": 91,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 75,
+   "httpErrors": {},
+   "sitemapPages": 166,
+   "waiting": 0,
+   "count": 91
+  },
+  "hsaba": {
+   "id": "hsaba",
+   "name": "hsa*ba",
+   "result": "ok",
+   "fetched": 56,
+   "added": 51,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 5,
+   "httpErrors": {},
+   "sitemapPages": 56,
+   "waiting": 0,
+   "count": 51
   }
  },
  "alerts": []

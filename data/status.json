@@ -1,5 +1,5 @@
 {
- "run": "2026-12-01T07:30:07.457Z",
+ "run": "2026-12-02T06:01:28.213Z",
  "options": {
   "limit": null,
   "delayMs": 4000
@@ -1097,6 +1097,138 @@
    "sitemapPages": 178,
    "waiting": 0,
    "count": 163
+  },
+  "petersfoodadventures": {
+   "id": "petersfoodadventures",
+   "name": "Peter's Food Adventures",
+   "result": "ok",
+   "fetched": 421,
+   "added": 406,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 15,
+   "httpErrors": {},
+   "sitemapPages": 421,
+   "waiting": 0,
+   "count": 406
+  },
+  "uzbekcooking": {
+   "id": "uzbekcooking",
+   "name": "The Art of Uzbek Cuisine",
+   "result": "slowed",
+   "fetched": 91,
+   "added": 63,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 19,
+   "httpErrors": {
+    "429": 9
+   },
+   "sitemapPages": 288,
+   "waiting": 197,
+   "note": "asked us to slow down (HTTP 429) even at one page every 30 seconds, so this run stopped reading it; the rest waits for the next run. If it happens again, give it crawl.delay_seconds in KitchenCatalog.",
+   "count": 63
+  },
+  "thearmeniankitchen": {
+   "id": "thearmeniankitchen",
+   "name": "The Armenian Kitchen",
+   "result": "ok",
+   "fetched": 959,
+   "added": 461,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 498,
+   "httpErrors": {},
+   "sitemapPages": 959,
+   "waiting": 0,
+   "count": 461
+  },
+  "thegundruk": {
+   "id": "thegundruk",
+   "name": "theGundruk",
+   "result": "ok",
+   "fetched": 155,
+   "added": 0,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 155,
+   "httpErrors": {},
+   "sitemapPages": 155,
+   "waiting": 0,
+   "count": 0,
+   "note": "no recipe data found on any fetched page; check the reader or the include pattern"
+  },
+  "iraqifamilycookbook": {
+   "id": "iraqifamilycookbook",
+   "name": "The Iraqi Family Cookbook",
+   "result": "ok",
+   "fetched": 97,
+   "added": 77,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 13,
+   "httpErrors": {
+    "429": 7
+   },
+   "sitemapPages": 97,
+   "waiting": 0,
+   "count": 77
+  },
+  "saengskitchen": {
+   "id": "saengskitchen",
+   "name": "Saeng's Kitchen",
+   "result": "ok",
+   "fetched": 112,
+   "added": 103,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 9,
+   "httpErrors": {},
+   "sitemapPages": 112,
+   "waiting": 0,
+   "count": 103
+  },
+  "theodehlicious": {
+   "id": "theodehlicious",
+   "name": "The Odehlicious",
+   "result": "ok",
+   "fetched": 197,
+   "added": 175,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 22,
+   "httpErrors": {},
+   "sitemapPages": 197,
+   "waiting": 0,
+   "count": 175
+  },
+  "playfulcooking": {
+   "id": "playfulcooking",
+   "name": "Playful Cooking",
+   "result": "ok",
+   "fetched": 743,
+   "added": 740,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 3,
+   "httpErrors": {},
+   "sitemapPages": 743,
+   "waiting": 0,
+   "count": 740
+  },
+  "asmallkitcheningenoa": {
+   "id": "asmallkitcheningenoa",
+   "name": "A Small Kitchen in Genoa",
+   "result": "ok",
+   "fetched": 319,
+   "added": 224,
+   "updated": 0,
+   "removed": 0,
+   "noRecipe": 95,
+   "httpErrors": {},
+   "sitemapPages": 319,
+   "waiting": 0,
+   "count": 224
   }
  },
  "alerts": []

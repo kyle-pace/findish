@@ -29,7 +29,7 @@ export function adapt(list) {
       return clean({
         id: s.id,
         name: s.name,
-        site: s.url,
+        site: s.url.replace(/\/+$/, ''), // "https://www.saengskitchen.com/" asked for //robots.txt, which Squarespace answers 403
         sitemap,
         include,
         format,

@@ -445,3 +445,9 @@ test('refusals: 401 or 403 three times in a row is still "blocked"', () => {
   assert.equal(last.stop, 'blocked');
   assert.equal(last.pause, 4000);
 });
+
+test('a site address with a trailing slash still gives one slash before robots.txt', async () => {
+  const { adapt } = await import('../lib/sources.mjs');
+  const { recipes } = adapt([{ id: 'x', name: 'X', url: 'https://www.saengskitchen.com/', kind: 'site', vetted: true, crawl: { sitemap: '/sitemap.xml', format: 'json-ld' }, collect: { status: 'crawl' } }]);
+  assert.equal(recipes[0].site, 'https://www.saengskitchen.com');
+});

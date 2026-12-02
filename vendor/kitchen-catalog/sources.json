@@ -4076,14 +4076,23 @@
       "name": "Saeng's Kitchen",
       "url": "https://www.saengskitchen.com/",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "Lao cuisine"
       ],
       "note": "Lao-American cook Saeng Douangdara's recipes and videos of Lao home cooking.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us (it blocks a list of AI crawlers by name, not us), only a privacy policy, and 3 of 3 sampled recipe pages carry recipe data. Kyle kept it in the 2026-12-01 review: \"this one looks great\".",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "json-ld",
+        "include": "^https?://www\\.saengskitchen\\.com/laorecipes/[^/]+/?$",
+        "default_cuisine": "Lao",
+        "size": "about 300 recipes"
       }
     },
     {
@@ -4491,19 +4500,28 @@
     },
     {
       "id": "playfulcooking",
-      "name": "Playful Cooking (Bengali cuisine)",
-      "url": "https://www.playfulcooking.com/category/bengali-cuisine",
+      "name": "Playful Cooking",
+      "url": "https://www.playfulcooking.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "Bengali cuisine"
       ],
-      "note": "Bengali section of Kankana Saxena's home cooking blog.",
+      "note": "Kankana Saxena, who grew up Bengali and lives in California: Bengali fish curries, bhajas and sweets alongside everyday Indian cooking and baking.",
       "region": "asia-rest",
       "collect": {
-        "status": "ready",
-        "reason": "Kyle to decide: Its policy says content may not be republished in part or whole without permission and credit. robots.txt allows us and pages carry recipe data.",
-        "checked": "2026-11-18"
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us, only a privacy policy, and 4 of 4 sampled pages carry recipe data. Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "default_cuisine": "Indian",
+        "size": "about 740 posts",
+        "notes": [
+          "Whole site, each recipe under its own label (Bengali recipes say Bengali); Kyle chose this over the Bengali section alone, 2026-12-01"
+        ]
       }
     },
     {

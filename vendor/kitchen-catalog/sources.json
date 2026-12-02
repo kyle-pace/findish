@@ -2308,6 +2308,28 @@
       }
     },
     {
+      "id": "uzbekcooking",
+      "name": "The Art of Uzbek Cuisine",
+      "url": "https://uzbekcooking.blogspot.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Uzbek cuisine"
+      ],
+      "note": "An Uzbek home cook's blog of plov, samsa, shurpa and non, with each dish's Uzbek name.",
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "text",
+        "default_cuisine": "Uzbek",
+        "size": "about 290 posts, roughly 100 recipes; last post 2015"
+      },
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us (Blogger's default), no terms, no recipe data, so posts are read as text (2 of 6 sampled held a recipe). Last post 2015. Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      }
+    },
+    {
       "id": "palestineinadish",
       "name": "Palestine in a Dish",
       "url": "https://palestineinadish.com",
@@ -3999,16 +4021,24 @@
     {
       "id": "thearmeniankitchen",
       "name": "The Armenian Kitchen",
-      "url": "https://www.thearmeniankitchen.com/classic-armenian-recipes-another/",
+      "url": "https://thearmeniankitchen.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "Armenian cuisine"
       ],
       "note": "Armenian-American blog of family recipes and reviews of Armenian cookbooks.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us, its copyright page only asks that anything reproduced be credited, and its posts carry no recipe data, so they are read as text (about 2 of 6 sampled posts held a recipe). Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/wp-sitemap.xml",
+        "format": "text",
+        "default_cuisine": "Armenian",
+        "size": "about 900 posts, a few hundred recipes"
       }
     },
     {
@@ -4028,32 +4058,48 @@
     },
     {
       "id": "thegundruk",
-      "name": "The Gundruk",
-      "url": "https://thegundruk.com",
+      "name": "theGundruk",
+      "url": "https://www.thegundruk.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "Nepalese cuisine"
       ],
-      "note": "Blog dedicated to Nepali recipes and food culture.",
+      "note": "Nepali food blog: dal bhat, momos, achaar, Newari dishes and the cooking of Nepal's Sherpa, Rai and Limbu communities.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us, only a privacy policy, no recipe data, so posts are read as text. Active (last update January 2026). Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/wp-sitemap.xml",
+        "format": "text",
+        "default_cuisine": "Nepali",
+        "size": "about 140 posts"
       }
     },
     {
       "id": "iraqifamilycookbook",
       "name": "The Iraqi Family Cookbook",
-      "url": "https://iraqifamilycookbook.blogspot.com/2014",
+      "url": "https://iraqifamilycookbook.blogspot.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "Iraqi cuisine"
       ],
       "note": "Long-running blog of Iraqi family recipes tied to the cookbook of the same name.",
       "region": "asia-rest",
       "collect": {
-        "status": "not-checked"
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us (Blogger's default), no terms, no recipe data, so posts are read as text (5 of 5 sampled held a recipe). Last post 2016. Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/sitemap.xml",
+        "format": "text",
+        "default_cuisine": "Iraqi",
+        "size": "about 100 posts; last post 2016"
       }
     },
     {
@@ -4236,22 +4282,27 @@
     },
     {
       "id": "theodehlicious",
-      "name": "The Odehlicious (Khaleeji)",
-      "url": "https://theodehlicious.com/cuisines/khaleeji/",
+      "name": "The Odehlicious",
+      "url": "https://theodehlicious.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "Kuwaiti cuisine",
         "Bahraini cuisine",
         "Qatari cuisine",
         "Eastern Arabian cuisine"
       ],
-      "note": "Khaleeji section of a Middle Eastern home cooking blog.",
+      "note": "A Filipino cook in the Gulf: Khaleeji rice dishes (kabsa, majboos, mandi, madrouba), Filipino home cooking and Levantine favourites.",
       "region": "asia-rest",
       "collect": {
-        "status": "ready",
-        "reason": "First pass as FindishBot: robots.txt allows us, 3 of 4 sampled pages carried recipe data, and nothing against indexing was found on its policy pages. Read its terms by hand and test-crawl before adding.",
-        "checked": "2026-11-18"
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us, its copyright page says nothing against indexing, and its recipes carry recipe data with each one's own cuisine. Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "size": "about 200 recipes, about 25 Khaleeji"
       }
     },
     {
@@ -5226,16 +5277,24 @@
     {
       "id": "asmallkitcheningenoa",
       "name": "A Small Kitchen in Genoa",
-      "url": "https://asmallkitcheningenoa.com/about",
+      "url": "https://www.asmallkitcheningenoa.com",
       "kind": "site",
-      "vetted": false,
+      "vetted": true,
       "cuisines": [
         "Cuisine of Liguria"
       ],
       "note": "Genoese cook Enrica Monzani's English-language blog of Ligurian recipes.",
       "region": "europe",
       "collect": {
-        "status": "not-checked"
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us, no terms found, and 3 of 4 sampled posts carry recipe data (format text reads the rest from the page). Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      },
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "text",
+        "default_cuisine": "Ligurian",
+        "size": "about 320 posts"
       }
     },
     {

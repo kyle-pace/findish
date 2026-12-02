@@ -122,3 +122,18 @@ test('a mirror host in the sitemap is read at the site address', async () => {
   assert.equal(onSite('https://a.example/x/', undefined, 'https://b.example'), 'https://a.example/x/');
   assert.equal(onSite('http://mimithorisson.wpengine.com/wp-content/uploads/a.jpg?w=768', ['mimithorisson.wpenginepowered.com', 'mimithorisson.wpengine.com'], 'https://mimithorisson.com'), 'https://mimithorisson.com/wp-content/uploads/a.jpg?w=768');
 });
+
+test('a page with no og:title is named from its post heading, or its <title> without the site name', () => {
+  const body = `<div class="entry-content"><h2>Ingredients</h2><ul><li>2 cups rice</li><li>1 lb lamb</li><li>2 carrots</li><li>1 tsp cumin</li></ul><h2>Method</h2><ol><li>Fry the lamb.</li><li>Cook for 40 minutes.</li></ol></div>`;
+  const blogger = `<html><head><title>The Iraqi Family Cookbook</title></head><body><h3 class="post-title entry-title">Kibbi Yakhni</h3>${body}</body></html>`;
+  assert.equal(recipeFromPage(blogger, 'https://x.blogspot.com/a.html').n, 'Kibbi Yakhni');
+  const wp = `<html><head><title>Instant Pot Yalanchi &#8211; The Armenian Kitchen</title></head><body>${body}</body></html>`;
+  assert.equal(recipeFromPage(wp, 'https://thearmeniankitchen.com/yalanchi/').n, 'Instant Pot Yalanchi');
+});
+
+test('an untitled Blogger post is not named after the blog', () => {
+  const html = `<html><head><title>The Iraqi Family Cookbook</title><meta content='The Iraqi Family Cookbook' property='og:title'/></head><body><h1 class='title'>The Iraqi Family Cookbook</h1><div class="post-body"><h3>Skillet Berry Apple Cake</h3><h4>Ingredients</h4><ul><li>2 cups flour</li><li>1 cup sugar</li><li>2 eggs</li><li>1 cup berries</li></ul><h4>Method</h4><ol><li>Mix the batter.</li><li>Bake for 40 minutes.</li></ol></div></body></html>`;
+  const r = recipeFromPage(html, 'https://iraqifamilycookbook.blogspot.com/2016/07/a.html');
+  assert.notEqual(r?.n, 'The Iraqi Family Cookbook');
+  assert.ok(r === null || r.n, 'never a recipe with no name');
+});

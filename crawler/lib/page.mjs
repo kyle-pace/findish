@@ -101,13 +101,24 @@ export function recipeFromPage(html, pageUrl, { defaultCuisine } = {}) {
     return m ? decodeEntities(m[1]) : '';
   };
   const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(postText(html));
+  // The post's own heading, wherever the theme puts it (Blogger's <h3 class="post-title">):
+  // a Blogger page's <title> can be the blog's name alone (The Iraqi Family Cookbook).
+  const heading = /<h[1-3]\b[^>]*class=["'][^"']*\b(?:entry-title|post-title)\b[^"']*["'][^>]*>([\s\S]*?)<\/h[1-3]>/i.exec(html);
   const site = meta('og:site_name');
-  let title = clean(meta('og:title') || (h1 && h1[1]) || (/<title>([^<]*)/i.exec(html) || [])[1] || '');
+  const tag = (/<title>([^<]*)/i.exec(html) || [])[1] || '';
+  // A <title> carries the site's name after a dash or bar ("Yalanchi – The Armenian Kitchen").
+  const fromTag = decodeEntities(tag).split(/\s+[|–—]\s+/)[0];
+  let title = clean(meta('og:title') || (h1 && h1[1]) || (heading && heading[1].replace(/<[^>]+>/g, '')) || fromTag || '');
+  // An untitled Blogger post is titled with the blog's name, which its masthead <h1> also
+  // carries: that isn't the dish, so let the post's own heading name it instead.
+  const masthead = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+  if (masthead && !h1 && clean(masthead[1].replace(/<[^>]+>/g, '')) === title) title = '';
   if (site) title = title.replace(new RegExp(`\\s*[|:–-]\\s*${site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'i'), '');
   // Squarespace adds the section: "Afghan Lamb Kebab — Blog".
   title = title.replace(/\s+[—|]\s+(?:blog|recipes?|home|journal|news)$/i, '');
   // A title in capitals ("TENDER AFGHAN LAMB KEBAB") reads as shouting in results.
   if (/[A-Z]/.test(title) && !/[a-z]/.test(title)) title = title.toLowerCase().replace(/(^|[\s(-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
   const image = meta('og:image') || null;
-  return recipeFromLines(pageLines(postText(html)), { title, link: pageUrl, image }, { defaultCuisine, titleFirst: true });
+  const recipe = recipeFromLines(pageLines(postText(html)), { title, link: pageUrl, image }, { defaultCuisine, titleFirst: true });
+  return recipe?.n ? recipe : null; // a recipe with no name can't be found or shown
 }

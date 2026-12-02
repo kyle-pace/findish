@@ -89,4 +89,7 @@ test('broad labels are not cuisines: the name, the dish or a fitting site defaul
   assert.equal(cuisineOf('Italian-Japanese Fusion', 'Japanese', 'Mentaiko Spaghetti'), '', 'a named fusion is a fusion too');
   assert.equal(cuisineOf('Japanese Fusion', '', 'Japanese Curry Doria'), 'Japanese', 'the name still decides');
   assert.equal(cuisineOf('Thai', '', 'Pad Thai'), 'Thai', 'a real label is untouched');
+  assert.equal(cuisineOf('Central Asian, Uzbek', '', 'Plov'), 'Uzbek', 'the first real cuisine among several labels');
+  assert.equal(cuisineOf('Central Asian, Kazakh, Russian, Uzbek', '', 'Manti'), 'Kazakh');
+  assert.equal(cuisineOf('Central Asian', '', 'Samsa'), '', 'a broad label alone');
 });

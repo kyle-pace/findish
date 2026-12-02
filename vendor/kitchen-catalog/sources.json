@@ -2282,6 +2282,32 @@
       }
     },
     {
+      "id": "petersfoodadventures",
+      "name": "Peter's Food Adventures",
+      "url": "https://petersfoodadventures.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Russian cuisine",
+        "Central Asian cuisine"
+      ],
+      "note": "Peter's home cooking, rooted in the Russian kitchen: borscht, pelmeni and sauerkraut, Central Asian plov, lagman and manti, plus smoking, fermenting and a lot of good salads.",
+      "crawl": {
+        "sitemap": "/sitemap_index.xml",
+        "format": "json-ld",
+        "size": "about 420 posts",
+        "notes": [
+          "Labels each recipe with several cuisines (\"Central Asian, Uzbek\"); the index files it under the first real one",
+          "Kyle, 2026-12-01: lots of good salads here, worth a salads shelf or feature later"
+        ]
+      },
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot 2026-12-01: robots.txt allows us (it blocks only Meta's bots), its disclaimer and policy pages say nothing against indexing, and 4 of 4 sampled pages carry full recipe data. Kyle kept it in the 2026-12-01 review.",
+        "checked": "2026-12-01"
+      }
+    },
+    {
       "id": "palestineinadish",
       "name": "Palestine in a Dish",
       "url": "https://palestineinadish.com",

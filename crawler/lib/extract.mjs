@@ -32,7 +32,7 @@ export function extractRecipe(html, pageUrl, { format = 'json-ld', defaultCuisin
     n: firstName(clean(raw.name), nameSplit),
     u: pageUrl,
     t: toMinutes(raw.totalTime) ?? sumTimes(raw.prepTime, raw.cookTime),
-    c: first(raw.recipeCuisine) || defaultCuisine || null,
+    c: labels(raw.recipeCuisine) || defaultCuisine || null,
     k: first(raw.recipeCategory) || null,
     y: yieldText(raw.recipeYield),
     i: ingredientNames(asArray(raw.recipeIngredient || raw.ingredients)),
@@ -174,6 +174,17 @@ function attr(attrs, name) {
 function asArray(v) {
   if (v == null) return [];
   return Array.isArray(v) ? v : [v];
+}
+
+// Every cuisine label a recipe gives, in its order ("Central Asian, Uzbek"), up to four. The
+// index build files it under the first that is a real cuisine (scripts/cuisine.mjs).
+function labels(v) {
+  const out = [];
+  for (const x of asArray(v)) {
+    const s = clean(typeof x === 'object' ? x?.name : x);
+    if (s) for (const part of s.split(/\s*,\s*/)) if (part && !out.includes(part)) out.push(part);
+  }
+  return out.slice(0, 4).join(', ') || null;
 }
 
 function first(v) {

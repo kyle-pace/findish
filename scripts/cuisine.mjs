@@ -147,7 +147,9 @@ export function cuisineInName(name) {
  * Chicken Adobo" and "Mapo Tofu").
  */
 export function cuisineOf(label, usual, name) {
-  const folded = foldCuisine(label);
+  // A recipe can give several labels ("Central Asian, Uzbek"): the first real cuisine wins.
+  const all = String(label || '').split(/\s*[,;|]\s*/).map(foldCuisine).filter(Boolean);
+  const folded = all.find((c) => !isBroad(c) && !/\bfusion\b/i.test(c)) || all[0] || '';
   const fallback = foldCuisine(usual);
   if (BROAD[folded] !== undefined) return fromBroad(folded, fallback, name);
   if (/\bfusion\b/i.test(folded)) return fromBroad('Fusion', fallback, name); // "Italian-Japanese Fusion", "Fusion (Italian–Korean)"
@@ -174,8 +176,10 @@ const ASIA = ['Chinese', 'Japanese', 'Korean', 'Thai', 'Vietnamese', 'Filipino',
 const EUROPE = ['French', 'Italian', 'Spanish', 'Greek', 'German', 'British', 'Irish', 'Portuguese', 'Polish', 'Russian', 'Ukrainian',
   'Austrian', 'Swiss', 'Swedish', 'Norwegian', 'Danish', 'Dutch', 'Belgian', 'Hungarian', 'Romanian', 'Basque'];
 const LATIN = ['Mexican', 'Colombian', 'Peruvian', 'Brazilian', 'Argentinian', 'Chilean', 'Cuban', 'Venezuelan', 'Puerto Rican'];
+const CENTRAL_ASIA = ['Uzbek', 'Kazakh', 'Kyrgyz', 'Tajik', 'Turkmen', 'Afghan', 'Uyghur'];
 const BROAD = {
   Asian: ASIA,
+  'Central Asian': CENTRAL_ASIA,
   'East Asian': ASIA,
   'Southeast Asian': ASIA,
   'Pan Asian': ASIA,

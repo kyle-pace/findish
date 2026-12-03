@@ -10,6 +10,7 @@ import { toVideo, seconds, fetchChannelVideos } from '../lib/youtube.mjs';
 import { totals } from '../lib/popularity.mjs';
 import { adapt, readSources } from '../lib/sources.mjs';
 import { afterRefusal, afterSuccess, SLOWEST_MS } from '../lib/refusals.mjs';
+import { outageNote } from '../lib/outages.mjs';
 
 test('robots: AI-bot blocks leave us alone; wp-json stays off limits', () => {
   const txt = `User-agent: GPTBot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: *\nDisallow: /wp-json/\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n`;
@@ -450,4 +451,17 @@ test('a site address with a trailing slash still gives one slash before robots.t
   const { adapt } = await import('../lib/sources.mjs');
   const { recipes } = adapt([{ id: 'x', name: 'X', url: 'https://www.saengskitchen.com/', kind: 'site', vetted: true, crawl: { sitemap: '/sitemap.xml', format: 'json-ld' }, collect: { status: 'crawl' } }]);
   assert.equal(recipes[0].site, 'https://www.saengskitchen.com');
+});
+
+test('outages: a server error on a site that was fine last run is a note, and an alert the second run in a row', () => {
+  const down = { result: 'error', error: 'HTTP 500 for https://example.com/post-sitemap.xml' };
+  assert.match(outageNote(down, { result: 'ok' }), /next run, it's an alert/);
+  assert.match(outageNote({ result: 'error', error: 'robots.txt unreachable (fetch failed)' }, { result: 'ok' }), /left as they were/);
+  assert.equal(outageNote(down, { result: 'error', error: 'HTTP 503 on the feed' }), null, 'down two runs in a row');
+});
+
+test('outages: a refusal, a missing page or a gone domain is still an alert at once', () => {
+  for (const error of ['HTTP 403 on robots.txt', 'HTTP 404 for https://example.com/sitemap.xml', 'getaddrinfo ENOTFOUND example.com', 'robots.txt disallows us'])
+    assert.equal(outageNote({ result: 'error', error }, { result: 'ok' }), null, error);
+  assert.equal(outageNote({ result: 'ok' }, { result: 'error', error: 'HTTP 500' }), null);
 });

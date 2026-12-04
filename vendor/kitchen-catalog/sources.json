@@ -1072,6 +1072,52 @@
       }
     },
     {
+      "id": "daywithmei",
+      "name": "Day with Mei",
+      "url": "https://www.daywithmei.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Chinese cuisine"
+      ],
+      "note": "Mei's playful, Sichuan-rooted cooking from New York: ferments, sauces and recipes that bend the rules of her favorite foods.",
+      "youtube": {
+        "id": "daywithmei-yt",
+        "url": "https://www.youtube.com/@daywithmei"
+      },
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot: robots.txt allows everyone and her posts carry recipe data (WP Recipe Maker); no terms page. Kyle picked it on 2026-12-03.",
+        "checked": "2026-12-03"
+      },
+      "crawl": {
+        "sitemap": "/post-sitemap.xml",
+        "format": "json-ld",
+        "size": "about 70 posts"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "Her shop",
+            "url": "https://meiandfrank.myshopify.com/products/snacky"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@daywithmei"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/daywithmei/"
+          },
+          {
+            "label": "TikTok",
+            "url": "https://www.tiktok.com/@daywithmei"
+          }
+        ],
+        "books": []
+      }
+    },
+    {
       "id": "koreanbapsang",
       "name": "Korean Bapsang",
       "url": "https://www.koreanbapsang.com",

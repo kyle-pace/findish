@@ -1,4 +1,4 @@
-# Findish: design plan (November 8, 2026, third pass)
+# Recipe Aha (was Findish): design plan (November 8, 2026, third pass)
 
 **First pass** read as generated: a hero headline over a pill search bar, pills for every control, a grid of identical rounded cards, an eyebrow label, colored squares and middle-dot meta lines.
 

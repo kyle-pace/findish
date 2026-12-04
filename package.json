@@ -1,8 +1,8 @@
 {
-  "name": "recipe-search",
+  "name": "recipe-aha",
   "private": true,
   "type": "module",
-  "description": "One search box across the recipe sites Kyle trusts, from our own small index. Live at findish.now.",
+  "description": "One search box across the recipe sites Kyle trusts, from our own small index. Live at recipeaha.com.",
   "scripts": {
     "dev": "node scripts/build-index.mjs && node scripts/stage-explore.mjs && astro dev",
     "index": "node scripts/build-index.mjs",

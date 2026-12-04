@@ -397,7 +397,7 @@ writeFileSync(join(dirname(out), 'index-files.json'), JSON.stringify(files));
 
 // The "Explore Thai cuisine on World cuisine" line above results when a search is one cuisine
 // (vendor/world-cuisine/notes.json, from World cuisine; refresh with npm run sync-world-cuisine).
-// Just each cuisine's name and World cuisine page, for the cuisines Findish has recipes for,
+// Just each cuisine's name and World cuisine page, for the cuisines Recipe Aha has recipes for,
 // in its own file so the page loads it only when the line shows. (Until 2026-11-16 this also
 // carried a Wikipedia sentence and ingredient notes; Kyle dropped them as filler.)
 // Names the two sides spell differently. The same list is in src/lib/browse.ts; change both.

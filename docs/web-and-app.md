@@ -1,6 +1,6 @@
-# Findish on the web and in the app: keeping them in step
+# Recipe Aha on the web and in the app: keeping them in step
 
-Findish has two front ends: the website (this repo, findish.now) and the iPhone and iPad app
+Recipe Aha (finDish until 2026-11-29) has two front ends: the website (this repo, `kyle-pace/recipe-aha`, at recipeaha.com) and the iPhone and iPad app
 (`kyle-pace/findish-app`, private, checked out next to this repo as `~/Developer/findish-app`).
 They should feel like one product. Someone who searches "mapo tofu" on the site and in the app
 should get the same recipes in the same order, see the same creators and the same ways to back
@@ -15,8 +15,8 @@ this repo only; the app repo links to it rather than keeping a copy.
 | --- | --- | --- |
 | The recipes, videos, creators, support links, cuisines, courses | `public/index.json`, built by `scripts/build-index.mjs` | The app downloads `https://findish.now/index.json` and reads it in `App/Sources/Index/RecipeIndex.swift` |
 | Search and ranking (typo fixing, dish-first order, diets, related rules) | `src/lib/search-core.mjs` | Bundled into the app with `src/lib/related.mjs` by `App/update-search.sh` (`App/Resources/findish-search.js`) and run on the device in JavaScriptCore |
-| Which sites are in Findish and how to back each creator | `sources.yaml` and the index's `support` | Through the index; the app has no list of its own |
-| Analytics events | The Findish Amplitude project's tracking plan | Both send to the same project with the same event names |
+| Which sites are in Recipe Aha and how to back each creator | `sources.yaml` and the index's `support` | Through the index; the app has no list of its own |
+| Analytics events | The Recipe Aha Amplitude project's tracking plan | Both send to the same project with the same event names |
 | Name, wordmark, colors | `design/PLAN.md` here | The app uses the same colors, wordmark and favicon-based icon (`Theme.swift`, `Wordmark.swift`, `design/app-icon.html`) |
 
 Nothing about search, ranking or the recipe data is ever written twice. If the app needs a search
@@ -45,7 +45,7 @@ behavior the site doesn't have, it goes in `search-core.mjs` behind an option, n
    empty states and the creator support wording match across both, unless the platform has its
    own convention (Apple's "Done", say).
 6. **Same analytics names.** A feature on both sides sends the same event name with the same
-   property names to the Findish Amplitude project. App-only events are in the tracking plan's
+   property names to the Recipe Aha Amplitude project. App-only events are in the tracking plan's
    "App" category. Add the event to the tracking plan when it ships, on whichever side ships it.
 7. **Ask is allowed to differ underneath.** The site's Ask uses Claude through `/api/ask`; the
    app reads the request with Apple's on-device model and falls back to rules. What both must
@@ -222,7 +222,7 @@ everything else: the week's shelves, cuisines, ingredients, courses, creators an
 - Is it something people see? Write the decision in the log above, with what the web does and what the app does, and update the table below.
 - New event? Same name on both sides, in the tracking plan.
 - New words on screen? Use the same ones on the other side.
-- Update this page, both AGENTS.md files if a rule changed, and the Findish pages in Confluence.
+- Update this page, both AGENTS.md files if a rule changed, and the Recipe Aha pages in Confluence.
 
 ## Feature table
 

@@ -1,4 +1,4 @@
-# Explore: World cuisine becomes a section of finDish
+# Explore: World cuisine becomes a section of finDish (now Recipe Aha)
 
 Started 2026-11-26. Kyle's decision, from a conversation that day: World cuisine was a fun
 explorer with nowhere to go, and finDish assumed you already knew what to search for. Each

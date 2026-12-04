@@ -1008,6 +1008,70 @@
       }
     },
     {
+      "id": "regionalfoodjapan",
+      "name": "Regional Food Japan",
+      "url": "https://www.youtube.com/@RegionalFoodJapan",
+      "kind": "channel",
+      "vetted": true,
+      "cuisines": [
+        "Japanese cuisine"
+      ],
+      "note": "Taka's channel on regional dishes from all over Japan, prefecture by prefecture.",
+      "collect": {
+        "status": "youtube-only",
+        "reason": "No recipe site to index: the channel links only Instagram. Read through the YouTube Data API. Kyle picked it on 2026-12-03.",
+        "checked": "2026-12-03"
+      },
+      "search": "https://www.youtube.com/@RegionalFoodJapan/search?query={q}",
+      "search_label": "All of Taka's videos",
+      "support": {
+        "links": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@RegionalFoodJapan"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/regional_food_japan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chinesehealthycook",
+      "name": "Cooking with Ling",
+      "url": "https://www.youtube.com/@ChineseHealthyCook",
+      "kind": "channel",
+      "vetted": true,
+      "cuisines": [
+        "Chinese cuisine"
+      ],
+      "note": "Ling's quick, easy everyday Chinese home cooking (ChineseHealthyCook); she grew up in Sichuan.",
+      "collect": {
+        "status": "youtube-only",
+        "reason": "No recipe site to index: the channel links only an Amazon storefront and social accounts. Read through the YouTube Data API. Kyle picked it on 2026-12-03.",
+        "checked": "2026-12-03"
+      },
+      "search": "https://www.youtube.com/@ChineseHealthyCook/search?query={q}",
+      "search_label": "All of Ling's videos",
+      "support": {
+        "links": [
+          {
+            "label": "Her Amazon shop",
+            "url": "https://www.amazon.com/shop/chinesehealthycook"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@ChineseHealthyCook"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/ChineseCookingByLing/"
+          }
+        ]
+      }
+    },
+    {
       "id": "koreanbapsang",
       "name": "Korean Bapsang",
       "url": "https://www.koreanbapsang.com",

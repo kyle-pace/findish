@@ -1,0 +1,115 @@
+---
+// Watch (/watch/, added 2026-12-03, Kyle's call): full-length cooking videos from the
+// creators here, in shelves, food and cooking only (scripts/watch.mjs), playing in the page
+// (src/scripts/player.ts). Quick tips (Shorts) have their own page, /watch/tips/, and one
+// shelf here. Plan: design/PLAN.md, "Watch".
+//
+// Different each visit, like Browse: the page carries every cuisine's and creator's shelf;
+// the slots show the biggest without JavaScript, and the small script under them fills each
+// slot from its pool before the page paints, so nothing moves.
+import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import { SITE } from '../../lib/site';
+import SiteHead from '../../components/SiteHead.astro';
+import VideoShelf from '../../components/VideoShelf.astro';
+import { newest, newestShorts, cuisineShelves, creatorShelves, counts } from '../../lib/watch';
+import { cuisinePath } from '../../lib/browse';
+import '../../styles/theme.css';
+import '../../styles/watch.css';
+
+const CUISINE_SLOTS = 3;
+const CREATOR_SLOTS = 2;
+const cuisines = cuisineShelves();
+const creators = creatorShelves().sort((a, b) => b.videos.length - a.videos.length || a.name.localeCompare(b.name));
+const tips = newestShorts(10);
+const shelfFor = (c: (typeof cuisines)[number], hidden = false) => ({
+  id: `c-${c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  title: `${c.name} cooking`,
+  videos: c.videos,
+  link: cuisinePath(c.name) ? { href: cuisinePath(c.name)!, label: `${c.name} recipes` } : undefined,
+  pool: 'cuisine',
+  hidden,
+});
+const creatorShelf = (c: (typeof creators)[number], hidden = false) => ({
+  id: `k-${c.id}`,
+  title: `From ${c.name}`,
+  videos: c.videos,
+  link: { href: c.page, label: `Ways to back ${c.name}`, data: { creatorPage: c.id } },
+  pool: 'creator',
+  hidden,
+});
+---
+
+<LabLayout
+  favicon="/favicon-v5.svg"
+  site={SITE}
+  bar={false}
+  lab={{ name: 'the search', href: '/' }}
+  about="/about/"
+  title="Watch cooking videos from cooks worth knowing: Recipe Aha"
+  description={`Full-length cooking videos and quick tips from ${counts.cooks} cooks, food and cooking only. They play on Recipe Aha, and every view counts for the cook.`}
+  image="/share-watch.png"
+  imageAlt="Rows of cooking video thumbnails under the words Watch, on Recipe Aha."
+  themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
+>
+  <link slot="head" rel="manifest" href="/manifest.webmanifest" />
+  <SiteHead wide current="watch" />
+
+  <article class="watch-page" data-page="watch">
+    <header>
+      <h1>Watch</h1>
+      <p class="lede">Full-length cooking videos from the cooks on Recipe Aha. Food and cooking only, and every view counts for the cook.</p>
+      <nav class="watch-tabs" aria-label="What to watch">
+        <a href="/watch/" aria-current="page">Videos</a>
+        <a href="/watch/tips/" data-watch-tab="tips">Quick tips</a>
+      </nav>
+    </header>
+
+    <VideoShelf id="new" title="New from the cooks here" sub="Their latest full-length videos." videos={newest(12)} from="watch" />
+
+    <div class="slot" data-slot="cuisine">{cuisines[0] && <VideoShelf {...shelfFor(cuisines[0])} from="watch" />}</div>
+    <div class="slot" data-slot="creator">{creators[0] && <VideoShelf {...creatorShelf(creators[0])} from="watch" />}</div>
+
+    <VideoShelf id="tips" title="Quick tips" sub="Shorts, on their own shelf. Tap one to watch it; nothing plays into the next." videos={tips} from="watch" link={{ href: '/watch/tips/', label: 'All quick tips', data: { watchTab: 'tips' } }} />
+
+    <div class="slot" data-slot="cuisine">{cuisines[1] && <VideoShelf {...shelfFor(cuisines[1])} from="watch" />}</div>
+    <div class="slot" data-slot="creator">{creators[1] && <VideoShelf {...creatorShelf(creators[1])} from="watch" />}</div>
+    <div class="slot" data-slot="cuisine">{cuisines[2] && <VideoShelf {...shelfFor(cuisines[2])} from="watch" />}</div>
+
+    <div class="pool" hidden>
+      {cuisines.slice(CUISINE_SLOTS).map((c) => <VideoShelf {...shelfFor(c)} from="watch" />)}
+      {creators.slice(CREATOR_SLOTS).map((c) => <VideoShelf {...creatorShelf(c)} from="watch" />)}
+    </div>
+    <script is:inline>
+      (() => {
+        // Fill each slot from its pool at random (the shelves the slots already hold are in
+        // the draw too), before the page paints. The rest wait in the hidden pool.
+        const page = document.currentScript.closest('[data-page]');
+        const pool = page.querySelector('.pool');
+        for (const kind of ['cuisine', 'creator']) {
+          const slots = [...page.querySelectorAll(`.slot[data-slot="${kind}"]`)];
+          const all = [...page.querySelectorAll(`[data-pool="${kind}"]`)];
+          const pick = all.map((s) => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, slots.length).map((x) => x[1]);
+          for (const s of all) if (!pick.includes(s)) pool.append(s);
+          slots.forEach((slot, i) => pick[i] && slot.append(pick[i]));
+        }
+      })();
+    </script>
+
+    <p class="fine-print">
+      Videos play in YouTube’s privacy-enhanced player and stay on each cook’s own channel. Trailers, vlogs, Q&amp;As, podcasts and promos are left out, as a best guess from their titles. <a href="/privacy/#watch">What YouTube sees</a>.
+    </p>
+  </article>
+</LabLayout>
+
+<script>
+  import { initShelves } from '../../scripts/player';
+  import { track } from 'kp-design/analytics';
+  initShelves();
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a');
+    if (!a) return;
+    if (a.dataset.watchTab) track('Opened Quick Tips', { opened_from: a.closest('.vshelf') ? 'shelf' : 'tabs' });
+    else if (a.dataset.creatorPage) track('Opened Creator Page', { source: a.dataset.creatorPage, opened_from: 'watch' });
+  });
+</script>
+

@@ -28,6 +28,7 @@ import { floorProblems } from './index-floor.mjs';
 import { KINDS, supportKind } from './support.mjs';
 import { dishPhrases } from './phrases.mjs';
 import { allowedHosts, heldBack, heldBackNote, photoHost } from './photo-hosts.mjs';
+import { buildWatch } from './watch.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public/index.json');
@@ -411,6 +412,23 @@ if (existsSync(notesFile)) {
   writeFileSync(join(dirname(out), 'notes.json'), JSON.stringify(notes));
   console.log(`World cuisine links: ${Object.keys(notes.cuisines).length} of ${cuisines.length} cuisines`);
 }
+// Watch (/watch/, scripts/watch.mjs): each channel's newest cooking videos and Shorts, read
+// from the same data files, for src/lib/watch.ts at build time (and later the app).
+const watch = buildWatch(
+  channels.map((ch) => ({ id: ch.id, name: ch.name, creator: ch.site || ch.id, cuisine: ch.cuisine })),
+  (id) => {
+    const file = join(root, 'data', `${id}.json`);
+    try {
+      return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+    } catch {
+      console.warn(`Watch: couldn't read data/${id}.json, skipped`);
+      return [];
+    }
+  },
+  { built: index.built, decode },
+);
+writeFileSync(join(dirname(out), 'watch.json'), JSON.stringify(watch));
+console.log(`Watch: ${watch.videos.length} videos and ${watch.shorts.length} Shorts from ${watch.channels.length} channels; left out ${JSON.stringify(watch.left)}`);
 writeFileSync(out, json);
 // The repo is private, so the hub's Connections page reads this copy of the list.
 copyFileSync(join(root, '.agents/allowed-hosts.txt'), join(dirname(out), 'allowed-hosts.txt'));

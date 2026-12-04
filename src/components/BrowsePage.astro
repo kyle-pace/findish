@@ -16,8 +16,14 @@ import '../styles/explore.css';
 import '../styles/theme.css';
 import '../styles/creators.css';
 import '../styles/browse.css';
+import '../styles/watch.css';
+import VideoShelf from './VideoShelf.astro';
+import { forCuisine } from '../lib/watch';
 
 const { b } = Astro.props as { b: Browse };
+// A cuisine page's "Watch … cooking" row (Watch, 2026-12-03): videos from the cooks whose
+// main cuisine it is, under the recipes so they stay first. None when too few.
+const cuisineVideos = b.kind === 'cuisine' ? forCuisine(b.name) : [];
 const count = b.count.toLocaleString('en-US');
 const cooks = b.creators.length === 1 ? b.creators[0].creator.name : `${b.creators.length} independent cooks`;
 const what = b.kind === 'with' ? `recipes with ${b.name}` : b.heading.replace(/^./, (c) => (b.kind === 'cuisine' ? c : c.toLowerCase()));
@@ -113,7 +119,7 @@ const ld = {
 >
   <link slot="head" rel="manifest" href="/manifest.webmanifest" />
   <script slot="head" type="application/ld+json" set:html={jsonForScript(ld)} />
-  <SiteHead wide />
+  <SiteHead wide current="browse" />
 
   <article class="creator browse" data-page="browse" data-browse-kind={openedFrom} data-browse-page={b.slug}>
     <header class="who" data-section="top">
@@ -227,6 +233,12 @@ const ld = {
     </section>
 
     {
+      cuisineVideos.length > 0 && (
+        <VideoShelf id="watch" title={`Watch ${b.name} cooking`} sub="Videos from the cooks here. They play right on this page." videos={cuisineVideos} from="cuisine" link={{ href: '/watch/', label: 'More on Watch', data: { watchLink: 'cuisine' } }} />
+      )
+    }
+
+    {
       pairs.length > 2 && (
         <section aria-labelledby="pairs" data-section="pairings">
           <h2 id="pairs">Goes well with {b.name}</h2>
@@ -331,5 +343,7 @@ const ld = {
 
   <script>
     import '../scripts/browse';
+    import { initShelves } from '../scripts/player';
+    initShelves();
   </script>
 </LabLayout>

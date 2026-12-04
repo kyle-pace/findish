@@ -1,0 +1,58 @@
+---
+// One row of videos that scrolls sideways, for Watch, creator pages, cuisine pages and
+// Browse (src/lib/watch.ts). Each card is a plain link to the video on YouTube, so it works
+// with no script; src/scripts/player.ts opens it in the page's own player instead, and wires
+// the Back and Forward buttons. Styles: src/styles/watch.css.
+import type { VideoCard } from '../lib/watch';
+import { dateWords } from '../lib/watch';
+
+type Props = {
+  id: string;
+  title: string;
+  sub?: string;
+  videos: VideoCard[];
+  link?: { href: string; label: string; data?: Record<string, string> };
+  /** Where the shelf is, for events: watch, creator, cuisine, browse. */
+  from: string;
+  /** Leave the creator's name off each card (on their own page). */
+  hideCreator?: boolean;
+  level?: 2 | 3;
+  hidden?: boolean;
+  pool?: string;
+};
+const { id, title, sub, videos, link, from, hideCreator = false, level = 2, hidden = false, pool } = Astro.props as Props;
+const H = level === 3 ? 'h3' : 'h2';
+const short = videos[0]?.short;
+const href = (v: VideoCard) => (v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
+// A Short's standard thumbnail (480 by 360) holds the tall picture in the middle with bars at
+// the sides, so cropped to 9:16 it is the whole picture. YouTube's tall one (oardefault) is
+// missing for many Shorts.
+const thumb = (v: VideoCard) => `https://i.ytimg.com/vi/${v.id}/${v.short ? 'hqdefault' : 'mqdefault'}.jpg`;
+---
+
+<section class:list={['vshelf', { tall: short }]} aria-labelledby={`${id}-h`} data-shelf={id} data-from={from} data-pool={pool} hidden={hidden}>
+  <div class="vshelf-head">
+    <div>
+      <H id={`${id}-h`}>{title}</H>
+      {sub && <p>{sub}</p>}
+    </div>
+    <div class="vshelf-ctl">
+      {link && <a href={link.href} {...Object.fromEntries(Object.entries(link.data || {}).map(([k, v]) => [`data-${k}`, v]))}>{link.label}</a>}
+      <button type="button" class="vnav" data-dir="-1" hidden><span class="visually-hidden">Scroll {title} back</span><span aria-hidden="true">‹</span></button>
+      <button type="button" class="vnav" data-dir="1" hidden><span class="visually-hidden">Scroll {title} forward</span><span aria-hidden="true">›</span></button>
+    </div>
+  </div>
+  <ol class="vtrack" role="list">
+    {
+      videos.map((v, k) => (
+        <li>
+          <a class="vcard" href={href(v)} data-video={v.id} data-kind={v.short ? 'short' : 'video'} data-source={v.source} data-creator-name={v.creatorName} data-page={v.page} data-pos={k + 1}>
+            <img src={thumb(v)} alt="" width={v.short ? 480 : 320} height={v.short ? 360 : 180} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <span class="vt">{v.title}</span>
+            <span class="vm">{hideCreator ? dateWords(v.date) : `${v.creatorName}, ${dateWords(v.date)}`}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>

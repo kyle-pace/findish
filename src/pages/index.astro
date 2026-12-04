@@ -16,6 +16,7 @@ import Wordmark from '../components/Wordmark.astro';
 import { DISCOVER } from '../lib/discover';
 import indexFiles from '../../public/index-files.json';
 import '../styles/theme.css';
+import '../styles/watch.css';
 // The totals under the name are worked out at build time, so the line is there from the
 // first paint and nothing moves when the index arrives (search.ts writes the same words).
 import indexJson from '../../public/index.json';
@@ -196,7 +197,7 @@ const FILTERS = [
         <p class="visually-hidden" id="announce" role="status" aria-live="polite"></p>
         <p class="home-actions">
           {EXPLORE_LISTED && <a class="lucky" href="/explore/" data-explore="home">Browse</a>}
-          {EXPLORE_LISTED && <a class="lucky" href="/explore/globe/" data-explore="home-globe">The globe</a>}
+          <a class="lucky" href="/watch/" data-watch="home">Watch</a>
         </p>
       </form>
 

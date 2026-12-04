@@ -218,7 +218,7 @@ check('Surprise me is a die in the box on the home page, named for screen reader
   await phone.context().close();
   const wide = await open('/', { width: 1280, height: 800 });
   assert.ok((await wide.locator('.dice-words').boundingBox()).width > 40);
-  assert.deepEqual(await wide.locator('.home-actions a').allTextContents(), ['Browse', 'The globe']);
+  assert.deepEqual(await wide.locator('.home-actions a').allTextContents(), ['Browse', 'Watch']);
   await wide.context().close();
 });
 
@@ -328,5 +328,32 @@ check('a search that is exactly one dish, or one ingredient, Explore has a page 
   await page.waitForTimeout(300);
   const one = page.locator('#note a[data-explore-note="ingredient"]');
   assert.equal(await one.getAttribute('href'), ing.page);
+  await page.context().close();
+});
+
+// Watch (2026-12-03): a card opens YouTube's privacy-enhanced player in a dialog, which
+// doesn't start by itself (an autoplayed embed isn't counted as a view for the cook) and
+// stops when closed. Shorts never land on the Videos shelves.
+check('Watch opens a video in the privacy-enhanced player, never autoplaying, and keeps Shorts to their own shelf', async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.goto(origin + '/watch/');
+  await page.waitForSelector('.vcard');
+  const watch = JSON.parse(readFileSync(join(root, 'public/watch.json'), 'utf8'));
+  const shortIds = new Set(watch.shorts.map((r) => r[2]));
+  for (const card of await page.locator('.vshelf:not(#tips) .vcard[data-kind="video"]').all()) assert.ok(!shortIds.has(await card.getAttribute('data-video')));
+  assert.ok((await page.locator('#tips .vcard[data-kind="short"]').count()) > 0 || (await page.locator('[data-shelf="tips"] .vcard[data-kind="short"]').count()) > 0);
+  const first = page.locator('[data-shelf="new"] .vcard').first();
+  const id = await first.getAttribute('data-video');
+  await first.click();
+  const frame = page.locator('dialog.player[open] iframe');
+  assert.equal(await frame.getAttribute('src'), `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`);
+  assert.ok(!/autoplay/.test(await frame.getAttribute('src')));
+  assert.equal(await page.evaluate(() => document.activeElement?.className), 'close');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(100);
+  assert.equal(await page.locator('dialog.player iframe').count(), 0);
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset?.video), id);
   await page.context().close();
 });

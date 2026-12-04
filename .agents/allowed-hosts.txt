@@ -171,3 +171,9 @@ theodehlicious.com
 thearmeniankitchen.com
 www.thegundruk.com
 www.asmallkitcheningenoa.com
+
+# YouTube's privacy-enhanced player (youtube-nocookie.com), in a dialog on Watch, the creator,
+# cuisine and Browse pages' video shelves and the search's video results (src/scripts/player.ts).
+# Approved by Kyle, 2026-12-03 ("let's build this live", after the Watch prototype with videos
+# playing in the page). Loaded only when someone taps a video; nothing plays by itself.
+www.youtube-nocookie.com

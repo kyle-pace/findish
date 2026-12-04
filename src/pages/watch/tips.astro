@@ -1,0 +1,66 @@
+---
+// Quick tips (/watch/tips/, added 2026-12-03): the creators' Shorts, kept apart from the
+// full-length videos on /watch/ and the search. A shelf of the newest, then one per cook.
+// Each plays when tapped, one at a time; there is no feed that plays into the next (Kyle
+// and Claude, 2026-12-03: a swipe feed would copy YouTube's own and works against views).
+import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import { SITE } from '../../lib/site';
+import SiteHead from '../../components/SiteHead.astro';
+import VideoShelf from '../../components/VideoShelf.astro';
+import { newestShorts, forCreator, SHORTS_ALL, MIN_SHELF } from '../../lib/watch';
+import { CREATORS, pagePath } from '../../lib/creators';
+import '../../styles/theme.css';
+import '../../styles/watch.css';
+
+const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
+  .filter((x) => x.shorts.length >= MIN_SHELF)
+  .sort((a, b) => b.shorts[0].date.localeCompare(a.shorts[0].date));
+---
+
+<LabLayout
+  favicon="/favicon-v5.svg"
+  site={SITE}
+  bar={false}
+  lab={{ name: 'the search', href: '/' }}
+  about="/about/"
+  title="Quick cooking tips from cooks worth knowing: Recipe Aha"
+  description={`${SHORTS_ALL.length} short cooking tips from ${cooks.length} cooks, food and cooking only. Tap one to watch it on Recipe Aha.`}
+  image="/share-watch.png"
+  imageAlt="Rows of cooking video thumbnails under the words Watch, on Recipe Aha."
+  themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
+>
+  <link slot="head" rel="manifest" href="/manifest.webmanifest" />
+  <SiteHead wide current="watch" />
+
+  <article class="watch-page" data-page="watch-tips">
+    <header>
+      <h1>Watch</h1>
+      <p class="lede">Quick tips: the cooks’ Shorts, kept apart from their full-length videos. Tap one to watch it.</p>
+      <nav class="watch-tabs" aria-label="What to watch">
+        <a href="/watch/">Videos</a>
+        <a href="/watch/tips/" aria-current="page">Quick tips</a>
+      </nav>
+    </header>
+
+    <VideoShelf id="tips-new" title="Newest tips" videos={newestShorts(14)} from="watch_tips" />
+    {
+      cooks.map(({ c, shorts }) => (
+        <VideoShelf id={`t-${c.id}`} title={`From ${c.name}`} videos={shorts} from="watch_tips" hideCreator link={{ href: pagePath(c.id), label: `Ways to back ${c.name}`, data: { creatorPage: c.id } }} />
+      ))
+    }
+
+    <p class="fine-print">
+      Tips play in YouTube’s privacy-enhanced player and stay on each cook’s own channel. Promos and greetings are left out, as a best guess from their titles. <a href="/privacy/#watch">What YouTube sees</a>.
+    </p>
+  </article>
+</LabLayout>
+
+<script>
+  import { initShelves } from '../../scripts/player';
+  import { track } from 'kp-design/analytics';
+  initShelves();
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-creator-page]');
+    if (a) track('Opened Creator Page', { source: a.dataset.creatorPage, opened_from: 'watch_tips' });
+  });
+</script>

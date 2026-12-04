@@ -196,6 +196,23 @@ everything else: the week's shelves, cuisines, ingredients, courses, creators an
   app has no random pick yet; if it gets one, a die beside the search field, as on the web).
   *Web only*: the full lists at `/browse/`, which are there for search engines.
 
+### Watch (2026-12-03)
+
+- **Web:** a Watch page (`/watch/`) of the creators' full-length cooking videos on shelves (new
+  from the cooks here, a few cuisines, a few cooks, chosen fresh each visit), and Quick tips
+  (`/watch/tips/`), their Shorts, on shelves of their own. Food and cooking only, a best guess
+  from titles (`scripts/watch.mjs`). A video plays in YouTube's privacy-enhanced player in a
+  dialog, never by itself. Creator pages get "Watch <cook>" and "Quick tips from <cook>",
+  cuisine pages "Watch <cuisine> cooking", Browse "New on Watch", and a video in search results
+  opens the same player. The header of every page but the search says Browse and Watch; the
+  home page's links are Browse and Watch (the globe moved off the home page, and stays on
+  Browse).
+- **App:** nothing yet.
+- **How they relate:** *later* for the app. When it gets Watch, it reads `/watch.json`
+  (`version: 1`, fields only added) and uses the same words (Watch, Quick tips) and events
+  ("Opened Video", "Opened Video On YouTube", "Opened Watch", "Opened Quick Tips"). Probably a
+  third view in the Browse tab rather than a new tab, so recipes stay first.
+
 ## Checklist for a change to either side
 
 - Does it touch search or ranking? Then it lives in `search-core.mjs`; rebundle the app.
@@ -244,6 +261,7 @@ Last checked: 2026-11-21 (web at recipe-search `7774072`, app 0.6.0 after the pa
 | Assistants (MCP) | Yes | No | Web only: it's a server |
 | Recipes for a shopping list (`/api/with`) | Yes | No | Web only: used by the Grocery Deals app |
 | Send feedback (email to Kyle) | Yes (footer) | Yes (Settings) | Same words, "Send feedback", and the same event, "Opened Feedback Link" (`opened_from`: welcome, footer, settings). Added 2026-11-23 |
+| Watch: cooking videos and Quick tips, playing in the page | Yes (`/watch/`, `/watch/tips/`, shelves on creator, cuisine and Browse pages) | No | Added 2026-12-03 |
 | About (what finDish is) | Yes (the About page, linked from the footer; the short "About this site" dialog was removed 2026-11-26) | Yes (Settings has an About section) | Web only: the page. |
 
 **Search terms (2026-11-26, web only so far):** the web's "Searched Recipes" now carries `term_kind`, `term`, `ingredient_ids`, `creator_ids`, `cuisine`, `course` and `diet`, all values from finDish's own lists (`src/lib/known-term.mjs`), never typed text. The app should send the same properties with the same rule before the two are compared in one chart.

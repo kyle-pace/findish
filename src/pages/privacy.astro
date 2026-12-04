@@ -12,7 +12,7 @@ import '../styles/theme.css';
 import '../styles/prose.css';
 import { ASSISTANTS_PAGE } from '../lib/assistants';
 
-const updated = 'November 27, 2026';
+const updated = 'December 3, 2026';
 ---
 
 <LabLayout
@@ -59,6 +59,22 @@ const updated = 'November 27, 2026';
         Recipe photos load from each creator’s own site when they come on screen, without telling that site which page you came from. Like
         any website, those sites see your IP address when they send a photo, and they have their own privacy rules. Opening a recipe takes
         you to the creator’s site.
+      </p>
+    </section>
+
+    <section aria-labelledby="watch">
+      <h2 id="watch">Watching videos</h2>
+      <p>
+        <a href="/watch/">Watch</a>, the video shelves on creator, cuisine and Browse pages, and the videos in search results show each video’s
+        thumbnail from YouTube’s image server, without telling it which page you came from. Nothing else from YouTube loads until you tap a
+        video.
+      </p>
+      <p>
+        When you tap one, it opens in YouTube’s privacy-enhanced player (youtube-nocookie.com) on this page, and it doesn’t start until you
+        press play. From then on YouTube sees what it would see if you watched on YouTube, under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>:
+        your IP address, that you’re watching that video and that it’s on Recipe Aha. YouTube says it doesn’t use views in this player to
+        personalize what you see on YouTube or the ads you’re shown elsewhere. Closing the player stops it. Recipe Aha counts that a video was
+        opened, as part of the anonymous usage below.
       </p>
     </section>
 
@@ -165,7 +181,7 @@ const updated = 'November 27, 2026';
       <h2 id="sharing">Who else is involved</h2>
       <p>
         Nothing is sold, and nothing is shared for advertising. Two services help run the site and the app and only do that job: Cloudflare hosts the site and{' '}
-        <a href="https://amplitude.com">Amplitude</a> holds the anonymous usage. Apple delivers the app. Apart from the recipe photos, everything, fonts included, is
+        <a href="https://amplitude.com">Amplitude</a> holds the anonymous usage. Apple delivers the app. Apart from the recipe photos and the videos (see <a href="#watch">Watching videos</a>), everything, fonts included, is
         served from this site.
       </p>
       <p>

@@ -36,6 +36,7 @@ import { snapTime, timeWords, underBox, cleanQ, completions, coverLabel, dishNam
 import { KEEP, dropFrom, keysFromHash, listHash, putFirst, readList, recentKey, rememberOpened, rememberSearch, searchLabel } from '../lib/kept.mjs';
 import { relatedDishes } from '../lib/related.mjs';
 import { loadIndex } from './index-load.ts';
+import { openVideo } from './player';
 
 type Source = { id: string; name: string; site: string; host: string; count: number };
 // [catalog id, name, recipes naming it, parent positions, ...other names]
@@ -837,7 +838,7 @@ function renderVideos(hits: VideoRow[], q: string[], only: boolean) {
     .map(
       (v) => `<li><article class="row">
       <div class="text">
-        <h3><a href="https://www.youtube.com/watch?v=${esc(v[2])}" data-src-id="youtube" data-from="videos">${esc(v[1])}</a></h3>
+        <h3><a href="https://www.youtube.com/watch?v=${esc(v[2])}" data-src-id="youtube" data-from="videos" data-video="${esc(v[2])}" data-kind="video" data-source="${esc(chans[v[0]].site || chans[v[0]].id)}" data-creator-name="${esc(chans[v[0]].name)}" data-page="/creators/${esc(String(chans[v[0]].site || chans[v[0]].id).replace(/-yt$/, ''))}/">${esc(v[1])}</a></h3>
         <p class="meta">Video on YouTube, from ${esc(chans[v[0]].name)}</p>
       </div>
       <div class="photo"><img src="https://i.ytimg.com/vi/${esc(v[2])}/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="180"></div>
@@ -2354,7 +2355,13 @@ app.addEventListener('click', (e) => {
     track('Opened Explore Page', { explore_kind: el.dataset.exploreNote, opened_from: 'results' });
   } else if (el.dataset.noteLink) {
     track('Opened World Cuisine', { note_kind: el.dataset.note, note_id: el.dataset.noteId, link: el.dataset.noteLink });
+  } else if (el.dataset.watch === 'home') {
+    // Watch, beside Browse under the box (2026-12-03; it took the globe's place, which is on Browse).
+    track('Opened Watch', { opened_from: 'home' });
   } else if (el.dataset.srcId) {
+    // A video plays in the page's own player (src/scripts/player.ts), like on Watch.
+    const m = e as MouseEvent;
+    if (el.dataset.video && !m.button && !m.metaKey && !m.ctrlKey && !m.shiftKey && openVideo(el as HTMLAnchorElement, 'results')) e.preventDefault();
     saveView(); // so Back from the recipe lands here, this far down
     openedRecipe(el.dataset.srcId, Number(el.dataset.pos || 0), el.dataset.from || 'results', el.dataset.key);
   } else if (el.dataset.creatorPage) {

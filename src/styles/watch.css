@@ -274,3 +274,75 @@
 .watch-page .fine-print a {
   color: inherit;
 }
+
+/* Shuffle (2026-12-03): the Shorts page's one ink button, square-shouldered like the search
+   button, and the Next and Previous steps under a Short in the player. */
+.shuffle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-6) 0 0;
+  color: var(--ink-muted);
+}
+
+.shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 3rem;
+  padding: 0 var(--space-6);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: var(--step-1);
+  text-decoration: none;
+}
+
+.shuffle:hover {
+  background: var(--accent-ink);
+}
+
+.vshelf-ctl .shuffle-link {
+  font-weight: 700;
+}
+
+.player .steps {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+
+.player .steps button {
+  flex: 1;
+  min-block-size: 3rem;
+  border: 1.5px solid var(--field-rule);
+  border-radius: 0.5rem;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.player .steps .next {
+  flex: 2;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.player .steps .next:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.player .steps button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.player.tall .frame {
+  max-block-size: calc(100dvh - 17rem);
+}

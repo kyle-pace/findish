@@ -69,7 +69,7 @@ const creatorShelf = (c: (typeof creators)[number], hidden = false) => ({
     <div class="slot" data-slot="cuisine">{cuisines[0] && <VideoShelf {...shelfFor(cuisines[0])} from="watch" />}</div>
     <div class="slot" data-slot="creator">{creators[0] && <VideoShelf {...creatorShelf(creators[0])} from="watch" />}</div>
 
-    <VideoShelf id="shorts" title="Shorts" sub="On their own shelf. Tap one to watch it; nothing plays into the next." videos={shorts} from="watch" link={{ href: '/watch/shorts/', label: 'All Shorts', data: { watchTab: 'shorts' } }} />
+    <VideoShelf id="shorts" title="Shorts" sub="On their own shelf. Tap one to watch it; nothing plays into the next." videos={shorts} from="watch" shuffle link={{ href: '/watch/shorts/', label: 'All Shorts', data: { watchTab: 'shorts' } }} />
 
     <div class="slot" data-slot="cuisine">{cuisines[1] && <VideoShelf {...shelfFor(cuisines[1])} from="watch" />}</div>
     <div class="slot" data-slot="creator">{creators[1] && <VideoShelf {...creatorShelf(creators[1])} from="watch" />}</div>

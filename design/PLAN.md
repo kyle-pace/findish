@@ -392,4 +392,9 @@ and The globe. Mocked up as option 3 of three on 2026-11-26.
 - **The header:** every page but the search now says Browse and Watch at the right of the
   wordmark, the current one underlined in tomato. The search page keeps its own two links under
   the box, now Browse and Watch (the globe is reached from Browse).
+- **Shuffle Shorts:** the only filled ink button on Watch, at the top of the Shorts page with a
+  shuffle mark and one line beside it, and as a plain link on Watch's Shorts shelf. In the
+  player, "Previous" (outline) and "Next Short" (filled) sit under the video, side by side; the
+  video still waits for a tap. Not a feed that plays by itself: views from autoplay don't count
+  for the cook.
 

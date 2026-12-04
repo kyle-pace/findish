@@ -204,13 +204,15 @@ everything else: the week's shelves, cuisines, ingredients, courses, creators an
   from titles (`scripts/watch.mjs`). A video plays in YouTube's privacy-enhanced player in a
   dialog, never by itself. Creator pages get "Watch <cook>" and "Shorts from <cook>",
   cuisine pages "Watch <cuisine> cooking", Browse "New on Watch", and a video in search results
-  opens the same player. The header of every page but the search says Browse and Watch; the
+  opens the same player. "Shuffle Shorts" opens a random Short with Next Short and Previous
+  (arrow keys, swipe), each waiting for a tap to play. The header of every page but the search says Browse and Watch; the
   home page's links are Browse and Watch (the globe moved off the home page, and stays on
   Browse).
 - **App:** nothing yet.
 - **How they relate:** *later* for the app. When it gets Watch, it reads `/watch.json`
   (`version: 1`, fields only added) and uses the same words (Watch, Shorts) and events
-  ("Opened Video", "Opened Video On YouTube", "Opened Watch", "Opened Shorts"). Probably a
+  ("Opened Video", "Opened Video On YouTube", "Opened Watch", "Opened Shorts",
+  "Started Shorts Shuffle"). Probably a
   third view in the Browse tab rather than a new tab, so recipes stay first.
 
 ## Checklist for a change to either side

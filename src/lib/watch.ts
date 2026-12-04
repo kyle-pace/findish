@@ -1,5 +1,5 @@
 // Watch (/watch/, added 2026-12-03, Kyle's call): the creators' YouTube videos, food and
-// cooking only, with Shorts ("Quick tips") on their own shelf. Built at build time from
+// cooking only, with Shorts on their own shelf. Built at build time from
 // public/watch.json, which scripts/build-index.mjs writes with scripts/watch.mjs. The same
 // shelves appear on creator pages, cuisine pages and Browse (src/components/VideoShelf.astro).
 //
@@ -65,7 +65,7 @@ function mixed(list: VideoCard[], n: number, per = 2): VideoCard[] {
 /** The newest long videos from across the cooks here. */
 export const newest = (n = 12) => mixed(VIDEOS, n);
 
-/** A mix of the newest Quick tips (Shorts). */
+/** A mix of the newest Shorts. */
 export const newestShorts = (n = 12, per = 2) => mixed(SHORTS, n, per);
 
 /** A creator's own newest videos and Shorts, for their page and their shelf on Watch. */

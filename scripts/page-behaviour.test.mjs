@@ -342,8 +342,8 @@ check('Watch opens a video in the privacy-enhanced player, never autoplaying, an
   await page.waitForSelector('.vcard');
   const watch = JSON.parse(readFileSync(join(root, 'public/watch.json'), 'utf8'));
   const shortIds = new Set(watch.shorts.map((r) => r[2]));
-  for (const card of await page.locator('.vshelf:not(#tips) .vcard[data-kind="video"]').all()) assert.ok(!shortIds.has(await card.getAttribute('data-video')));
-  assert.ok((await page.locator('#tips .vcard[data-kind="short"]').count()) > 0 || (await page.locator('[data-shelf="tips"] .vcard[data-kind="short"]').count()) > 0);
+  for (const card of await page.locator('.vshelf:not([data-shelf="shorts"]) .vcard[data-kind="video"]').all()) assert.ok(!shortIds.has(await card.getAttribute('data-video')));
+  assert.ok((await page.locator('[data-shelf="shorts"] .vcard[data-kind="short"]').count()) > 0);
   const first = page.locator('[data-shelf="new"] .vcard').first();
   const id = await first.getAttribute('data-video');
   await first.click();

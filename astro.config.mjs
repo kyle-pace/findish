@@ -16,6 +16,8 @@ export default defineConfig({
   // browse pages are gone; send anyone who had one to the full list.
   redirects: {
     '/discover': '/explore/#shelves',
+    // Shorts were called Quick tips for their first night (2026-12-03).
+    '/watch/tips': '/watch/shorts/',
     ...Object.fromEntries(['asian', 'western', 'international', 'fusion', 'european', 'latin', 'italian-japanese-fusion'].map((c) => [`/cuisine/${c}`, '/browse/'])),
   },
   adapter: cloudflare({ imageService: 'compile' }),

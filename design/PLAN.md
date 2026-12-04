@@ -381,11 +381,11 @@ and The globe. Mocked up as option 3 of three on 2026-11-26.
   current place.
 - **Colors:** the site's own (src/styles/theme.css): cream page, raised cream, brown-black ink,
   muted brown, tomato, and black behind the player.
-- **Layout:** title, one line, then two words, Videos and Quick tips, underlined in tomato when
+- **Layout:** title, one line, then two words, Videos and Shorts, underlined in tomato when
   current (not pills). Shelves: heading on the left, one plain link and two round buttons on the
   right (the buttons only where a row overflows, and never on a phone, which swipes). Cards are a
   thumbnail, the title in two lines and "Cook, Nov 30" (a comma, like the recipe rows, no dot).
-  Quick tips are tall cards. The player is a dialog: the video, its title, the cook, "Watch on
+  Shorts are tall cards. The player is a dialog: the video, its title, the cook, "Watch on
   YouTube", "Ways to back <cook>" and Close.
 - **Checked against the defaults:** no pills, no card borders or shadows, no eyebrow labels, no
   middle dots, no explaining copy beyond one line per shelf.

@@ -54,7 +54,7 @@ const ld = {
     },
   ],
 };
-// Their videos and Quick tips (Watch, 2026-12-03), after the ways to back them so support
+// Their videos and Shorts (Watch, 2026-12-03), after the ways to back them so support
 // stays first. A shelf with too few to fill a row isn't shown.
 const watch = forCreator(c.id);
 const ownVideos = watch.videos.length >= MIN_SHELF ? watch.videos : [];
@@ -236,7 +236,7 @@ const ownShorts = watch.shorts.length >= MIN_SHELF ? watch.shorts : [];
     </section>
 
     {ownVideos.length > 0 && <VideoShelf id="watch" title={`Watch ${c.name}`} sub="Their newest full-length videos. They play right on this page." videos={ownVideos} from="creator" hideCreator link={{ href: '/watch/', label: 'More on Watch', data: { watchLink: 'creator' } }} />}
-    {ownShorts.length > 0 && <VideoShelf id="tips" title={`Quick tips from ${c.name}`} videos={ownShorts} from="creator" hideCreator />}
+    {ownShorts.length > 0 && <VideoShelf id="shorts" title={`Shorts from ${c.name}`} videos={ownShorts} from="creator" hideCreator />}
 
     {
       c.picks.length > 0 && (

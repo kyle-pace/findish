@@ -1,7 +1,7 @@
 /*
   Watch and the video shelves (design/PLAN.md, "Watch"). A shelf is a row that scrolls
   sideways and snaps, with the creators' own thumbnails; the meta line is "Creator, Nov 30"
-  like the recipe rows' "55 minutes, Thai". Quick tips (Shorts) are tall cards. The player
+  like the recipe rows' "55 minutes, Thai". Shorts are tall cards. The player
   is a dialog over a dimmed page.
 */
 .vshelf {
@@ -218,7 +218,7 @@
   }
 }
 
-/* The Watch pages (/watch/, /watch/tips/), set like Browse. */
+/* The Watch pages (/watch/, /watch/shorts/), set like Browse. */
 .watch-page {
   width: min(100% - 2 * var(--gutter), 64rem);
   margin-inline: auto;
@@ -238,7 +238,7 @@
   font-size: var(--step-1);
 }
 
-/* Videos and Quick tips: two words, the current one underlined in tomato. Not pills. */
+/* Videos and Shorts: two words, the current one underlined in tomato. Not pills. */
 .watch-tabs {
   display: flex;
   gap: var(--space-6);

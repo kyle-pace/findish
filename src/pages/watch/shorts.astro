@@ -1,5 +1,6 @@
 ---
-// Quick tips (/watch/tips/, added 2026-12-03): the creators' Shorts, kept apart from the
+// Shorts (/watch/shorts/, added 2026-12-03 as Quick tips at /watch/tips/, renamed the same
+// night: Kyle, "not all of them are tips"): the creators' Shorts, kept apart from the
 // full-length videos on /watch/ and the search. A shelf of the newest, then one per cook.
 // Each plays when tapped, one at a time; there is no feed that plays into the next (Kyle
 // and Claude, 2026-12-03: a swipe feed would copy YouTube's own and works against views).
@@ -23,8 +24,8 @@ const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
   bar={false}
   lab={{ name: 'the search', href: '/' }}
   about="/about/"
-  title="Quick cooking tips from cooks worth knowing: Recipe Aha"
-  description={`${SHORTS_ALL.length} short cooking tips from ${cooks.length} cooks, food and cooking only. Tap one to watch it on Recipe Aha.`}
+  title="Short cooking videos from cooks worth knowing: Recipe Aha"
+  description={`${SHORTS_ALL.length} Shorts from ${cooks.length} cooks, food and cooking only. Tap one to watch it on Recipe Aha.`}
   image="/share-watch.png"
   imageAlt="Rows of cooking video thumbnails under the words Watch, on Recipe Aha."
   themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
@@ -32,25 +33,25 @@ const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
   <link slot="head" rel="manifest" href="/manifest.webmanifest" />
   <SiteHead wide current="watch" />
 
-  <article class="watch-page" data-page="watch-tips">
+  <article class="watch-page" data-page="watch-shorts">
     <header>
       <h1>Watch</h1>
-      <p class="lede">Quick tips: the cooks’ Shorts, kept apart from their full-length videos. Tap one to watch it.</p>
+      <p class="lede">The cooks’ Shorts, kept apart from their full-length videos. Tap one to watch it.</p>
       <nav class="watch-tabs" aria-label="What to watch">
         <a href="/watch/">Videos</a>
-        <a href="/watch/tips/" aria-current="page">Quick tips</a>
+        <a href="/watch/shorts/" aria-current="page">Shorts</a>
       </nav>
     </header>
 
-    <VideoShelf id="tips-new" title="Newest tips" videos={newestShorts(14)} from="watch_tips" />
+    <VideoShelf id="shorts-new" title="Newest Shorts" videos={newestShorts(14)} from="watch_shorts" />
     {
       cooks.map(({ c, shorts }) => (
-        <VideoShelf id={`t-${c.id}`} title={`From ${c.name}`} videos={shorts} from="watch_tips" hideCreator link={{ href: pagePath(c.id), label: `Ways to back ${c.name}`, data: { creatorPage: c.id } }} />
+        <VideoShelf id={`t-${c.id}`} title={`From ${c.name}`} videos={shorts} from="watch_shorts" hideCreator link={{ href: pagePath(c.id), label: `Ways to back ${c.name}`, data: { creatorPage: c.id } }} />
       ))
     }
 
     <p class="fine-print">
-      Tips play in YouTube’s privacy-enhanced player and stay on each cook’s own channel. Promos and greetings are left out, as a best guess from their titles. <a href="/privacy/#watch">What YouTube sees</a>.
+      Shorts play in YouTube’s privacy-enhanced player and stay on each cook’s own channel. Promos and greetings are left out, as a best guess from their titles. <a href="/privacy/#watch">What YouTube sees</a>.
     </p>
   </article>
 </LabLayout>
@@ -61,6 +62,6 @@ const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
   initShelves();
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-creator-page]');
-    if (a) track('Opened Creator Page', { source: a.dataset.creatorPage, opened_from: 'watch_tips' });
+    if (a) track('Opened Creator Page', { source: a.dataset.creatorPage, opened_from: 'watch_shorts' });
   });
 </script>

@@ -28,7 +28,7 @@ import { floorProblems } from './index-floor.mjs';
 import { KINDS, supportKind } from './support.mjs';
 import { dishPhrases } from './phrases.mjs';
 import { allowedHosts, heldBack, heldBackNote, photoHost } from './photo-hosts.mjs';
-import { buildWatch, buildCatalog } from './watch.mjs';
+import { buildWatch, buildCatalog, specialistCuisine } from './watch.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public/index.json');
@@ -221,7 +221,8 @@ const PLACEHOLDER_SHARED = 5;
 // Each row: [channel index, title, video id, published date, ingredient positions, course
 // from the title, flags from the title (scripts/diet.mjs; left off when none)].
 // A channel's `cuisine` is the first one KitchenCatalog lists for its creator, when the index
-// has that cuisine: a video has no cuisine of its own, so a cuisine search goes by the channel.
+// has that cuisine and the cook mostly cooks it: a video has no cuisine of its own, so a
+// cuisine search goes by the channel (and by titles that name the cuisine).
 const videos = [];
 const channels = [];
 const videoRows = {}; // per channel, every row in its data file (Shorts too), for the floor check
@@ -235,7 +236,12 @@ for (const v of sources.videos || []) {
   const rows = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
   const ci = channels.length;
   videoRows[v.id] = rows.length;
-  const cuisine = creatorCuisine.get(v.id) || '';
+  // Only a cuisine the cook mostly cooks (scripts/watch.mjs specialistCuisine, 2026-12-04):
+  // Matty Matheson's channel isn't "Canadian" because he lives there.
+  const site = srcList.findIndex((x) => x.id === v.site);
+  const labels = new Map();
+  if (site >= 0) for (const r of recipes) if (r[0] === site) labels.set(r[4], (labels.get(r[4]) || 0) + 1);
+  const cuisine = specialistCuisine(creatorCuisine.get(v.id) || '', labels);
   channels.push({ id: v.id, name: v.name, channel: v.channel, site: v.site || '', count: rows.filter((r) => !r.sh).length, ...(cuisineCount.get(cuisine) >= 5 ? { cuisine } : {}) });
   for (const row of rows) {
     if (row.sh) continue; // Shorts stay out of the search (crawler/lib/youtube.mjs marks them)

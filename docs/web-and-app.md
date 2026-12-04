@@ -277,3 +277,8 @@ Last checked: 2026-11-21 (web at recipe-search `7774072`, app 0.6.0 after the pa
 - **How they relate:** *later* for the app. When it gets Watch, it can read
   `/watch-all.json` (fixed address, `version: 1`) and the same topic list, and use the same
   words and events ("Searched Videos", "Opened Video List").
+- **Later the same day:** a weekly theme (three topics under one heading), more drawn
+  shelves with "More shelves" and "Different shelves", a video shown once per page, and each
+  video's cuisine from its title (or its channel for a specialist cook) instead of where the
+  cook lives. The index's channel `cuisine` follows the same rule, so the app's cuisine
+  filter for videos changes with its next index, with no app change.

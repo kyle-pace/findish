@@ -414,3 +414,9 @@ and The globe. Mocked up as option 3 of three on 2026-11-26.
   a grid of the same cards, and one outlined "Show more" button.
 - **Checked against the defaults:** no pills, no card borders, no eyebrow labels, no middle dots;
   the one ink button per screen is Play (or Search beside the box).
+
+- **More, rotation and a theme (2026-12-04):** the theme band is the one loud thing among the
+  shelves: a 4px tomato rule across the column, "This week: Winter warmers" at step 3, one muted
+  line, then its three shelves with smaller (h3) headings. After the drawn shelves, "More
+  shelves" (the outlined button) and "Different shelves" (an underlined text button) side by
+  side, centred. No eyebrow label over the theme: "This week" is part of the heading.

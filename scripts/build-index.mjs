@@ -28,6 +28,7 @@ import { floorProblems } from './index-floor.mjs';
 import { KINDS, supportKind } from './support.mjs';
 import { dishPhrases } from './phrases.mjs';
 import { allowedHosts, heldBack, heldBackNote, photoHost } from './photo-hosts.mjs';
+import { buildWatch, buildCatalog } from './watch.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public/index.json');
@@ -411,6 +412,32 @@ if (existsSync(notesFile)) {
   writeFileSync(join(dirname(out), 'notes.json'), JSON.stringify(notes));
   console.log(`World cuisine links: ${Object.keys(notes.cuisines).length} of ${cuisines.length} cuisines`);
 }
+// Watch (/watch/, scripts/watch.mjs): each channel's newest cooking videos and Shorts, read
+// from the same data files, for src/lib/watch.ts at build time (and later the app).
+const watchChannels = channels.map((ch) => ({ id: ch.id, name: ch.name, creator: ch.site || ch.id, cuisine: ch.cuisine }));
+const watchRows = (id) => {
+  const file = join(root, 'data', `${id}.json`);
+  try {
+    return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+  } catch {
+    console.warn(`Watch: couldn't read data/${id}.json, skipped`);
+    return [];
+  }
+};
+const watch = buildWatch(watchChannels, watchRows, { built: index.built, decode });
+writeFileSync(join(dirname(out), 'watch.json'), JSON.stringify(watch));
+console.log(`Watch: ${watch.videos.length} videos and ${watch.shorts.length} Shorts from ${watch.channels.length} channels; left out ${JSON.stringify(watch.left)}`);
+// Everything, for Watch's search and "See all" (watch-all.json).
+const watchAll = buildCatalog(watchChannels, watchRows, { built: index.built, decode });
+// Two copies: watch-all.json at a fixed address (build time, and the app later), and one
+// named after its contents in /i/ (cached for good, like the index files) for the page.
+const watchAllJson = JSON.stringify(watchAll);
+writeFileSync(join(dirname(out), 'watch-all.json'), watchAllJson);
+const watchHash = createHash('sha256').update(watchAllJson).digest('hex').slice(0, 12);
+mkdirSync(join(dirname(out), 'i'), { recursive: true });
+writeFileSync(join(dirname(out), 'i', `watch.${watchHash}.json`), watchAllJson);
+writeFileSync(join(dirname(out), 'watch-files.json'), JSON.stringify({ all: `/i/watch.${watchHash}.json` }));
+console.log(`Watch search: ${watchAll.rows.length} videos and Shorts in all`);
 writeFileSync(out, json);
 // The repo is private, so the hub's Connections page reads this copy of the list.
 copyFileSync(join(root, '.agents/allowed-hosts.txt'), join(dirname(out), 'allowed-hosts.txt'));

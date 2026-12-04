@@ -1,0 +1,79 @@
+---
+// Shorts (/watch/shorts/, added 2026-12-03 as Quick tips at /watch/tips/, renamed the same
+// night: Kyle, "not all of them are tips"): the creators' Shorts, kept apart from the
+// full-length videos on /watch/ and the search. A shelf of the newest, then one per cook.
+// Each plays when tapped, one at a time; there is no feed that plays into the next (Kyle
+// and Claude, 2026-12-03: a swipe feed would copy YouTube's own and works against views).
+import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import { SITE } from '../../lib/site';
+import SiteHead from '../../components/SiteHead.astro';
+import VideoShelf from '../../components/VideoShelf.astro';
+import WatchSearch from '../../components/WatchSearch.astro';
+import { newestShorts, forCreator, MIN_SHELF, totals, roundDown, cooks as everyCook, ALL_FILE } from '../../lib/watch';
+import { CREATORS, pagePath } from '../../lib/creators';
+import '../../styles/theme.css';
+import '../../styles/watch.css';
+
+const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
+  .filter((x) => x.shorts.length >= MIN_SHELF)
+  .sort((a, b) => b.shorts[0].date.localeCompare(a.shorts[0].date));
+const shortsBy = new Map(everyCook().map((c) => [c.id, c.shorts]));
+---
+
+<LabLayout
+  favicon="/favicon-v5.svg"
+  site={SITE}
+  bar={false}
+  lab={{ name: 'the search', href: '/' }}
+  about="/about/"
+  title="Short cooking videos from cooks worth knowing: Recipe Aha"
+  description={`${roundDown(totals.shorts)} Shorts from the cooks on Recipe Aha, food and cooking only, to search, shuffle and browse by cook. Tap one to watch it.`}
+  image="/share-watch.png"
+  imageAlt="Rows of cooking video thumbnails under the words Watch, on Recipe Aha."
+  themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
+>
+  <link slot="head" rel="manifest" href="/manifest.webmanifest" />
+  <SiteHead wide current="watch" />
+
+  <article class="watch-page" data-page="watch-shorts" data-all={ALL_FILE}>
+    <header>
+      <h1>Watch</h1>
+      <p class="lede">{roundDown(totals.shorts)} Shorts from the cooks on Recipe Aha, kept apart from their full-length videos.</p>
+      <WatchSearch kind="short" />
+      <nav class="watch-tabs" aria-label="What to watch">
+        <a href="/watch/">Videos</a>
+        <a href="/watch/shorts/" aria-current="page">Shorts</a>
+      </nav>
+      <p class="shuffle-row">
+        <a class="shuffle" href="/watch/shorts/" data-shuffle="watch_shorts">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c2.5 0 4 1.2 5.5 3.5L14 13.5c1.5 2.3 3 3.5 5.5 3.5H21M3 17h3.5c1.4 0 2.5-.4 3.4-1.1M14.1 8.1c.9-.7 2-1.1 3.4-1.1H21M18 4l3 3-3 3M18 14l3 3-3 3" /></svg>
+          Shuffle Shorts
+        </a>
+        <span>A random Short from any cook, then Next for another.</span>
+      </p>
+    </header>
+
+    <VideoShelf id="shorts-new" title="Newest Shorts" videos={newestShorts(14)} from="watch_shorts" />
+    {
+      cooks.map(({ c, shorts }) => (
+        <VideoShelf id={`t-${c.id}`} title={`From ${c.name}`} videos={shorts} from="watch_shorts" hideCreator link={{ href: pagePath(c.id), label: `Ways to back ${c.name}`, data: { creatorPage: c.id } }} seeAll={{ href: `/watch/?cook=${encodeURIComponent(c.id)}&kind=short`, count: shortsBy.get(c.id) || 0, kind: 'cook', id: c.id }} />
+      ))
+    }
+
+    <p class="fine-print">
+      Shorts play in YouTube’s privacy-enhanced player and stay on each cook’s own channel. Promos and greetings are left out, as a best guess from their titles. <a href="/privacy/#watch">What YouTube sees</a>.
+    </p>
+  </article>
+</LabLayout>
+
+<script>
+  import { initShelves } from '../../scripts/player';
+  import { initWatchSearch } from '../../scripts/watch-search';
+  import { track } from 'kp-design/analytics';
+  initShelves();
+  initWatchSearch();
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-creator-page]');
+    if (a) track('Opened Creator Page', { source: a.dataset.creatorPage, opened_from: 'watch_shorts' });
+  });
+</script>

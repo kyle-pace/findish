@@ -15,6 +15,9 @@ public/index.json
 public/index-files.json
 public/i/
 public/allowed-hosts.txt
+public/watch.json
+public/watch-all.json
+public/watch-files.json
 
 # npm run check output (screenshots)
 .check/

@@ -1008,6 +1008,116 @@
       }
     },
     {
+      "id": "regionalfoodjapan",
+      "name": "Regional Food Japan",
+      "url": "https://www.youtube.com/@RegionalFoodJapan",
+      "kind": "channel",
+      "vetted": true,
+      "cuisines": [
+        "Japanese cuisine"
+      ],
+      "note": "Taka's channel on regional dishes from all over Japan, prefecture by prefecture.",
+      "collect": {
+        "status": "youtube-only",
+        "reason": "No recipe site to index: the channel links only Instagram. Read through the YouTube Data API. Kyle picked it on 2026-12-03.",
+        "checked": "2026-12-03"
+      },
+      "search": "https://www.youtube.com/@RegionalFoodJapan/search?query={q}",
+      "search_label": "All of Taka's videos",
+      "support": {
+        "links": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@RegionalFoodJapan"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/regional_food_japan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chinesehealthycook",
+      "name": "Cooking with Ling",
+      "url": "https://www.youtube.com/@ChineseHealthyCook",
+      "kind": "channel",
+      "vetted": true,
+      "cuisines": [
+        "Chinese cuisine"
+      ],
+      "note": "Ling's quick, easy everyday Chinese home cooking (ChineseHealthyCook); she grew up in Sichuan.",
+      "collect": {
+        "status": "youtube-only",
+        "reason": "No recipe site to index: the channel links only an Amazon storefront and social accounts. Read through the YouTube Data API. Kyle picked it on 2026-12-03.",
+        "checked": "2026-12-03"
+      },
+      "search": "https://www.youtube.com/@ChineseHealthyCook/search?query={q}",
+      "search_label": "All of Ling's videos",
+      "support": {
+        "links": [
+          {
+            "label": "Her Amazon shop",
+            "url": "https://www.amazon.com/shop/chinesehealthycook"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@ChineseHealthyCook"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/ChineseCookingByLing/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daywithmei",
+      "name": "Day with Mei",
+      "url": "https://www.daywithmei.com",
+      "kind": "site",
+      "vetted": true,
+      "cuisines": [
+        "Chinese cuisine"
+      ],
+      "note": "Mei's playful, Sichuan-rooted cooking from New York: ferments, sauces and recipes that bend the rules of her favorite foods.",
+      "youtube": {
+        "id": "daywithmei-yt",
+        "url": "https://www.youtube.com/@daywithmei"
+      },
+      "collect": {
+        "status": "crawl",
+        "reason": "Checked as RecipeAhaBot: robots.txt allows everyone and her posts carry recipe data (WP Recipe Maker); no terms page. Kyle picked it on 2026-12-03.",
+        "checked": "2026-12-03"
+      },
+      "crawl": {
+        "sitemap": "/post-sitemap.xml",
+        "format": "json-ld",
+        "size": "about 70 posts"
+      },
+      "support": {
+        "links": [
+          {
+            "label": "Her shop",
+            "url": "https://meiandfrank.myshopify.com/products/snacky"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@daywithmei"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/daywithmei/"
+          },
+          {
+            "label": "TikTok",
+            "url": "https://www.tiktok.com/@daywithmei"
+          }
+        ],
+        "books": []
+      }
+    },
+    {
       "id": "koreanbapsang",
       "name": "Korean Bapsang",
       "url": "https://www.koreanbapsang.com",

@@ -1,0 +1,27 @@
+---
+// Watch's search box and its topics (added 2026-12-03). A plain GET form to /watch/, so it
+// works with no script: src/scripts/watch-search.ts then searches every video and Short in
+// the browser (watch-all.json) and shows them as a grid, as you type. The topics are the
+// kinds of dish in src/lib/watch-topics.mjs, each a list of every video about it.
+import { TOPICS, inSeason } from '../lib/watch-topics.mjs';
+import allJson from '../../public/watch-all.json';
+
+type Props = { kind?: 'short' };
+const { kind } = Astro.props as Props;
+const built = (allJson as { built: string }).built;
+const topics = TOPICS.filter((t) => inSeason(t, built));
+const tail = kind ? '&kind=short' : '';
+const placeholder = kind ? 'Search Shorts: dumplings, kimchi, a cook' : 'Search videos: dumplings, knife skills, a cook';
+---
+
+<form class="w-search" role="search" action="/watch/" method="get" data-amp-mask>
+  <label for="w-q" class="visually-hidden">{kind ? 'Search Shorts' : 'Search videos'}</label>
+  <input id="w-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" placeholder={placeholder} />
+  {kind && <input type="hidden" name="kind" value="short" />}
+  <button type="submit">Search</button>
+</form>
+<nav class="w-topics" aria-label="Topics">
+  <ul role="list">
+    {topics.map((t) => <li><a href={`/watch/?topic=${t.id}${tail}`} data-list-kind="topic" data-list-id={t.id}>{t.name}</a></li>)}
+  </ul>
+</nav>

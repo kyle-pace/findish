@@ -1,0 +1,674 @@
+/*
+  Watch and the video shelves (design/PLAN.md, "Watch"). A shelf is a row that scrolls
+  sideways and snaps, with the creators' own thumbnails; the meta line is "Creator, Nov 30"
+  like the recipe rows' "55 minutes, Thai". Shorts are tall cards. The player
+  is a dialog over a dimmed page.
+*/
+.vshelf {
+  margin-top: var(--space-12);
+}
+
+.vshelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.vshelf-head h2,
+.vshelf-head h3 {
+  margin: 0;
+}
+
+.vshelf-head p {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-muted);
+  max-width: 60ch;
+}
+
+.vshelf-ctl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.vshelf-ctl a {
+  margin-inline-end: var(--space-2);
+  color: var(--accent-ink);
+}
+
+.vnav {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1.5px solid var(--field-rule);
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vnav:hover {
+  border-color: var(--ink);
+}
+
+/* A phone scrolls a row with a swipe; the buttons are for a mouse and keyboard. */
+@media (max-width: 40rem) {
+  .vnav {
+    display: none;
+  }
+}
+
+.vtrack {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-3) 2px var(--space-2);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.vtrack li {
+  flex: 0 0 clamp(13.5rem, 26vw, 16rem);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.tall .vtrack li {
+  flex-basis: clamp(9rem, 17vw, 10.5rem);
+}
+
+.vshelf .vcard {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.vcard img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: var(--line);
+}
+
+.tall .vcard img {
+  aspect-ratio: 9 / 16;
+}
+
+.vt {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: var(--space-2);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.vm {
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.vshelf .vcard:hover .vt {
+  text-decoration: underline;
+}
+
+/* The player */
+.player {
+  inline-size: min(100% - 2rem, 56rem);
+  max-block-size: calc(100dvh - 2rem);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.player::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.player .frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #000;
+}
+
+.player.tall {
+  inline-size: min(100% - 2rem, 26rem);
+}
+
+.player.tall .frame {
+  aspect-ratio: 9 / 16;
+  max-block-size: calc(100dvh - 14rem);
+  margin-inline: auto;
+}
+
+.player iframe {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.player h2 {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.player .who {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-muted);
+}
+
+.player .acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.player .acts a {
+  color: var(--accent-ink);
+}
+
+.player .close {
+  margin-inline-start: auto;
+  min-block-size: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--field-rule);
+  border-radius: 0.5rem;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vtrack {
+    scroll-behavior: smooth;
+  }
+
+  .player[open] {
+    animation: player-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes player-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+}
+
+/* The Watch pages (/watch/, /watch/shorts/), set like Browse. */
+.watch-page {
+  width: min(100% - 2 * var(--gutter), 64rem);
+  margin-inline: auto;
+  padding-block: var(--space-6) var(--space-16);
+}
+
+.watch-page > header h1 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-4);
+  line-height: 1.05;
+}
+
+.watch-page .lede {
+  max-width: 42rem;
+  margin: 0 0 var(--space-4);
+  color: var(--ink-muted);
+  font-size: var(--step-1);
+}
+
+/* Videos and Shorts: two words, the current one underlined in tomato. Not pills. */
+.watch-tabs {
+  display: flex;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.watch-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.watch-tabs a[aria-current='page'] {
+  border-color: var(--accent-ink);
+}
+
+.watch-tabs a:hover {
+  text-decoration: underline;
+}
+
+.watch-page .fine-print {
+  max-width: 52ch;
+  margin-top: var(--space-12);
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.watch-page .fine-print a {
+  color: inherit;
+}
+
+/* Shuffle (2026-12-03): the Shorts page's one ink button, square-shouldered like the search
+   button, and the Next and Previous steps under a Short in the player. */
+.shuffle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-6) 0 0;
+  color: var(--ink-muted);
+}
+
+.shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 3rem;
+  padding: 0 var(--space-6);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: var(--step-1);
+  text-decoration: none;
+}
+
+.shuffle:hover {
+  background: var(--accent-ink);
+}
+
+.vshelf-ctl .shuffle-link {
+  font-weight: 700;
+}
+
+.player .steps {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+
+.player .steps button {
+  flex: 1;
+  min-block-size: 3rem;
+  border: 1.5px solid var(--field-rule);
+  border-radius: 0.5rem;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.player .steps .next {
+  flex: 2;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.player .steps .next:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.player .steps button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.player.tall .frame {
+  max-block-size: calc(100dvh - 17rem);
+}
+
+/*
+  The richer Watch (2026-12-03, design/PLAN.md, "Watch: search and more"): a search box with
+  the topics under it as plain words, one video large at the top, more shelves, every cook
+  in columns, and a grid of results for a search or a "See all".
+*/
+.w-search {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 40rem;
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.w-search input {
+  flex: 1;
+  min-width: 0;
+  min-block-size: 3rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--field-rule);
+  border-radius: 0.5rem;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step-0);
+}
+
+.w-search input:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.w-search button {
+  min-block-size: 3rem;
+  padding: 0 var(--space-5, 1.25rem);
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.w-search button:hover {
+  background: var(--accent-ink);
+}
+
+/* The topics: words in a wrapping line, like the home page's dish ideas. Not pills. */
+.w-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.w-topics a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--field-rule);
+  text-underline-offset: 0.2em;
+}
+
+.w-topics a:hover {
+  text-decoration-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+/* On a phone the topics are one line that scrolls sideways, so the videos start sooner. */
+@media (max-width: 40rem) {
+  .w-topics ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .w-topics li {
+    flex: none;
+  }
+}
+
+/* Shelves or results: the inline script at the top of the page picks before it paints. */
+[data-mode='results'] .w-shelves,
+[data-mode='results'] .watch-tabs {
+  display: none;
+}
+
+[data-mode='results'] #w-results[hidden] {
+  display: block;
+}
+
+.w-results {
+  margin-top: var(--space-8, 2rem);
+}
+
+.w-results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.w-results-head h2 {
+  margin: 0;
+  font-size: var(--step-3);
+  overflow-wrap: anywhere;
+}
+
+.w-results-head h2:focus {
+  outline: none;
+}
+
+.w-results-head a {
+  color: var(--accent-ink);
+}
+
+.w-said {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--ink-muted);
+}
+
+/* Videos and Shorts in the results: the tabs' look, as buttons. */
+.w-kinds {
+  display: flex;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-4);
+}
+
+.w-kinds button {
+  min-block-size: 2.75rem;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.w-kinds button span {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.w-kinds button[aria-pressed='true'] {
+  border-color: var(--accent-ink);
+}
+
+.w-kinds button:hover {
+  text-decoration: underline;
+}
+
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-6) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vgrid.tall {
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 9.5rem), 1fr));
+}
+
+.vgrid .vcard {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.vgrid .vcard:hover .vt {
+  text-decoration: underline;
+}
+
+.vgrid.tall .vcard img {
+  aspect-ratio: 9 / 16;
+}
+
+.w-more {
+  display: block;
+  margin: var(--space-8, 2rem) auto 0;
+  min-block-size: 3rem;
+  padding: 0 var(--space-6);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.w-more[hidden],
+.w-none[hidden] {
+  display: none;
+}
+
+.w-more:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.w-none ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+}
+
+.w-none a {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* One video large at the top: the picture, then its title big beside it on a wide screen. */
+.w-feature {
+  margin-top: var(--space-8, 2rem);
+}
+
+.w-feat .vcard {
+  display: grid;
+  gap: var(--space-4) var(--space-8, 2rem);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (min-width: 48rem) {
+  .w-feat .vcard {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+  }
+}
+
+.w-feat img {
+  border-radius: 0.75rem;
+}
+
+.w-feat-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.w-feat .vt {
+  -webkit-line-clamp: 4;
+  margin: 0;
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.w-feat .vm {
+  font-size: var(--step-0);
+}
+
+.w-play {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 3rem;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-6);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.w-feat .vcard:hover .w-play {
+  background: var(--accent-ink);
+}
+
+.w-feat .vcard:hover .vt {
+  text-decoration: underline;
+}
+
+.w-feat-more {
+  display: inline-block;
+  margin-top: var(--space-3);
+  color: var(--accent-ink);
+}
+
+/* Every cook, in columns, each with how much they have here. */
+.w-cooks {
+  margin-top: var(--space-16);
+}
+
+.w-cooks ul {
+  columns: 15rem auto;
+  column-gap: var(--space-8, 2rem);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.w-cooks li {
+  break-inside: avoid;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.w-cooks a {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.w-cooks span {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}

@@ -22,6 +22,7 @@ import { recipeFromPost } from './lib/post.mjs';
 import { fetchChannelVideos } from './lib/youtube.mjs';
 import { readSources } from './lib/sources.mjs';
 import { afterRefusal, afterSuccess } from './lib/refusals.mjs';
+import { outageNote } from './lib/outages.mjs';
 import { allowedHosts, heldBack, heldBackNote } from '../scripts/photo-hosts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,7 +63,12 @@ if (!args['no-videos']) {
 for (const [id, s] of Object.entries(status.sources)) {
   const before = previousStatus.sources?.[id]?.count;
   if (s.result === 'blocked') status.alerts.push(`${id}: blocked (${s.error})`);
-  else if (s.result === 'error') status.alerts.push(`${id}: failed (${s.error})`);
+  else if (s.result === 'error') {
+    // A server that's down for a moment is a note the first time (crawler/lib/outages.mjs).
+    const note = outageNote(s, previousStatus.sources?.[id]);
+    if (note) s.note = note;
+    else status.alerts.push(`${id}: failed (${s.error})`);
+  }
   // What it had the run before, so the index build can refuse a sudden drop (scripts/index-floor.mjs).
   if (before != null) s.previous = before;
   if (before > 20 && s.count != null && s.count < before * DROP_ALERT) {

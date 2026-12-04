@@ -10,6 +10,9 @@ import LabLayout from 'kp-design/layouts/LabLayout.astro';
 import { SITE, EXPLORE_LISTED } from '../../lib/site';
 import SiteHead from '../../components/SiteHead.astro';
 import DiscoverShelves from '../../components/DiscoverShelves.astro';
+import VideoShelf from '../../components/VideoShelf.astro';
+import { newest } from '../../lib/watch';
+import '../../styles/watch.css';
 import { n, CREATORS } from '../../lib/creators';
 import { CUISINES, COURSES, INGREDIENTS, nested, type Browse } from '../../lib/browse';
 import cuisineData from '../../../vendor/explore/data/cuisines.json';
@@ -66,7 +69,7 @@ const groups: { id: string; name: string; kind: string; items: Item[]; turns: bo
   noindex={!EXPLORE_LISTED}
 >
   <link slot="head" rel="manifest" href="/manifest.webmanifest" />
-  <SiteHead wide />
+  <SiteHead wide current="browse" />
 
   <article class="explore-page" data-page="explore">
     <header>
@@ -83,6 +86,8 @@ const groups: { id: string; name: string; kind: string; items: Item[]; turns: bo
     </header>
 
     <DiscoverShelves />
+
+    <VideoShelf id="watch" title="New on Watch" sub="Full-length cooking videos from the cooks here." videos={newest(10)} from="browse" link={{ href: '/watch/', label: 'Go to Watch', data: { watchLink: 'browse' } }} />
 
     <section class="creators-page browse explore-browse" id="browse" aria-labelledby="browse-h">
       <h2 id="browse-h" class="shelves-h">Cuisines, ingredients and courses</h2>
@@ -136,6 +141,8 @@ const groups: { id: string; name: string; kind: string; items: Item[]; turns: bo
 
 <script>
   import { track } from 'kp-design/analytics';
+  import { initShelves } from '../../scripts/player';
+  initShelves();
   // A link made for the globe when it was framed here (recipeaha.com/explore/#thai-cuisine)
   // goes on to the globe's own page. This page's own sections stay.
   const hash = location.hash.slice(1);

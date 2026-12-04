@@ -371,3 +371,46 @@ box is wider than 30rem and are read out (but hidden) when it's narrower. Under 
 (very large text) the die and the search button share their own row. In results the die
 goes, and "Surprise me" stays in the count line. Under the box are two links only, Explore
 and The globe. Mocked up as option 3 of three on 2026-11-26.
+
+## Watch (2026-12-03)
+
+- **Subject and who it's for:** people who learn to cook by watching, and the cooks who make the
+  videos. Food and cooking only, every view on the cook's own channel.
+- **The one bold element:** the creators' own thumbnails, in rows that scroll sideways and snap.
+  Everything around them stays quiet: the page's cream, brown ink, tomato for links and the
+  current place.
+- **Colors:** the site's own (src/styles/theme.css): cream page, raised cream, brown-black ink,
+  muted brown, tomato, and black behind the player.
+- **Layout:** title, one line, then two words, Videos and Shorts, underlined in tomato when
+  current (not pills). Shelves: heading on the left, one plain link and two round buttons on the
+  right (the buttons only where a row overflows, and never on a phone, which swipes). Cards are a
+  thumbnail, the title in two lines and "Cook, Nov 30" (a comma, like the recipe rows, no dot).
+  Shorts are tall cards. The player is a dialog: the video, its title, the cook, "Watch on
+  YouTube", "Ways to back <cook>" and Close.
+- **Checked against the defaults:** no pills, no card borders or shadows, no eyebrow labels, no
+  middle dots, no explaining copy beyond one line per shelf.
+- **The header:** every page but the search now says Browse and Watch at the right of the
+  wordmark, the current one underlined in tomato. The search page keeps its own two links under
+  the box, now Browse and Watch (the globe is reached from Browse).
+- **Shuffle Shorts:** the only filled ink button on Watch, at the top of the Shorts page with a
+  shuffle mark and one line beside it, and as a plain link on Watch's Shorts shelf. In the
+  player, "Previous" (outline) and "Next Short" (filled) sit under the video, side by side; the
+  video still waits for a tap. Not a feed that plays by itself: views from autoplay don't count
+  for the cook.
+
+
+## Watch: search and more (2026-12-04)
+
+- **Why:** Watch showed about 700 of 16,000 videos and read as small. Ideas taken from Mobbin's
+  streaming and video-library screens (Netflix's and Disney+'s large lead title, MasterClass's
+  search over themed rows, YouTube's line of topics), kept in this site's clothes.
+- **The order:** title; the real counts in the line under it; a search box with the topics under
+  it as underlined words in a wrapping line (one line that scrolls sideways on a phone; never
+  pills); Videos and Shorts; one video large, its picture on the left and its title big on the
+  right, with one ink Play button and "More from <cook>"; shelves; "Every cook on Watch" in
+  ruled columns with counts.
+- **Results:** the same page, its shelves swapped for a heading (the words in quotes, a topic's
+  name, "From Maangchi"), the counts, Videos and Shorts as the tabs' underlined words (buttons),
+  a grid of the same cards, and one outlined "Show more" button.
+- **Checked against the defaults:** no pills, no card borders, no eyebrow labels, no middle dots;
+  the one ink button per screen is Play (or Search beside the box).

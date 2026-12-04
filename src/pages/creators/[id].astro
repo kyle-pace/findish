@@ -11,6 +11,9 @@ import { CREATORS, andList, fmtTime, n, pagePath, slugOf, type Creator } from '.
 import { cuisinePath } from '../../lib/browse';
 import '../../styles/theme.css';
 import '../../styles/creators.css';
+import '../../styles/watch.css';
+import VideoShelf from '../../components/VideoShelf.astro';
+import { forCreator, MIN_SHELF } from '../../lib/watch';
 
 export function getStaticPaths() {
   return CREATORS.map((c) => ({ params: { id: slugOf(c.id) }, props: { c } }));
@@ -51,6 +54,11 @@ const ld = {
     },
   ],
 };
+// Their videos and Shorts (Watch, 2026-12-03), after the ways to back them so support
+// stays first. A shelf with too few to fill a row isn't shown.
+const watch = forCreator(c.id);
+const ownVideos = watch.videos.length >= MIN_SHELF ? watch.videos : [];
+const ownShorts = watch.shorts.length >= MIN_SHELF ? watch.shorts : [];
 ---
 
 <LabLayout
@@ -227,6 +235,9 @@ const ld = {
       }
     </section>
 
+    {ownVideos.length > 0 && <VideoShelf id="watch" title={`Watch ${c.name}`} sub="Their newest full-length videos. They play right on this page." videos={ownVideos} from="creator" hideCreator link={{ href: '/watch/', label: 'More on Watch', data: { watchLink: 'creator' } }} />}
+    {ownShorts.length > 0 && <VideoShelf id="shorts" title={`Shorts from ${c.name}`} videos={ownShorts} from="creator" hideCreator />}
+
     {
       c.picks.length > 0 && (
         <section class="picks" aria-labelledby="picks">
@@ -266,7 +277,7 @@ const ld = {
     }
 
     {
-      c.videoPicks.length > 0 && (
+      c.videoPicks.length > 0 && ownVideos.length === 0 && (
         <section class="picks" aria-labelledby="videos">
           <h2 id="videos">Their newest videos</h2>
           <ol class="rows">
@@ -315,5 +326,7 @@ const ld = {
 
   <script>
     import '../../scripts/creators';
+    import { initShelves } from '../../scripts/player';
+    initShelves();
   </script>
 </LabLayout>

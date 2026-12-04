@@ -55,7 +55,7 @@ const IRREGULAR = {
   // Met in the crawl of 2026-11-26.
   idlis: 'idli', strombolis: 'stromboli', pastores: 'pastor',
   // Met when the French, Indonesian and other sites of 2026-11-30 joined.
-  broccolis: 'broccoli', spaghettis: 'spaghetti', gnocchis: 'gnocchi', raviolis: 'ravioli', foies: 'foie', farcis: 'farci', farcies: 'farci',
+  broccolis: 'broccoli', spaghettis: 'spaghetti', gnocchis: 'gnocchi', raviolis: 'ravioli', foies: 'foie', farcis: 'farci', farcie: 'farci', farcies: 'farci',
 };
 
 /** A word's singular: cookies and cookie -> cooky, pies -> pie, tomatoes -> tomato. Latin words only. */

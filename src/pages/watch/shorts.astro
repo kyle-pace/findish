@@ -8,7 +8,8 @@ import LabLayout from 'kp-design/layouts/LabLayout.astro';
 import { SITE } from '../../lib/site';
 import SiteHead from '../../components/SiteHead.astro';
 import VideoShelf from '../../components/VideoShelf.astro';
-import { newestShorts, forCreator, SHORTS_ALL, MIN_SHELF } from '../../lib/watch';
+import WatchSearch from '../../components/WatchSearch.astro';
+import { newestShorts, forCreator, MIN_SHELF, totals, roundDown, cooks as everyCook, ALL_FILE } from '../../lib/watch';
 import { CREATORS, pagePath } from '../../lib/creators';
 import '../../styles/theme.css';
 import '../../styles/watch.css';
@@ -16,6 +17,7 @@ import '../../styles/watch.css';
 const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
   .filter((x) => x.shorts.length >= MIN_SHELF)
   .sort((a, b) => b.shorts[0].date.localeCompare(a.shorts[0].date));
+const shortsBy = new Map(everyCook().map((c) => [c.id, c.shorts]));
 ---
 
 <LabLayout
@@ -25,7 +27,7 @@ const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
   lab={{ name: 'the search', href: '/' }}
   about="/about/"
   title="Short cooking videos from cooks worth knowing: Recipe Aha"
-  description={`${SHORTS_ALL.length} Shorts from ${cooks.length} cooks, food and cooking only. Tap one to watch it on Recipe Aha.`}
+  description={`${roundDown(totals.shorts)} Shorts from the cooks on Recipe Aha, food and cooking only, to search, shuffle and browse by cook. Tap one to watch it.`}
   image="/share-watch.png"
   imageAlt="Rows of cooking video thumbnails under the words Watch, on Recipe Aha."
   themeColor={{ light: '#fbf5ec', dark: '#1d1714' }}
@@ -33,10 +35,11 @@ const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
   <link slot="head" rel="manifest" href="/manifest.webmanifest" />
   <SiteHead wide current="watch" />
 
-  <article class="watch-page" data-page="watch-shorts">
+  <article class="watch-page" data-page="watch-shorts" data-all={ALL_FILE}>
     <header>
       <h1>Watch</h1>
-      <p class="lede">The cooks’ Shorts, kept apart from their full-length videos.</p>
+      <p class="lede">{roundDown(totals.shorts)} Shorts from the cooks on Recipe Aha, kept apart from their full-length videos.</p>
+      <WatchSearch kind="short" />
       <nav class="watch-tabs" aria-label="What to watch">
         <a href="/watch/">Videos</a>
         <a href="/watch/shorts/" aria-current="page">Shorts</a>
@@ -53,7 +56,7 @@ const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
     <VideoShelf id="shorts-new" title="Newest Shorts" videos={newestShorts(14)} from="watch_shorts" />
     {
       cooks.map(({ c, shorts }) => (
-        <VideoShelf id={`t-${c.id}`} title={`From ${c.name}`} videos={shorts} from="watch_shorts" hideCreator link={{ href: pagePath(c.id), label: `Ways to back ${c.name}`, data: { creatorPage: c.id } }} />
+        <VideoShelf id={`t-${c.id}`} title={`From ${c.name}`} videos={shorts} from="watch_shorts" hideCreator link={{ href: pagePath(c.id), label: `Ways to back ${c.name}`, data: { creatorPage: c.id } }} seeAll={{ href: `/watch/?cook=${encodeURIComponent(c.id)}&kind=short`, count: shortsBy.get(c.id) || 0, kind: 'cook', id: c.id }} />
       ))
     }
 
@@ -65,8 +68,10 @@ const cooks = CREATORS.map((c) => ({ c, shorts: forCreator(c.id).shorts }))
 
 <script>
   import { initShelves } from '../../scripts/player';
+  import { initWatchSearch } from '../../scripts/watch-search';
   import { track } from 'kp-design/analytics';
   initShelves();
+  initWatchSearch();
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-creator-page]');
     if (a) track('Opened Creator Page', { source: a.dataset.creatorPage, opened_from: 'watch_shorts' });

@@ -263,7 +263,17 @@ Last checked: 2026-11-21 (web at recipe-search `7774072`, app 0.6.0 after the pa
 | Assistants (MCP) | Yes | No | Web only: it's a server |
 | Recipes for a shopping list (`/api/with`) | Yes | No | Web only: used by the Grocery Deals app |
 | Send feedback (email to Kyle) | Yes (footer) | Yes (Settings) | Same words, "Send feedback", and the same event, "Opened Feedback Link" (`opened_from`: welcome, footer, settings). Added 2026-11-23 |
-| Watch: cooking videos and Shorts, playing in the page | Yes (`/watch/`, `/watch/shorts/`, shelves on creator, cuisine and Browse pages) | No | Added 2026-12-03 |
+| Watch: cooking videos and Shorts, playing in the page | Yes (`/watch/`, `/watch/shorts/`, shelves on creator, cuisine and Browse pages; search, topics and "See all" since 2026-12-04) | No | Added 2026-12-03 |
 | About (what finDish is) | Yes (the About page, linked from the footer; the short "About this site" dialog was removed 2026-11-26) | Yes (Settings has an About section) | Web only: the page. |
 
 **Search terms (2026-11-26, web only so far):** the web's "Searched Recipes" now carries `term_kind`, `term`, `ingredient_ids`, `creator_ids`, `cuisine`, `course` and `diet`, all values from finDish's own lists (`src/lib/known-term.mjs`), never typed text. The app should send the same properties with the same rule before the two are compared in one chart.
+
+### Watch search and topics (2026-12-04)
+
+- **Web:** a search box on Watch that looks through every video and Short on the device,
+  topics (kinds of dish found in titles, `src/lib/watch-topics.mjs`), one video large at the
+  top, more shelves, "See all" on every shelf, and every cook with their counts.
+- **App:** nothing yet.
+- **How they relate:** *later* for the app. When it gets Watch, it can read
+  `/watch-all.json` (fixed address, `version: 1`) and the same topic list, and use the same
+  words and events ("Searched Videos", "Opened Video List").

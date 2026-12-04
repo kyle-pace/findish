@@ -66,3 +66,55 @@ test('on the real data, Watch leaves out a small share and keeps every channel',
   for (let ci = 0; ci < ids.length; ci++) assert.ok(w.videos.some((v) => v[0] === ci), ids[ci]);
   for (const v of w.videos) assert.equal(notCooking(v[1], v[2]), '');
 });
+
+import { buildCatalog } from './watch.mjs';
+import { TOPICS, inTopic, topicsOf, inSeason, plain } from '../src/lib/watch-topics.mjs';
+
+test('the full list keeps every cooking video and Short once, newest first, and skips bad rows', () => {
+  const rows = {
+    a: [
+      { id: 'aaaaaaaaaaa', n: 'Old Mapo Tofu', p: '2024-01-01' },
+      { id: 'bbbbbbbbbbb', n: 'New Dumplings #shorts', p: '2026-12-01', sh: 1 },
+      { id: 'ccccccccccc', n: 'Official Trailer', p: '2026-11-30' },
+      { id: 'short', n: 'Bad id', p: '2026-11-30' },
+      null,
+      { id: 'ddddddddddd', p: '2026-11-30' },
+    ],
+    b: [{ id: 'aaaaaaaaaaa', n: 'Old Mapo Tofu again', p: '2025-01-01' }],
+  };
+  const c = buildCatalog([{ id: 'a', name: 'A', creator: 'a-site', cuisine: 'Chinese' }, { id: 'b', name: 'B' }], (id) => rows[id], { built: '2026-12-03' });
+  assert.deepEqual(c.rows, [
+    [0, 'New Dumplings', 'bbbbbbbbbbb', '2026-12-01', 1],
+    [0, 'Old Mapo Tofu', 'aaaaaaaaaaa', '2024-01-01', 0],
+  ]);
+  assert.deepEqual(c.left, { trailer: 1 });
+  assert.equal(c.channels[1].creator, 'b');
+});
+
+test('topics match whole words, with their exceptions', () => {
+  assert.ok(inTopic('dumplings', 'Our Secrets for JUICY Pork Dumplings!'));
+  assert.ok(inTopic('noodles', 'Phở Bò at Home'), 'accents off');
+  assert.ok(!inTopic('pastry', 'A piece of cake'), '"pie" is not "piece"');
+  assert.ok(!inTopic('pastry', 'Classic Shepherd’s Pie'));
+  assert.ok(!inTopic('eggs', 'Miso Eggplant'));
+  assert.ok(!inTopic('cakes', 'Fluffy Japanese Pancakes'));
+  assert.ok(inTopic('breakfast', 'Fluffy Japanese Pancakes'));
+  assert.ok(!inTopic('nope', 'anything'));
+  assert.deepEqual(topicsOf('Shrimp Wonton Soup'), ['dumplings', 'soup', 'seafood']);
+  assert.equal(plain('Crème Brûlée’s'), "creme brulee's");
+  assert.ok(new Set(TOPICS.map((t) => t.id)).size === TOPICS.length, 'ids are unique');
+});
+
+test('a seasonal topic shows only in its months', () => {
+  const holiday = TOPICS.find((t) => t.id === 'holiday');
+  assert.ok(inSeason(holiday, '2026-12-03'));
+  assert.ok(!inSeason(holiday, '2026-07-03'));
+  assert.ok(inSeason(TOPICS[0], '2026-07-03'));
+});
+
+test('a very long title is checked quickly against every topic', () => {
+  const long = 'a '.repeat(5000) + '!'.repeat(5000);
+  const t0 = performance.now();
+  topicsOf(long);
+  assert.ok(performance.now() - t0 < 200);
+});

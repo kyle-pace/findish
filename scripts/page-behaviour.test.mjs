@@ -339,7 +339,7 @@ check('Watch opens a video in the privacy-enhanced player, never autoplaying, an
   const page = await context.newPage();
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.goto(origin + '/watch/');
-  await page.waitForSelector('.vcard');
+  await page.waitForSelector('[data-shelf="new"] .vcard');
   const watch = JSON.parse(readFileSync(join(root, 'public/watch.json'), 'utf8'));
   const shortIds = new Set(watch.shorts.map((r) => r[2]));
   for (const card of await page.locator('.vshelf:not([data-shelf="shorts"]) .vcard[data-kind="video"]').all()) assert.ok(!shortIds.has(await card.getAttribute('data-video')));
@@ -355,5 +355,37 @@ check('Watch opens a video in the privacy-enhanced player, never autoplaying, an
   await page.waitForTimeout(100);
   assert.equal(await page.locator('dialog.player iframe').count(), 0);
   assert.equal(await page.evaluate(() => document.activeElement?.dataset?.video), id);
+  await page.context().close();
+});
+
+// Watch's search (2026-12-03): typing searches every video on the device, the words typed
+// never land in an attribute or unmasked text, a topic link redraws in place, and Back goes
+// back to the shelves.
+check('Watch search finds videos as you type, keeps typed words out of attributes, and Back returns to the shelves', async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.goto(origin + '/watch/');
+  await page.waitForSelector('[data-shelf="new"] .vcard');
+  const typed = 'zqxdumplingzz';
+  await page.fill('#w-q', 'dumplings');
+  await page.press('#w-q', 'Enter');
+  await page.waitForSelector('#w-results .vgrid .vcard');
+  assert.equal(await page.evaluate(() => document.querySelector('[data-page="watch"]').dataset.mode), 'results');
+  assert.ok(/dumpling/i.test(await page.locator('#w-results .vgrid .vt').first().textContent()));
+  assert.ok(await page.locator('#w-results').evaluate((el) => el.hasAttribute('data-amp-mask')));
+  await page.fill('#w-q', typed);
+  await page.waitForTimeout(600);
+  const inAttrs = await page.evaluate((t) => [...document.querySelectorAll('*')].some((el) => el.id !== 'w-q' && [...el.attributes].some((a) => a.value.includes(t))), typed);
+  assert.ok(!inAttrs, 'typed words are in an attribute');
+  assert.ok(!(await page.locator('#w-results .w-none').isHidden()));
+  await page.locator('.w-topics a[data-list-id="noodles"]').click();
+  await page.waitForSelector('#w-results .vgrid .vcard');
+  assert.equal(new URL(page.url()).search, '?topic=noodles');
+  assert.equal(await page.locator('#w-results-h').textContent(), 'Noodles');
+  await page.goBack();
+  await page.goBack();
+  await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => document.querySelector('[data-page="watch"]').dataset.mode), 'shelves');
   await page.context().close();
 });

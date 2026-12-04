@@ -270,7 +270,14 @@ export function initShelves() {
   // 404 the browser still draws): the video has gone private or been removed since the weekly
   // crawl, so its card is left out.
   const check = (img: HTMLImageElement) => {
-    if (img.closest('.vcard') && img.complete && img.naturalWidth === 120 && img.naturalHeight === 90) img.closest('li')!.hidden = true;
+    if (!img.closest('.vcard') || !img.complete || img.naturalWidth !== 120 || img.naturalHeight !== 90) return;
+    // The large picture at the top of Watch asks for the bigger thumbnail, which not every
+    // video has: fall back to the standard one before giving up on the video.
+    if (/\/sddefault\.jpg$/.test(img.src)) img.src = img.src.replace('/sddefault.jpg', '/hqdefault.jpg');
+    else {
+      const holder = img.closest<HTMLElement>('li, [data-feat]');
+      if (holder) holder.hidden = true;
+    }
   };
   document.addEventListener('load', (e) => (e.target as HTMLElement).tagName === 'IMG' && check(e.target as HTMLImageElement), true);
   for (const img of document.querySelectorAll<HTMLImageElement>('.vcard img')) check(img);

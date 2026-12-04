@@ -398,3 +398,19 @@ and The globe. Mocked up as option 3 of three on 2026-11-26.
   video still waits for a tap. Not a feed that plays by itself: views from autoplay don't count
   for the cook.
 
+
+## Watch: search and more (2026-12-04)
+
+- **Why:** Watch showed about 700 of 16,000 videos and read as small. Ideas taken from Mobbin's
+  streaming and video-library screens (Netflix's and Disney+'s large lead title, MasterClass's
+  search over themed rows, YouTube's line of topics), kept in this site's clothes.
+- **The order:** title; the real counts in the line under it; a search box with the topics under
+  it as underlined words in a wrapping line (one line that scrolls sideways on a phone; never
+  pills); Videos and Shorts; one video large, its picture on the left and its title big on the
+  right, with one ink Play button and "More from <cook>"; shelves; "Every cook on Watch" in
+  ruled columns with counts.
+- **Results:** the same page, its shelves swapped for a heading (the words in quotes, a topic's
+  name, "From Maangchi"), the counts, Videos and Shorts as the tabs' underlined words (buttons),
+  a grid of the same cards, and one outlined "Show more" button.
+- **Checked against the defaults:** no pills, no card borders, no eyebrow labels, no middle dots;
+  the one ink button per screen is Play (or Search beside the box).

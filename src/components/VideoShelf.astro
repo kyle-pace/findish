@@ -21,8 +21,10 @@ type Props = {
   pool?: string;
   /** A "Shuffle Shorts" button beside the shelf's link (src/scripts/player.ts). */
   shuffle?: boolean;
+  /** "See all 312": every video like these, on Watch's own list (src/scripts/watch-search.ts). */
+  seeAll?: { href: string; count: number; kind: string; id: string };
 };
-const { id, title, sub, videos, link, from, hideCreator = false, level = 2, hidden = false, pool, shuffle = false } = Astro.props as Props;
+const { id, title, sub, videos, link, from, hideCreator = false, level = 2, hidden = false, pool, shuffle = false, seeAll } = Astro.props as Props;
 const H = level === 3 ? 'h3' : 'h2';
 const short = videos[0]?.short;
 const href = (v: VideoCard) => (v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
@@ -40,6 +42,7 @@ const thumb = (v: VideoCard) => `https://i.ytimg.com/vi/${v.id}/${v.short ? 'hqd
     </div>
     <div class="vshelf-ctl">
       {shuffle && <a class="shuffle-link" href="/watch/shorts/" data-shuffle={from}>Shuffle Shorts</a>}
+      {seeAll && seeAll.count > videos.length && <a href={seeAll.href} data-list-kind={seeAll.kind} data-list-id={seeAll.id}>See all {seeAll.count.toLocaleString('en-US')}</a>}
       {link && <a href={link.href} {...Object.fromEntries(Object.entries(link.data || {}).map(([k, v]) => [`data-${k}`, v]))}>{link.label}</a>}
       <button type="button" class="vnav" data-dir="-1" hidden><span class="visually-hidden">Scroll {title} back</span><span aria-hidden="true">‹</span></button>
       <button type="button" class="vnav" data-dir="1" hidden><span class="visually-hidden">Scroll {title} forward</span><span aria-hidden="true">›</span></button>

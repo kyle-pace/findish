@@ -62,7 +62,7 @@ export function cleanTitle(title = '') {
 }
 
 /** How many of each channel's newest uploads go in watch.json. */
-export const PER_CHANNEL = { videos: 24, shorts: 12 };
+export const PER_CHANNEL = { videos: 24, shorts: 30 };
 
 /**
  * watch.json from the channels and each one's data file rows ({ id, n, p, sh? }, newest
@@ -98,5 +98,35 @@ export function buildWatch(channels, rowsFor, { built = '', decode = (s) => s } 
   const newest = (a, b) => b[3].localeCompare(a[3]);
   out.videos.sort(newest);
   out.shorts.sort(newest);
+  return out;
+}
+
+/**
+ * Every cooking video and Short the channels have, for Watch's search and "See all"
+ * (public/watch-all.json, fetched by src/scripts/watch-search.ts only when someone searches,
+ * and read at build time by src/lib/watch.ts for the topic shelves). Added 2026-12-03, when
+ * watch.json's newest two dozen per channel made Watch look far smaller than it is.
+ *   { version: 1, built, channels: [{ id, name, creator, cuisine }],
+ *     rows: [[channel, title, id, date, short (1 or 0)]], left: { [why]: count } }
+ * Newest first; a video id is kept once; one bad row is skipped, not fatal.
+ */
+export function buildCatalog(channels, rowsFor, { built = '', decode = (s) => s } = {}) {
+  const out = { version: 1, built, channels: [], rows: [], left: {} };
+  const seen = new Set();
+  channels.forEach((ch, ci) => {
+    out.channels.push({ id: ch.id, name: ch.name, creator: ch.creator || ch.id, ...(ch.cuisine ? { cuisine: ch.cuisine } : {}) });
+    for (const r of rowsFor(ch.id) || []) {
+      if (!r || typeof r.id !== 'string' || !/^[\w-]{11}$/.test(r.id) || typeof r.n !== 'string' || seen.has(r.id)) continue;
+      const title = decode(r.n);
+      const why = notCooking(title, r.id);
+      if (why) {
+        out.left[why] = (out.left[why] || 0) + 1;
+        continue;
+      }
+      seen.add(r.id);
+      out.rows.push([ci, cleanTitle(title), r.id, typeof r.p === 'string' ? r.p : '', r.sh ? 1 : 0]);
+    }
+  });
+  out.rows.sort((a, b) => b[3].localeCompare(a[3]));
   return out;
 }

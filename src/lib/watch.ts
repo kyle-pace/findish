@@ -5,7 +5,10 @@
 //
 // Imported, not read from disk: the Cloudflare adapter prerenders inside its own runtime.
 import watchJson from '../../public/watch.json';
+import allJson from '../../public/watch-all.json';
+import filesJson from '../../public/watch-files.json';
 import { CREATORS, pagePath } from './creators';
+import { TOPICS, inTopic, inSeason } from './watch-topics.mjs';
 
 type Row = [number, string, string, string];
 const watch = watchJson as unknown as {
@@ -103,3 +106,63 @@ export function creatorShelves() {
 
 export const counts = { videos: VIDEOS.length, shorts: SHORTS.length, cooks: new Set([...VIDEOS, ...SHORTS].map((v) => v.source)).size };
 export const SHORTS_ALL = SHORTS;
+
+// Everything (public/watch-all.json, scripts/watch.mjs buildCatalog): for the topic shelves,
+// the real counts and the list of cooks. The page's search reads the same rows in the browser.
+type AllRow = [number, string, string, string, number];
+const all = allJson as unknown as { built: string; channels: typeof watch.channels; rows: AllRow[] };
+const allCard = (r: AllRow): VideoCard => {
+  const ch = all.channels[r[0]];
+  const c = byId.get(ch.creator) || byId.get(ch.id);
+  return { id: r[2], title: r[1], source: c?.id || ch.creator, creatorName: c?.name || ch.name, page: pagePath(c?.id || ch.creator), date: r[3], short: !!r[4] };
+};
+const ALL_VIDEOS = all.rows.filter((r) => !r[4]).map(allCard);
+const ALL_SHORTS = all.rows.filter((r) => r[4]).map(allCard);
+
+/** The address of the full list for the page's search, named after its contents. */
+export const ALL_FILE = (filesJson as { all: string }).all;
+
+/** How many there really are, for the page's own words. */
+export const totals = {
+  videos: ALL_VIDEOS.length,
+  shorts: ALL_SHORTS.length,
+  cooks: new Set([...ALL_VIDEOS, ...ALL_SHORTS].map((v) => v.source)).size,
+};
+
+/** "16,200" for 16,248: a round number that is never more than there are. */
+export const roundDown = (n: number) => (n >= 1000 ? Math.floor(n / 100) * 100 : n >= 100 ? Math.floor(n / 10) * 10 : n).toLocaleString('en-US');
+
+/**
+ * A shelf for each topic in season (src/lib/watch-topics.mjs), cooks taking turns, with how
+ * many videos and Shorts it has in all for its "See all". Biggest first.
+ */
+export function topicShelves(n = 12) {
+  return TOPICS.filter((t) => inSeason(t, all.built))
+    .map((t) => {
+      const videos = ALL_VIDEOS.filter((v) => inTopic(t.id, v.title));
+      const shorts = ALL_SHORTS.filter((v) => inTopic(t.id, v.title)).length;
+      return { id: t.id, name: t.name, videos: mixed(videos, n, 2), total: videos.length, shorts, seasonal: !!t.season };
+    })
+    .filter((s) => s.videos.length >= MIN_SHELF * 2)
+    .sort((a, b) => Number(b.seasonal) - Number(a.seasonal) || b.total - a.total);
+}
+
+/** Every cook with videos here, with their counts, most videos first. */
+export function cooks() {
+  const m = new Map<string, { id: string; name: string; page: string; videos: number; shorts: number }>();
+  for (const v of [...ALL_VIDEOS, ...ALL_SHORTS]) {
+    const c = m.get(v.source) || { id: v.source, name: v.creatorName, page: v.page, videos: 0, shorts: 0 };
+    v.short ? c.shorts++ : c.videos++;
+    m.set(v.source, c);
+  }
+  return [...m.values()].sort((a, b) => b.videos + b.shorts - (a.videos + a.shorts) || a.name.localeCompare(b.name));
+}
+
+/** How many videos each creator and each cuisine has in all, for their shelves' "See all". */
+export const totalFor = (source: string) => ALL_VIDEOS.filter((v) => v.source === source).length;
+export const totalForCuisine = (name: string) => ALL_VIDEOS.filter((v) => cuisineOf.get(v.source) === name).length;
+
+/** A few videos worth leading with: recent, one per cook, so the one shown changes each visit. */
+export function featured(n = 10): VideoCard[] {
+  return mixed(ALL_VIDEOS, n, 1);
+}
